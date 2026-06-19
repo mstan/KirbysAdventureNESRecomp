@@ -1,0 +1,78 @@
+# game.toml — Kirby's Adventure (NES, Mapper 4 / MMC3, 512KB PRG / 256KB CHR, battery)
+#
+# Mapper / PRG / CHR sizes are read from the iNES header automatically; only
+# output_prefix names the generated files. Indirect calls the AOT recompiler
+# cannot resolve statically fall through to the 6502 interpreter
+# (nes_interp_dispatch) instead of freezing — but interp-dispatched handlers run
+# against the live (runtime) bank, so any handler whose correctness depends on a
+# bank switch must itself be discovered natively. The boot script interpreter is
+# exactly such a case (see [[split_table]] below).
+#
+# push_all_jsr is required for the interpreter fallback to engage: it makes every
+# JSR push the full return address so the interpreter can reconstruct call context
+# (the fallback self-disables when it is off — see _wt-multitier PHASE1 handoff).
+
+[game]
+output_prefix = "kirbys-adventure"
+push_all_jsr = true
+
+# $D805 — MMC3 8KB-window inline-parameter bank-switch trampoline.
+#   JSR $D805 followed by 3 inline bytes [lo, hi, bank].
+#   target = lo|hi<<8 (addr_adjust=0, dispatched via JMP ($6038)).
+#   target hi byte selects the window:
+#     $80-$9F → R6/$8000 via $D787 (prev bank saved at $0048)
+#     $A0-$BF → R7/$A000 via $D796 (prev bank saved at $0049)
+#     else    → no switch (fixed bank / RAM).
+# See _wt-multitier PATTERNS.md Pattern 1 (this is the MMC3 region variant).
+[[trampoline]]
+addr           = 0xD805
+kind           = "mmc3_region"
+inline_bytes   = 3
+addr_adjust    = 0
+bs_fn_8000     = 0xD787
+bs_fn_a000     = 0xD796
+bank_save_8000 = 0x0048
+bank_save_a000 = 0x0049
+
+# Boot-script command interpreter dispatch tables (fixed bank 31).
+#   Dispatcher at $CDDD: cmd = (script_ip); if cmd < $50 → LOW table, indexed by
+#   cmd; else → HIGH table, indexed by (cmd-$50)>>4 (low nibble = repeat count).
+#   Both dispatch via `JMP ($6038)` after loading lo/hi from split byte-arrays,
+#   so the entries are EXACT target addresses → adjust = 0 (not the RTS -1 form).
+# Registering these makes every script command handler (incl. the $D805 bank
+# switch and the $D1EF call-pointer command) native, so bank state is correct
+# before the script JMP-indirects to its $8000-window data handlers.
+[[split_table]]
+bank    = 31
+lo_addr = 0xCE31   # LOW handlers: lo bytes
+hi_addr = 0xCE70   # LOW handlers: hi bytes
+count   = 63       # cmd 0x00..0x3E (lo array ends where hi array begins)
+stride  = 1
+adjust  = 0
+
+[[split_table]]
+bank    = 31
+lo_addr = 0xCEAF   # HIGH handlers: lo bytes
+hi_addr = 0xCEB8   # HIGH handlers: hi bytes
+count   = 9        # index 0..8 → cmd 0x50..0xDF; idx8 = $D1EF
+stride  = 1
+adjust  = 0
+
+# Boot main-mode handler. The mode pointer $603b/$603c is dispatched via
+# `JMP ($603b)` at $D7AE; bank12 boot init ($8050) sets it = $DA29 with
+# immediate LDA/STA (no static table), so it is undiscoverable by scanning.
+# Seeding it native pulls in its whole call-tree — including the $CD16 actor
+# loop whose $CD30 `JSR $D787` sets R6 before each actor handler dispatch —
+# so the script runs natively with correct bank state instead of in the
+# interpreter (which was dispatching $8000-window handlers against R6=0).
+# Boot-script call-pointer handlers dispatched via the $D1EF command ($D20F
+# `JMP ($6038)`).  The script stream supplies an explicit handler pointer in the
+# $A000 window; with R7 mapping 16KB bank 30 there, these resolve to bank-30
+# high-half code ($A38D=file $238D, etc.).  They are reached only through the
+# runtime JMP-indirect dispatch, so the function finder never sees them — without
+# seeding they fall to the interpreter, which runs them against whatever bank is
+# live and walks into a BRK ($80D5).  Seeding them native (like $DA29) makes the
+# dispatch find func_<addr>_b30 with R7-correct bank state.
+[functions]
+fixed  = [ 0xDA29 ]
+bank30 = [ 0xA38D, 0xA27C, 0xA7D1 ]
