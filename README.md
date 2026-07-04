@@ -51,3 +51,13 @@ nesrecomp\build_recomp\NESRecomp.exe "Kirby's Adventure # NES.NES" --game game.t
 Boot bring-up in progress against the nesrecomp Phase-1 multi-tier
 interpreter-fallback worktree. See the framework's `DEVELOPMENT.md` for the
 current MMC3 dispatch cascade state.
+
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
