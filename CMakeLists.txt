@@ -85,7 +85,6 @@ find_package(SDL2 REQUIRED)
 add_executable(KirbysAdventureRecomp
     ${NESRECOMP_RUNNER_SOURCES}
     extras.c
-    recomp_stack.c
     generated/kirbys-adventure_full.c
     generated/kirbys-adventure_dispatch.c
 )
