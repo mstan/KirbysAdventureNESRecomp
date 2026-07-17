@@ -111,11 +111,15 @@ if(MSVC)
     target_compile_options(KirbysAdventureRecomp PRIVATE /wd4102)
 endif()
 
-# ---- Pre-boot GUI launcher (RmlUi) — intentionally OMITTED for first bring-up ----
-# The vendored RmlUi here is a Debug build whose RMLUI_ASSERT macros fire on
-# degenerate rounded-border geometry, and we launch with the ROM path as argv[1]
-# (which bypasses the GUI anyway). Omitting nesrecomp_add_launcher() leaves
-# NESRECOMP_LAUNCHER undefined, so launcher.c boots straight from the ROM arg via
-# the console resolver. Re-add once Kirby runs and RmlUi is built to production:
-#   include(${NESRECOMP_ROOT}/runner/launcher.cmake)
-#   nesrecomp_add_launcher(KirbysAdventureRecomp)
+# ---- Pre-boot GUI launcher (recomp-ui / Dear ImGui) ----
+# recomp-ui/ is a directory junction -> the shared recomp-ui checkout.
+include(${CMAKE_SOURCE_DIR}/recomp-ui/recomp_ui.cmake)
+recomp_target_launcher_ui(KirbysAdventureRecomp BOXART ${CMAKE_SOURCE_DIR}/boxart.tga)
+if(WIN32)
+    # OpenGL for the ImGui GL3 backend.
+    target_link_libraries(KirbysAdventureRecomp PRIVATE opengl32)
+endif()
+target_compile_definitions(KirbysAdventureRecomp PRIVATE NESRECOMP_GAME_BATTERY)
+
+# Single-player (one controller) — hide the launcher's Player 2 card.
+target_compile_definitions(KirbysAdventureRecomp PRIVATE NESRECOMP_GAME_PLAYERS=1)
