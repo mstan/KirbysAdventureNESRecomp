@@ -48,10 +48,6 @@ endif()
 # recomp-ui/ is a directory junction -> the shared recomp-ui checkout.
 include(${CMAKE_SOURCE_DIR}/recomp-ui/recomp_ui.cmake)
 recomp_target_launcher_ui(KirbysAdventureRecomp BOXART ${CMAKE_SOURCE_DIR}/boxart.tga)
-if(WIN32)
-    # OpenGL for the ImGui GL3 backend.
-    target_link_libraries(KirbysAdventureRecomp PRIVATE opengl32)
-endif()
 target_compile_definitions(KirbysAdventureRecomp PRIVATE NESRECOMP_GAME_BATTERY)
 
 # Single-player (one controller) — hide the launcher's Player 2 card.
