@@ -18,8 +18,8 @@ pinned by `setup`, see below).
 | `game.toml` | ✅ | Recompiler config: mapper idioms, dispatch tables, trampolines, seeded functions |
 | `extras.c` / `extras.h` | ✅ | Per-game runtime hooks (`game_extras.h` interface) |
 | `recomp_stack.c` / `.h` | ✅ | Stack-tracking helpers |
-| `CMakeLists.txt` | ✅ | Build wiring; enforces the `nesrecomp.pin` version check |
-| `nesrecomp.pin` | ✅ | Pinned nesrecomp commit (the build fails on drift) |
+| `CMakeLists.txt` | ✅ | Build wiring against the framework submodule |
+| `nesrecomp/` | ✅ | Pinned nesrecomp submodule |
 | `setup.bat` / `setup.sh` | ✅ | Clone + pin `nesrecomp`, junction `nestopia-core` |
 | `generated/` | ✅ | Recompiler output (`*_full.c`, `*_dispatch.c`, `*_coverage.txt`) — committed for reproducibility |
 | `*_auto_entries.csv`, `*_finder_audit.csv` | ✅ | Function-finder audit output |
