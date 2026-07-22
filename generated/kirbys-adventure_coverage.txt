@@ -1,144 +1,144 @@
 # NESRecomp coverage report
 # ROM: 32 PRG banks x 16KB, mapper 4
-# Analyzed functions: 11785  Reachable instructions: 2009884
+# Analyzed functions: 10409  Reachable instructions: 1786523
 
 ## Reachable opcode classes
-  OFFICIAL                                            count=1419891   distinct_bytes=150
-  BRK (official)                                      count=141936    distinct_bytes=1
-  LAX (unofficial, implemented)                       count=21419     distinct_bytes=7
-  NOP/DOP/TOP (unofficial, implemented)               count=139394    distinct_bytes=27
-  SBC #imm alias \$EB (unofficial, implemented)       count=2294      distinct_bytes=1
-  SAX (unofficial, implemented)                       count=15396     distinct_bytes=4
-  DCP (unofficial, sized-skip)                        count=9410      distinct_bytes=7
-  ISC (unofficial, sized-skip)                        count=43862     distinct_bytes=7
-  SLO (unofficial, sized-skip)                        count=61317     distinct_bytes=7
-  RLA (unofficial, sized-skip)                        count=16425     distinct_bytes=7
-  SRE (unofficial, sized-skip)                        count=16231     distinct_bytes=7
-  RRA (unofficial, sized-skip)                        count=10439     distinct_bytes=7
-  AAC/ANC (unofficial, sized-skip)                    count=9364      distinct_bytes=2
-  ALR (unofficial, sized-skip)                        count=3294      distinct_bytes=1
-  ARR (unofficial, sized-skip)                        count=1310      distinct_bytes=1
-  AXS (unofficial, sized-skip)                        count=1053      distinct_bytes=1
-  XAA (unofficial UNSTABLE, sized-skip)               count=2778      distinct_bytes=1
-  LAS (unofficial UNSTABLE, sized-skip)               count=2032      distinct_bytes=1
-  TAS (unofficial UNSTABLE, sized-skip)               count=2149      distinct_bytes=1
-  SHA (unofficial UNSTABLE, sized-skip)               count=3701      distinct_bytes=2
-  SHX (unofficial UNSTABLE, sized-skip)               count=1160      distinct_bytes=1
-  SHY (unofficial UNSTABLE, sized-skip)               count=2312      distinct_bytes=1
-  KIL/STP/JAM (unofficial HALT)                       count=82717     distinct_bytes=12
+  OFFICIAL                                            count=1251727   distinct_bytes=150
+  BRK (official)                                      count=130005    distinct_bytes=1
+  LAX (unofficial, implemented)                       count=17693     distinct_bytes=7
+  NOP/DOP/TOP (unofficial, implemented)               count=127032    distinct_bytes=27
+  SBC #imm alias \$EB (unofficial, implemented)       count=2087      distinct_bytes=1
+  SAX (unofficial, implemented)                       count=13680     distinct_bytes=4
+  DCP (unofficial, sized-skip)                        count=8199      distinct_bytes=7
+  ISC (unofficial, sized-skip)                        count=39160     distinct_bytes=7
+  SLO (unofficial, sized-skip)                        count=55403     distinct_bytes=7
+  RLA (unofficial, sized-skip)                        count=14988     distinct_bytes=7
+  SRE (unofficial, sized-skip)                        count=14748     distinct_bytes=7
+  RRA (unofficial, sized-skip)                        count=9564      distinct_bytes=7
+  AAC/ANC (unofficial, sized-skip)                    count=8907      distinct_bytes=2
+  ALR (unofficial, sized-skip)                        count=2915      distinct_bytes=1
+  ARR (unofficial, sized-skip)                        count=1260      distinct_bytes=1
+  AXS (unofficial, sized-skip)                        count=865       distinct_bytes=1
+  XAA (unofficial UNSTABLE, sized-skip)               count=2524      distinct_bytes=1
+  LAS (unofficial UNSTABLE, sized-skip)               count=1782      distinct_bytes=1
+  TAS (unofficial UNSTABLE, sized-skip)               count=1626      distinct_bytes=1
+  SHA (unofficial UNSTABLE, sized-skip)               count=3380      distinct_bytes=2
+  SHX (unofficial UNSTABLE, sized-skip)               count=1002      distinct_bytes=1
+  SHY (unofficial UNSTABLE, sized-skip)               count=1867      distinct_bytes=1
+  KIL/STP/JAM (unofficial HALT)                       count=76109     distinct_bytes=12
 
 ## Unofficial opcodes seen (per byte)
-  $02  KIL    39499 sites
-  $03  SLO    22567 sites
-  $04  NOP*   23598 sites
-  $07  SLO    9598 sites
-  $0B  AAC    7119 sites
-  $0C  NOP*   7026 sites
-  $0F  SLO    10861 sites
-  $12  KIL    3997 sites
-  $13  SLO    2468 sites
-  $14  NOP*   5425 sites
-  $17  SLO    8231 sites
-  $1A  NOP*   5479 sites
-  $1B  SLO    3732 sites
-  $1C  NOP*   4783 sites
-  $1F  SLO    3860 sites
-  $22  KIL    7194 sites
-  $23  RLA    3663 sites
-  $27  RLA    2746 sites
-  $2B  AAC    2245 sites
-  $2F  RLA    1504 sites
-  $32  KIL    2217 sites
-  $33  RLA    1846 sites
-  $34  NOP*   2448 sites
-  $37  RLA    1762 sites
-  $3A  NOP*   2504 sites
-  $3B  RLA    2163 sites
-  $3C  NOP*   2567 sites
-  $3F  RLA    2741 sites
-  $42  KIL    3432 sites
-  $43  SRE    5165 sites
-  $44  NOP*   3461 sites
-  $47  SRE    1678 sites
-  $4B  ALR    3294 sites
-  $4F  SRE    1017 sites
-  $52  KIL    3782 sites
-  $53  SRE    3939 sites
-  $54  NOP*   3804 sites
-  $57  SRE    1160 sites
-  $5A  NOP*   2674 sites
-  $5B  SRE    1605 sites
-  $5C  NOP*   2198 sites
-  $5F  SRE    1667 sites
-  $62  KIL    4089 sites
-  $63  RRA    2096 sites
-  $64  NOP*   1896 sites
-  $67  RRA    1187 sites
-  $6B  ARR    1310 sites
-  $6F  RRA    1143 sites
-  $72  KIL    3903 sites
-  $73  RRA    1782 sites
-  $74  NOP*   2037 sites
-  $77  RRA    1386 sites
-  $7A  NOP*   1822 sites
-  $7B  RRA    884 sites
-  $7C  NOP*   920 sites
-  $7F  RRA    1961 sites
-  $80  NOP*   13239 sites
-  $82  NOP*   3218 sites
-  $83  SAX    6012 sites
-  $87  SAX    3065 sites
-  $89  NOP*   2556 sites
-  $8B  XAA    2778 sites
-  $8F  SAX    3331 sites
-  $92  KIL    3775 sites
-  $93  SHA    2407 sites
-  $97  SAX    2988 sites
-  $9B  TAS    2149 sites
-  $9C  SHY    2312 sites
-  $9E  SHX    1160 sites
-  $9F  SHA    1294 sites
-  $A3  LAX    2471 sites
-  $A7  LAX    2596 sites
-  $AB  LAX    3830 sites
-  $AF  LAX    3946 sites
-  $B2  KIL    4179 sites
-  $B3  LAX    3563 sites
-  $B7  LAX    2806 sites
-  $BB  LAS    2032 sites
-  $BF  LAX    2207 sites
-  $C2  NOP*   2366 sites
-  $C3  DCP    2089 sites
-  $C7  DCP    1312 sites
-  $CB  AXS    1053 sites
-  $CF  DCP    1207 sites
-  $D2  KIL    2231 sites
-  $D3  DCP    1631 sites
-  $D4  NOP*   2493 sites
-  $D7  DCP    779 sites
-  $DA  NOP*   1546 sites
-  $DB  DCP    727 sites
-  $DC  NOP*   3698 sites
-  $DF  DCP    1665 sites
-  $E2  NOP*   3712 sites
-  $E3  ISC    1649 sites
-  $E7  ISC    1773 sites
-  $EB  SBC*   2294 sites
-  $EF  ISC    1752 sites
-  $F2  KIL    4419 sites
-  $F3  ISC    4293 sites
-  $F4  NOP*   13151 sites
-  $F7  ISC    9684 sites
-  $FA  NOP*   8305 sites
-  $FB  ISC    3783 sites
-  $FC  NOP*   12468 sites
-  $FF  ISC    20928 sites
+  $02  KIL    36533 sites
+  $03  SLO    21044 sites
+  $04  NOP*   21550 sites
+  $07  SLO    9063 sites
+  $0B  AAC    6792 sites
+  $0C  NOP*   6362 sites
+  $0F  SLO    8142 sites
+  $12  KIL    3511 sites
+  $13  SLO    2074 sites
+  $14  NOP*   4898 sites
+  $17  SLO    7532 sites
+  $1A  NOP*   5107 sites
+  $1B  SLO    3658 sites
+  $1C  NOP*   4720 sites
+  $1F  SLO    3890 sites
+  $22  KIL    6747 sites
+  $23  RLA    3397 sites
+  $27  RLA    2577 sites
+  $2B  AAC    2115 sites
+  $2F  RLA    1407 sites
+  $32  KIL    2074 sites
+  $33  RLA    1659 sites
+  $34  NOP*   2036 sites
+  $37  RLA    1395 sites
+  $3A  NOP*   2238 sites
+  $3B  RLA    1997 sites
+  $3C  NOP*   2256 sites
+  $3F  RLA    2556 sites
+  $42  KIL    3100 sites
+  $43  SRE    4871 sites
+  $44  NOP*   2948 sites
+  $47  SRE    1401 sites
+  $4B  ALR    2915 sites
+  $4F  SRE    860 sites
+  $52  KIL    3318 sites
+  $53  SRE    3496 sites
+  $54  NOP*   3486 sites
+  $57  SRE    1081 sites
+  $5A  NOP*   2391 sites
+  $5B  SRE    1501 sites
+  $5C  NOP*   1954 sites
+  $5F  SRE    1538 sites
+  $62  KIL    3690 sites
+  $63  RRA    1967 sites
+  $64  NOP*   1705 sites
+  $67  RRA    987 sites
+  $6B  ARR    1260 sites
+  $6F  RRA    1073 sites
+  $72  KIL    3736 sites
+  $73  RRA    1597 sites
+  $74  NOP*   1733 sites
+  $77  RRA    1247 sites
+  $7A  NOP*   1606 sites
+  $7B  RRA    860 sites
+  $7C  NOP*   803 sites
+  $7F  RRA    1833 sites
+  $80  NOP*   10948 sites
+  $82  NOP*   2773 sites
+  $83  SAX    5714 sites
+  $87  SAX    2841 sites
+  $89  NOP*   2250 sites
+  $8B  XAA    2524 sites
+  $8F  SAX    2872 sites
+  $92  KIL    3460 sites
+  $93  SHA    2211 sites
+  $97  SAX    2253 sites
+  $9B  TAS    1626 sites
+  $9C  SHY    1867 sites
+  $9E  SHX    1002 sites
+  $9F  SHA    1169 sites
+  $A3  LAX    2091 sites
+  $A7  LAX    2173 sites
+  $AB  LAX    3154 sites
+  $AF  LAX    3052 sites
+  $B2  KIL    3631 sites
+  $B3  LAX    3165 sites
+  $B7  LAX    2376 sites
+  $BB  LAS    1782 sites
+  $BF  LAX    1682 sites
+  $C2  NOP*   2247 sites
+  $C3  DCP    1983 sites
+  $C7  DCP    1193 sites
+  $CB  AXS    865 sites
+  $CF  DCP    1001 sites
+  $D2  KIL    2042 sites
+  $D3  DCP    1261 sites
+  $D4  NOP*   2112 sites
+  $D7  DCP    596 sites
+  $DA  NOP*   1366 sites
+  $DB  DCP    645 sites
+  $DC  NOP*   3160 sites
+  $DF  DCP    1520 sites
+  $E2  NOP*   3386 sites
+  $E3  ISC    1537 sites
+  $E7  ISC    1485 sites
+  $EB  SBC*   2087 sites
+  $EF  ISC    1464 sites
+  $F2  KIL    4267 sites
+  $F3  ISC    4054 sites
+  $F4  NOP*   13258 sites
+  $F7  ISC    6748 sites
+  $FA  NOP*   8198 sites
+  $FB  ISC    3645 sites
+  $FC  NOP*   11541 sites
+  $FF  ISC    20227 sites
 
 ## BRK ($00) reachable sites
-  count: unique=135801  (listing first 1024)
+  count: unique=119771  (listing first 1024)
     bank=31   addr=$FF8A
-    bank=31   addr=$C975
     bank=31   addr=$C994
+    bank=31   addr=$C975
     bank=31   addr=$C9E2
     bank=31   addr=$FC44
     bank=31   addr=$FC45
@@ -644,458 +644,6 @@
     bank=31   addr=$A2F0
     bank=31   addr=$A0AD
     bank=31   addr=$A0E3
-    bank=0    addr=$A00D
-    bank=0    addr=$A7BD
-    bank=0    addr=$A8EA
-    bank=0    addr=$82E6
-    bank=0    addr=$A6E6
-    bank=0    addr=$A706
-    bank=0    addr=$A74D
-    bank=0    addr=$A78E
-    bank=0    addr=$A79E
-    bank=0    addr=$A7BE
-    bank=0    addr=$A7FE
-    bank=0    addr=$A850
-    bank=0    addr=$A871
-    bank=0    addr=$A872
-    bank=0    addr=$A876
-    bank=0    addr=$A8A0
-    bank=0    addr=$A8D8
-    bank=0    addr=$A8E5
-    bank=0    addr=$A908
-    bank=0    addr=$A90E
-    bank=0    addr=$A92E
-    bank=0    addr=$A93A
-    bank=0    addr=$A93F
-    bank=0    addr=$A941
-    bank=0    addr=$A944
-    bank=0    addr=$A982
-    bank=0    addr=$A99D
-    bank=0    addr=$A9D7
-    bank=0    addr=$AA1B
-    bank=0    addr=$AA55
-    bank=0    addr=$AA89
-    bank=0    addr=$AA8A
-    bank=0    addr=$AAB9
-    bank=0    addr=$AB2A
-    bank=0    addr=$AB2F
-    bank=0    addr=$AB3D
-    bank=0    addr=$AB49
-    bank=0    addr=$AB4E
-    bank=0    addr=$AB6B
-    bank=0    addr=$AB6E
-    bank=0    addr=$AB9E
-    bank=0    addr=$AB9F
-    bank=0    addr=$ABCC
-    bank=0    addr=$ABED
-    bank=0    addr=$ABF3
-    bank=0    addr=$AC6B
-    bank=0    addr=$AC8A
-    bank=0    addr=$AC8B
-    bank=0    addr=$AC96
-    bank=0    addr=$AC97
-    bank=0    addr=$AC9B
-    bank=0    addr=$ACA1
-    bank=0    addr=$ACAB
-    bank=0    addr=$ACBE
-    bank=0    addr=$ACCD
-    bank=0    addr=$ACD2
-    bank=0    addr=$ACDD
-    bank=0    addr=$ACEE
-    bank=0    addr=$ACF5
-    bank=0    addr=$ACF6
-    bank=0    addr=$ACF9
-    bank=0    addr=$ACFA
-    bank=0    addr=$AD00
-    bank=0    addr=$AD03
-    bank=0    addr=$AD06
-    bank=0    addr=$AD09
-    bank=0    addr=$AD0C
-    bank=0    addr=$AD30
-    bank=0    addr=$AD3C
-    bank=0    addr=$AD63
-    bank=0    addr=$AD74
-    bank=0    addr=$AD7F
-    bank=0    addr=$AD82
-    bank=0    addr=$AD85
-    bank=0    addr=$AE28
-    bank=0    addr=$AE2D
-    bank=0    addr=$AE97
-    bank=0    addr=$AE9A
-    bank=0    addr=$AEA6
-    bank=0    addr=$AF0F
-    bank=0    addr=$AF20
-    bank=0    addr=$AF28
-    bank=0    addr=$AF2C
-    bank=0    addr=$AF33
-    bank=0    addr=$AF71
-    bank=0    addr=$AF7C
-    bank=0    addr=$AF7E
-    bank=0    addr=$AFB4
-    bank=0    addr=$AFD2
-    bank=0    addr=$AFEA
-    bank=0    addr=$B001
-    bank=0    addr=$B018
-    bank=0    addr=$B049
-    bank=0    addr=$B064
-    bank=0    addr=$B068
-    bank=0    addr=$B06D
-    bank=0    addr=$B07F
-    bank=0    addr=$B084
-    bank=0    addr=$B08F
-    bank=0    addr=$B0A1
-    bank=0    addr=$B0AD
-    bank=0    addr=$B0AE
-    bank=0    addr=$B0B6
-    bank=0    addr=$B0C0
-    bank=0    addr=$B0CC
-    bank=0    addr=$B0DB
-    bank=0    addr=$B0E4
-    bank=0    addr=$B12A
-    bank=0    addr=$B13E
-    bank=0    addr=$B13F
-    bank=0    addr=$B145
-    bank=0    addr=$B146
-    bank=0    addr=$B148
-    bank=0    addr=$B149
-    bank=0    addr=$B14C
-    bank=0    addr=$B151
-    bank=0    addr=$B1A1
-    bank=0    addr=$B1A2
-    bank=0    addr=$B1AA
-    bank=0    addr=$B1AB
-    bank=0    addr=$B1C4
-    bank=0    addr=$B20F
-    bank=0    addr=$B215
-    bank=0    addr=$B21A
-    bank=0    addr=$B226
-    bank=0    addr=$B235
-    bank=0    addr=$B24D
-    bank=0    addr=$B283
-    bank=0    addr=$B28E
-    bank=0    addr=$B2A8
-    bank=0    addr=$B2D4
-    bank=0    addr=$B2E4
-    bank=0    addr=$B302
-    bank=0    addr=$B337
-    bank=0    addr=$B33A
-    bank=0    addr=$B33B
-    bank=0    addr=$B349
-    bank=0    addr=$B35D
-    bank=0    addr=$B371
-    bank=0    addr=$B388
-    bank=0    addr=$B397
-    bank=0    addr=$B3C6
-    bank=0    addr=$B414
-    bank=0    addr=$B418
-    bank=0    addr=$B41E
-    bank=0    addr=$B467
-    bank=0    addr=$B487
-    bank=0    addr=$B498
-    bank=0    addr=$B52C
-    bank=0    addr=$B54B
-    bank=0    addr=$B566
-    bank=0    addr=$B56A
-    bank=0    addr=$B56B
-    bank=0    addr=$B57B
-    bank=0    addr=$B57F
-    bank=0    addr=$B580
-    bank=0    addr=$B585
-    bank=0    addr=$B588
-    bank=0    addr=$B58D
-    bank=0    addr=$8061
-    bank=0    addr=$817B
-    bank=0    addr=$A6AC
-    bank=0    addr=$BE6F
-    bank=0    addr=$BE73
-    bank=0    addr=$BEB7
-    bank=0    addr=$BF20
-    bank=0    addr=$BF22
-    bank=0    addr=$BF24
-    bank=0    addr=$BF4A
-    bank=0    addr=$C32D
-    bank=0    addr=$C6DD
-    bank=0    addr=$C6DE
-    bank=0    addr=$C6FD
-    bank=0    addr=$C71D
-    bank=0    addr=$C77D
-    bank=0    addr=$C79D
-    bank=0    addr=$C7DC
-    bank=0    addr=$C7DD
-    bank=0    addr=$C7DE
-    bank=0    addr=$C7DF
-    bank=0    addr=$C7E0
-    bank=0    addr=$C7E1
-    bank=0    addr=$C7E2
-    bank=0    addr=$C7E3
-    bank=0    addr=$C7E4
-    bank=0    addr=$C7E5
-    bank=0    addr=$C7E6
-    bank=0    addr=$C7E7
-    bank=0    addr=$C7E8
-    bank=0    addr=$C7E9
-    bank=0    addr=$C7EA
-    bank=0    addr=$C7EB
-    bank=0    addr=$C7EC
-    bank=0    addr=$C7ED
-    bank=0    addr=$C7EE
-    bank=0    addr=$C7EF
-    bank=0    addr=$C7F0
-    bank=0    addr=$C7F1
-    bank=0    addr=$C7F2
-    bank=0    addr=$C7F3
-    bank=0    addr=$C975
-    bank=0    addr=$C994
-    bank=0    addr=$C9E2
-    bank=0    addr=$B956
-    bank=0    addr=$8660
-    bank=0    addr=$9708
-    bank=0    addr=$9750
-    bank=0    addr=$9762
-    bank=0    addr=$977B
-    bank=0    addr=$9789
-    bank=0    addr=$97B5
-    bank=0    addr=$97B9
-    bank=0    addr=$97C3
-    bank=0    addr=$97C4
-    bank=0    addr=$97CE
-    bank=0    addr=$97CF
-    bank=0    addr=$97D4
-    bank=0    addr=$9809
-    bank=0    addr=$980A
-    bank=0    addr=$980B
-    bank=0    addr=$9814
-    bank=0    addr=$981B
-    bank=0    addr=$9827
-    bank=0    addr=$982F
-    bank=0    addr=$983A
-    bank=0    addr=$9894
-    bank=0    addr=$989C
-    bank=0    addr=$98A4
-    bank=0    addr=$98AE
-    bank=0    addr=$98B4
-    bank=0    addr=$98D7
-    bank=0    addr=$98DC
-    bank=0    addr=$9928
-    bank=0    addr=$9929
-    bank=0    addr=$9935
-    bank=0    addr=$9936
-    bank=0    addr=$993B
-    bank=0    addr=$993C
-    bank=0    addr=$9963
-    bank=0    addr=$9993
-    bank=0    addr=$99ED
-    bank=0    addr=$99FB
-    bank=0    addr=$9A38
-    bank=0    addr=$9A3E
-    bank=0    addr=$9A61
-    bank=0    addr=$9A93
-    bank=0    addr=$9A99
-    bank=0    addr=$9A9A
-    bank=0    addr=$9A9F
-    bank=0    addr=$9AA9
-    bank=0    addr=$9B24
-    bank=0    addr=$9BB3
-    bank=0    addr=$9BED
-    bank=0    addr=$9C04
-    bank=0    addr=$9C20
-    bank=0    addr=$9C3F
-    bank=0    addr=$9CFE
-    bank=0    addr=$9D11
-    bank=0    addr=$9EA4
-    bank=0    addr=$9F77
-    bank=0    addr=$9F8F
-    bank=0    addr=$A010
-    bank=0    addr=$A014
-    bank=0    addr=$A01D
-    bank=0    addr=$A0BD
-    bank=0    addr=$A0C1
-    bank=0    addr=$A0C7
-    bank=0    addr=$A0D4
-    bank=0    addr=$A0FE
-    bank=0    addr=$A10C
-    bank=0    addr=$A12D
-    bank=0    addr=$A3FC
-    bank=0    addr=$A416
-    bank=0    addr=$A440
-    bank=0    addr=$A47F
-    bank=0    addr=$A4FB
-    bank=0    addr=$A54D
-    bank=0    addr=$A55C
-    bank=0    addr=$A563
-    bank=0    addr=$A57C
-    bank=0    addr=$A585
-    bank=0    addr=$A59C
-    bank=0    addr=$A5AA
-    bank=0    addr=$A5AD
-    bank=0    addr=$A5EB
-    bank=0    addr=$A5EE
-    bank=0    addr=$A606
-    bank=0    addr=$A611
-    bank=0    addr=$B701
-    bank=0    addr=$8361
-    bank=0    addr=$9258
-    bank=0    addr=$92FF
-    bank=0    addr=$930E
-    bank=0    addr=$931D
-    bank=0    addr=$932B
-    bank=0    addr=$932C
-    bank=0    addr=$932D
-    bank=0    addr=$9385
-    bank=0    addr=$9387
-    bank=0    addr=$93AE
-    bank=0    addr=$93CE
-    bank=0    addr=$9406
-    bank=0    addr=$9418
-    bank=0    addr=$9427
-    bank=0    addr=$9428
-    bank=0    addr=$9437
-    bank=0    addr=$9439
-    bank=0    addr=$943B
-    bank=0    addr=$9447
-    bank=0    addr=$949F
-    bank=0    addr=$94A6
-    bank=0    addr=$94A7
-    bank=0    addr=$94B6
-    bank=0    addr=$94D1
-    bank=0    addr=$94D9
-    bank=0    addr=$94DD
-    bank=0    addr=$9544
-    bank=0    addr=$9547
-    bank=0    addr=$954C
-    bank=0    addr=$9561
-    bank=0    addr=$9569
-    bank=0    addr=$956D
-    bank=0    addr=$9579
-    bank=0    addr=$95D6
-    bank=0    addr=$95EE
-    bank=0    addr=$9625
-    bank=0    addr=$9640
-    bank=0    addr=$9644
-    bank=0    addr=$9645
-    bank=0    addr=$9691
-    bank=0    addr=$96A4
-    bank=0    addr=$96B0
-    bank=0    addr=$96B4
-    bank=0    addr=$96CD
-    bank=0    addr=$96E7
-    bank=0    addr=$8F60
-    bank=0    addr=$B59A
-    bank=0    addr=$B59E
-    bank=0    addr=$B5B4
-    bank=0    addr=$B5BF
-    bank=0    addr=$B5C0
-    bank=0    addr=$B5D4
-    bank=0    addr=$B628
-    bank=0    addr=$B629
-    bank=0    addr=$B640
-    bank=0    addr=$B643
-    bank=0    addr=$B675
-    bank=0    addr=$B69B
-    bank=0    addr=$B6A7
-    bank=0    addr=$B6BD
-    bank=0    addr=$B6F1
-    bank=0    addr=$B75A
-    bank=0    addr=$B77B
-    bank=0    addr=$B77C
-    bank=0    addr=$B798
-    bank=0    addr=$B799
-    bank=0    addr=$B80F
-    bank=0    addr=$B813
-    bank=0    addr=$B81A
-    bank=0    addr=$B842
-    bank=0    addr=$B843
-    bank=0    addr=$B85C
-    bank=0    addr=$B85D
-    bank=0    addr=$B863
-    bank=0    addr=$B873
-    bank=0    addr=$B880
-    bank=0    addr=$B895
-    bank=0    addr=$B89A
-    bank=0    addr=$B8A4
-    bank=0    addr=$B8B1
-    bank=0    addr=$B966
-    bank=0    addr=$B96A
-    bank=0    addr=$B974
-    bank=0    addr=$B986
-    bank=0    addr=$B989
-    bank=0    addr=$B98A
-    bank=0    addr=$B9AD
-    bank=0    addr=$B9D4
-    bank=0    addr=$B9E6
-    bank=0    addr=$B9ED
-    bank=0    addr=$BA1F
-    bank=0    addr=$BA39
-    bank=0    addr=$BA3A
-    bank=0    addr=$BA3D
-    bank=0    addr=$BA3E
-    bank=0    addr=$BA41
-    bank=0    addr=$BA7B
-    bank=0    addr=$BAAA
-    bank=0    addr=$BAAF
-    bank=0    addr=$BABF
-    bank=0    addr=$BB23
-    bank=0    addr=$BB35
-    bank=0    addr=$BB39
-    bank=0    addr=$BB6B
-    bank=0    addr=$BB92
-    bank=0    addr=$BBD1
-    bank=0    addr=$BBDB
-    bank=0    addr=$BBF6
-    bank=0    addr=$BBF7
-    bank=0    addr=$BBFA
-    bank=0    addr=$BBFB
-    bank=0    addr=$BC0F
-    bank=0    addr=$BC3B
-    bank=0    addr=$BC59
-    bank=0    addr=$BC67
-    bank=0    addr=$BC6A
-    bank=0    addr=$BC95
-    bank=0    addr=$BD03
-    bank=0    addr=$BD0F
-    bank=0    addr=$BD10
-    bank=0    addr=$BD4C
-    bank=0    addr=$BD4F
-    bank=0    addr=$9663
-    bank=0    addr=$BDEA
-    bank=0    addr=$8713
-    bank=0    addr=$8161
-    bank=0    addr=$82C8
-    bank=0    addr=$82C9
-    bank=0    addr=$82CA
-    bank=0    addr=$82CB
-    bank=0    addr=$82CC
-    bank=0    addr=$82CD
-    bank=0    addr=$82CE
-    bank=0    addr=$82CF
-    bank=0    addr=$82D0
-    bank=0    addr=$82D1
-    bank=0    addr=$82D2
-    bank=0    addr=$82D3
-    bank=0    addr=$82D4
-    bank=0    addr=$82D5
-    bank=0    addr=$82D6
-    bank=0    addr=$82D7
-    bank=0    addr=$82D8
-    bank=0    addr=$82D9
-    bank=0    addr=$82DA
-    bank=0    addr=$82DB
-    bank=0    addr=$82DC
-    bank=0    addr=$82DD
-    bank=0    addr=$82DE
-    bank=0    addr=$82DF
-    bank=0    addr=$82E0
-    bank=0    addr=$82E1
-    bank=0    addr=$82E2
-    bank=0    addr=$82E3
-    bank=0    addr=$82E4
-    bank=0    addr=$82E5
-    bank=0    addr=$82E7
-    bank=0    addr=$82E8
-    bank=0    addr=$8113
-    bank=0    addr=$8C78
-    bank=0    addr=$8461
-    bank=0    addr=$8FBB
     bank=12   addr=$A01A
     bank=12   addr=$A01B
     bank=12   addr=$A01C
@@ -1160,12 +708,464 @@
     bank=12   addr=$A3C4
     bank=12   addr=$A3CC
     bank=12   addr=$A3CD
+    bank=12   addr=$A3CF
+    bank=12   addr=$A3D5
+    bank=12   addr=$A3D6
+    bank=12   addr=$A3D8
+    bank=12   addr=$A3DB
+    bank=12   addr=$A423
+    bank=12   addr=$A469
+    bank=12   addr=$A46A
+    bank=12   addr=$A46C
+    bank=12   addr=$A472
+    bank=12   addr=$A473
+    bank=12   addr=$A47B
+    bank=12   addr=$A47C
+    bank=12   addr=$A47F
+    bank=12   addr=$A519
+    bank=12   addr=$A51B
+    bank=12   addr=$A525
+    bank=12   addr=$A527
+    bank=12   addr=$A52A
+    bank=12   addr=$A52D
+    bank=12   addr=$A52E
+    bank=12   addr=$A531
+    bank=12   addr=$A597
+    bank=12   addr=$A5BA
+    bank=12   addr=$A5BF
+    bank=12   addr=$A5C8
+    bank=12   addr=$A5D5
+    bank=12   addr=$A5D8
+    bank=12   addr=$A5DD
+    bank=12   addr=$A5E1
+    bank=12   addr=$A5EA
+    bank=12   addr=$A64E
+    bank=12   addr=$A650
+    bank=12   addr=$A65A
+    bank=12   addr=$A65C
+    bank=12   addr=$A65F
+    bank=12   addr=$A676
+    bank=12   addr=$A677
+    bank=12   addr=$A68F
+    bank=12   addr=$A6F0
+    bank=12   addr=$A6F2
+    bank=12   addr=$A6F5
+    bank=12   addr=$A701
+    bank=12   addr=$A70A
+    bank=12   addr=$A71C
+    bank=12   addr=$A729
+    bank=12   addr=$A740
+    bank=12   addr=$A750
+    bank=12   addr=$A7DA
+    bank=12   addr=$A7E6
+    bank=12   addr=$A7F4
+    bank=12   addr=$A813
+    bank=12   addr=$A81A
+    bank=12   addr=$A81C
+    bank=12   addr=$A828
+    bank=12   addr=$A83A
+    bank=12   addr=$A84D
+    bank=12   addr=$A852
+    bank=12   addr=$A8CA
+    bank=12   addr=$A8E3
+    bank=12   addr=$A8E8
+    bank=12   addr=$A8EC
+    bank=12   addr=$A906
+    bank=12   addr=$A910
+    bank=12   addr=$A915
+    bank=12   addr=$A927
+    bank=12   addr=$A936
+    bank=12   addr=$A949
+    bank=12   addr=$A951
+    bank=12   addr=$A9E3
+    bank=12   addr=$A9E8
+    bank=12   addr=$AA12
+    bank=12   addr=$AA2D
+    bank=12   addr=$AA30
+    bank=12   addr=$AA42
+    bank=12   addr=$AA45
+    bank=12   addr=$AA4E
+    bank=12   addr=$AA5A
+    bank=12   addr=$AA5E
+    bank=12   addr=$AA63
+    bank=12   addr=$AA76
+    bank=12   addr=$AA7B
+    bank=12   addr=$AA84
+    bank=12   addr=$AA8E
+    bank=12   addr=$AA91
+    bank=12   addr=$AA94
+    bank=12   addr=$AA9C
+    bank=12   addr=$AAA2
+    bank=12   addr=$AAFC
+    bank=12   addr=$AB13
+    bank=12   addr=$AB3C
+    bank=12   addr=$AB70
+    bank=12   addr=$AB75
+    bank=12   addr=$AB79
+    bank=12   addr=$AB9E
+    bank=12   addr=$AB9F
+    bank=12   addr=$ABA1
+    bank=12   addr=$ABB6
+    bank=12   addr=$ABB8
+    bank=12   addr=$ABC2
+    bank=12   addr=$ABD9
+    bank=12   addr=$ABEA
+    bank=12   addr=$ABEB
+    bank=12   addr=$ABF6
+    bank=12   addr=$ABF9
+    bank=12   addr=$ABFE
+    bank=12   addr=$AC0A
+    bank=12   addr=$AC1B
+    bank=12   addr=$AC1C
+    bank=12   addr=$AC3E
+    bank=12   addr=$AC3F
+    bank=12   addr=$AC69
+    bank=12   addr=$AC74
+    bank=12   addr=$AC82
+    bank=12   addr=$AC85
+    bank=12   addr=$AC88
+    bank=12   addr=$AD0D
+    bank=12   addr=$AD13
+    bank=12   addr=$AD14
+    bank=12   addr=$AD15
+    bank=12   addr=$AD74
+    bank=12   addr=$AD75
+    bank=12   addr=$ADE4
+    bank=12   addr=$ADE5
+    bank=12   addr=$ADE7
+    bank=12   addr=$ADEB
+    bank=12   addr=$ADED
+    bank=12   addr=$AEF0
+    bank=12   addr=$AF53
+    bank=12   addr=$AF54
+    bank=12   addr=$AF55
+    bank=12   addr=$A804
+    bank=12   addr=$BC9A
+    bank=12   addr=$9FF8
+    bank=12   addr=$9FD2
+    bank=12   addr=$B5CF
+    bank=12   addr=$92CC
+    bank=12   addr=$92CD
+    bank=12   addr=$92D9
+    bank=12   addr=$945A
+    bank=12   addr=$9689
+    bank=12   addr=$968A
+    bank=12   addr=$9697
+    bank=12   addr=$981F
+    bank=12   addr=$9820
+    bank=12   addr=$982D
+    bank=12   addr=$9831
+    bank=12   addr=$9832
+    bank=12   addr=$9836
+    bank=12   addr=$9837
+    bank=12   addr=$9838
+    bank=12   addr=$9839
+    bank=12   addr=$983A
+    bank=12   addr=$9842
+    bank=12   addr=$9843
+    bank=12   addr=$9844
+    bank=12   addr=$9845
+    bank=12   addr=$9846
+    bank=12   addr=$9847
+    bank=12   addr=$984E
+    bank=12   addr=$984F
+    bank=12   addr=$9850
+    bank=12   addr=$9851
+    bank=12   addr=$9852
+    bank=12   addr=$9853
+    bank=12   addr=$9855
+    bank=12   addr=$9857
+    bank=12   addr=$985C
+    bank=12   addr=$9860
+    bank=12   addr=$9862
+    bank=12   addr=$9863
+    bank=12   addr=$9864
+    bank=12   addr=$9865
+    bank=12   addr=$9866
+    bank=12   addr=$9867
+    bank=12   addr=$9868
+    bank=12   addr=$9870
+    bank=12   addr=$9871
+    bank=12   addr=$9874
+    bank=12   addr=$9881
+    bank=12   addr=$9884
+    bank=12   addr=$988F
+    bank=12   addr=$9890
+    bank=12   addr=$9893
+    bank=12   addr=$9894
+    bank=12   addr=$9895
+    bank=12   addr=$9899
+    bank=12   addr=$989A
+    bank=12   addr=$989B
+    bank=12   addr=$989C
+    bank=12   addr=$989D
+    bank=12   addr=$98A1
+    bank=12   addr=$98A3
+    bank=12   addr=$98A4
+    bank=12   addr=$98A5
+    bank=12   addr=$98A8
+    bank=12   addr=$98A9
+    bank=12   addr=$98AA
+    bank=12   addr=$98AB
+    bank=12   addr=$98AC
+    bank=12   addr=$98B4
+    bank=12   addr=$98B5
+    bank=12   addr=$98B6
+    bank=12   addr=$98BE
+    bank=12   addr=$98BF
+    bank=12   addr=$98C0
+    bank=12   addr=$98C1
+    bank=12   addr=$98C2
+    bank=12   addr=$98C3
+    bank=12   addr=$98C4
+    bank=12   addr=$98C5
+    bank=12   addr=$98C6
+    bank=12   addr=$98CD
+    bank=12   addr=$98CE
+    bank=12   addr=$98D3
+    bank=12   addr=$98D4
+    bank=12   addr=$98D9
+    bank=12   addr=$98DF
+    bank=12   addr=$98E0
+    bank=12   addr=$98E6
+    bank=12   addr=$98E9
+    bank=12   addr=$98EF
+    bank=12   addr=$98F2
+    bank=12   addr=$98F6
+    bank=12   addr=$98FD
+    bank=12   addr=$9903
+    bank=12   addr=$9904
+    bank=12   addr=$9905
+    bank=12   addr=$9906
+    bank=12   addr=$9907
+    bank=12   addr=$9908
+    bank=12   addr=$9909
+    bank=12   addr=$990A
+    bank=12   addr=$990E
+    bank=12   addr=$990F
+    bank=12   addr=$9910
+    bank=12   addr=$9911
+    bank=12   addr=$9912
+    bank=12   addr=$9916
+    bank=12   addr=$9917
+    bank=12   addr=$9918
+    bank=12   addr=$9919
+    bank=12   addr=$991C
+    bank=12   addr=$9921
+    bank=12   addr=$9926
+    bank=12   addr=$992A
+    bank=12   addr=$992C
+    bank=12   addr=$992E
+    bank=12   addr=$992F
+    bank=12   addr=$9930
+    bank=12   addr=$9931
+    bank=12   addr=$9932
+    bank=12   addr=$9933
+    bank=12   addr=$9934
+    bank=12   addr=$9935
+    bank=12   addr=$9936
+    bank=12   addr=$9938
+    bank=12   addr=$9939
+    bank=12   addr=$993A
+    bank=12   addr=$993B
+    bank=12   addr=$993D
+    bank=12   addr=$993E
+    bank=12   addr=$9940
+    bank=12   addr=$9941
+    bank=12   addr=$9942
+    bank=12   addr=$9943
+    bank=12   addr=$9944
+    bank=12   addr=$9946
+    bank=12   addr=$9947
+    bank=12   addr=$9948
+    bank=12   addr=$9949
+    bank=12   addr=$994A
+    bank=12   addr=$994B
+    bank=12   addr=$994C
+    bank=12   addr=$994F
+    bank=12   addr=$9952
+    bank=12   addr=$9953
+    bank=12   addr=$9955
+    bank=12   addr=$9956
+    bank=12   addr=$9957
+    bank=12   addr=$9958
+    bank=12   addr=$9959
+    bank=12   addr=$995C
+    bank=12   addr=$995F
+    bank=12   addr=$9960
+    bank=12   addr=$9964
+    bank=12   addr=$9967
+    bank=12   addr=$9968
+    bank=12   addr=$9969
+    bank=12   addr=$996C
+    bank=12   addr=$996D
+    bank=12   addr=$9970
+    bank=12   addr=$9973
+    bank=12   addr=$9974
+    bank=12   addr=$9977
+    bank=12   addr=$9978
+    bank=12   addr=$997A
+    bank=12   addr=$997D
+    bank=12   addr=$997E
+    bank=12   addr=$9984
+    bank=12   addr=$9987
+    bank=12   addr=$998B
+    bank=12   addr=$998E
+    bank=12   addr=$9992
+    bank=12   addr=$9996
+    bank=12   addr=$9997
+    bank=12   addr=$999A
+    bank=12   addr=$999B
+    bank=12   addr=$999D
+    bank=12   addr=$99A3
+    bank=12   addr=$99A4
+    bank=12   addr=$99A5
+    bank=12   addr=$99A6
+    bank=12   addr=$99A8
+    bank=12   addr=$99A9
+    bank=12   addr=$99AE
+    bank=12   addr=$99AF
+    bank=12   addr=$99B0
+    bank=12   addr=$99B6
+    bank=12   addr=$99B8
+    bank=12   addr=$99BE
+    bank=12   addr=$99C1
+    bank=12   addr=$99C2
+    bank=12   addr=$99C5
+    bank=12   addr=$99C6
+    bank=12   addr=$99C9
+    bank=12   addr=$99CE
+    bank=12   addr=$99CF
+    bank=12   addr=$99D0
+    bank=12   addr=$99D4
+    bank=12   addr=$99D6
+    bank=12   addr=$99DB
+    bank=12   addr=$99DE
+    bank=12   addr=$99E7
+    bank=12   addr=$99EA
+    bank=12   addr=$99EE
+    bank=12   addr=$99EF
+    bank=12   addr=$99F0
+    bank=12   addr=$99F5
+    bank=12   addr=$99F6
+    bank=12   addr=$99FA
+    bank=12   addr=$99FD
+    bank=12   addr=$9A05
+    bank=12   addr=$9A07
+    bank=12   addr=$9A08
+    bank=12   addr=$9A10
+    bank=12   addr=$9A11
+    bank=12   addr=$9A12
+    bank=12   addr=$9A15
+    bank=12   addr=$9A17
+    bank=12   addr=$9A18
+    bank=12   addr=$9A1E
+    bank=12   addr=$9A1F
+    bank=12   addr=$9A20
+    bank=12   addr=$9A21
+    bank=12   addr=$9A22
+    bank=12   addr=$9A28
+    bank=12   addr=$9A29
+    bank=12   addr=$9A2A
+    bank=12   addr=$9A2B
+    bank=12   addr=$9A2D
+    bank=12   addr=$9A2E
+    bank=12   addr=$9A31
+    bank=12   addr=$9A35
+    bank=12   addr=$9A36
+    bank=12   addr=$9A38
+    bank=12   addr=$9A39
+    bank=12   addr=$9A3A
+    bank=12   addr=$9A3B
+    bank=12   addr=$9A3F
+    bank=12   addr=$9A47
+    bank=12   addr=$9A48
+    bank=12   addr=$9A4D
+    bank=12   addr=$9A4E
+    bank=12   addr=$9A4F
+    bank=12   addr=$9A51
+    bank=12   addr=$9A55
+    bank=12   addr=$9A56
+    bank=12   addr=$9A57
+    bank=12   addr=$9A59
+    bank=12   addr=$9A5A
+    bank=12   addr=$9A5B
+    bank=12   addr=$9A5C
+    bank=12   addr=$9A5D
+    bank=12   addr=$9A5E
+    bank=12   addr=$9A5F
+    bank=12   addr=$9A60
+    bank=12   addr=$9A61
+    bank=12   addr=$9A64
+    bank=12   addr=$9A65
+    bank=12   addr=$9A68
+    bank=12   addr=$9A7E
+    bank=12   addr=$9A81
+    bank=12   addr=$9A83
+    bank=12   addr=$9A87
+    bank=12   addr=$9A88
+    bank=12   addr=$9A8E
+    bank=12   addr=$9A94
+    bank=12   addr=$9A95
+    bank=12   addr=$9A98
+    bank=12   addr=$9A9B
+    bank=12   addr=$9A9C
+    bank=12   addr=$9AA6
+    bank=12   addr=$9AA7
+    bank=12   addr=$9AAE
+    bank=12   addr=$9AAF
+    bank=12   addr=$9AB0
+    bank=12   addr=$9AB4
+    bank=12   addr=$9AB7
+    bank=12   addr=$9AB8
+    bank=12   addr=$9ABB
+    bank=12   addr=$9ABC
+    bank=12   addr=$9AC2
+    bank=12   addr=$9AC4
+    bank=12   addr=$9AC8
+    bank=12   addr=$9AC9
+    bank=12   addr=$9ACF
+    bank=12   addr=$9AD0
+    bank=12   addr=$9AD6
+    bank=12   addr=$9ADA
+    bank=12   addr=$9ADF
+    bank=12   addr=$9AE0
+    bank=12   addr=$9AE7
+    bank=12   addr=$9AE8
+    bank=12   addr=$9AEF
+    bank=12   addr=$9AF0
+    bank=12   addr=$9AF2
+    bank=12   addr=$9AF3
+    bank=12   addr=$9AF4
+    bank=12   addr=$9AF5
+    bank=12   addr=$9AFA
+    bank=12   addr=$9AFD
+    bank=12   addr=$9B01
+    bank=12   addr=$9B07
+    bank=12   addr=$9B0A
+    bank=12   addr=$9B0B
+    bank=12   addr=$9B0C
+    bank=12   addr=$9B0D
+    bank=12   addr=$9B14
+    bank=12   addr=$9B1A
+    bank=12   addr=$9B1B
+    bank=12   addr=$9B1C
+    bank=12   addr=$9B1D
+    bank=12   addr=$9B20
+    bank=12   addr=$9B21
+    bank=12   addr=$9B22
+    bank=12   addr=$9B23
+    bank=12   addr=$9B2E
+    bank=12   addr=$9B30
+    bank=12   addr=$9B31
+    bank=12   addr=$9B32
+    bank=12   addr=$9B34
 
 ## JMP (\$xxFF) page-wrap erratum sites
   count: unique=0
 
 ## Discovery rejections (deduplicated by (bank, addr))
-  rejected_due_to_illegal_opcode: unique=171837  (listing first 1024)
+  rejected_due_to_illegal_opcode: unique=170628  (listing first 1024)
     bank=31   addr=$D197
     bank=31   addr=$D19A
     bank=31   addr=$D49B
@@ -2190,7 +2190,7 @@
     bank=31   addr=$C82D
     bank=31   addr=$FFE3
     bank=31   addr=$E785
-  rejected_due_to_brk_at_entry: unique=22099  (listing first 1024)
+  rejected_due_to_brk_at_entry: unique=21952  (listing first 1024)
     bank=31   addr=$D428
     bank=31   addr=$DB06
     bank=31   addr=$C994
@@ -3217,259 +3217,259 @@
     bank=2    addr=$A47B
 
 ## Full opcode histogram (non-zero buckets)
-  $00  BRK        mode=IMP   141936
-  $01  ORA        mode=INDX  46755
-  $02  ???  KIL   mode=IMP   39499
-  $03  SLO  SLO   mode=INDX  22567
-  $04  NOP*  NOP*  mode=ZP    23598
-  $05  ORA        mode=ZP    17040
-  $06  ASL        mode=ZP    16584
-  $07  SLO  SLO   mode=ZP    9598
-  $08  PHP        mode=IMP   21268
-  $09  ORA        mode=IMM   10417
-  $0A  ASL        mode=ACC   13199
-  $0B  ANC  AAC   mode=IMM   7119
-  $0C  NOP*  NOP*  mode=ABS   7026
-  $0D  ORA        mode=ABS   11132
-  $0E  ASL        mode=ABS   4434
-  $0F  SLO  SLO   mode=ABS   10861
-  $10  BPL        mode=REL   24048
-  $11  ORA        mode=INDY  15421
-  $12  ???  KIL   mode=IMP   3997
-  $13  SLO  SLO   mode=INDY  2468
-  $14  NOP*  NOP*  mode=ZPX   5425
-  $15  ORA        mode=ZPX   3120
-  $16  ASL        mode=ZPX   2748
-  $17  SLO  SLO   mode=ZPX   8231
-  $18  CLC        mode=IMP   21196
-  $19  ORA        mode=ABSY  5315
-  $1A  NOP  NOP*  mode=IMP   5479
-  $1B  SLO  SLO   mode=ABSY  3732
-  $1C  NOP*  NOP*  mode=ABSX  4783
-  $1D  ORA        mode=ABSX  3253
-  $1E  ASL        mode=ABSX  5417
-  $1F  SLO  SLO   mode=ABSX  3860
-  $20  JSR        mode=ABS   76038
-  $21  AND        mode=INDX  4635
-  $22  ???  KIL   mode=IMP   7194
-  $23  RLA  RLA   mode=INDX  3663
-  $24  BIT        mode=ZP    3995
-  $25  AND        mode=ZP    4054
-  $26  ROL        mode=ZP    3597
-  $27  RLA  RLA   mode=ZP    2746
-  $28  PLP        mode=IMP   5454
-  $29  AND        mode=IMM   12838
-  $2A  ROL        mode=ACC   4399
-  $2B  ANC  AAC   mode=IMM   2245
-  $2C  BIT        mode=ABS   2196
-  $2D  AND        mode=ABS   2577
-  $2E  ROL        mode=ABS   2104
-  $2F  RLA  RLA   mode=ABS   1504
-  $30  BMI        mode=REL   9833
-  $31  AND        mode=INDY  1667
-  $32  ???  KIL   mode=IMP   2217
-  $33  RLA  RLA   mode=INDY  1846
-  $34  NOP*  NOP*  mode=ZPX   2448
-  $35  AND        mode=ZPX   1697
-  $36  ROL        mode=ZPX   1989
-  $37  RLA  RLA   mode=ZPX   1762
-  $38  SEC        mode=IMP   14894
-  $39  AND        mode=ABSY  2525
-  $3A  NOP  NOP*  mode=IMP   2504
-  $3B  RLA  RLA   mode=ABSY  2163
-  $3C  NOP*  NOP*  mode=ABSX  2567
-  $3D  AND        mode=ABSX  1833
-  $3E  ROL        mode=ABSX  1851
-  $3F  RLA  RLA   mode=ABSX  2741
-  $40  RTI        mode=IMP   12215
-  $41  EOR        mode=INDX  6318
-  $42  ???  KIL   mode=IMP   3432
-  $43  SRE  SRE   mode=INDX  5165
-  $44  NOP*  NOP*  mode=ZP    3461
-  $45  EOR        mode=ZP    2781
-  $46  LSR        mode=ZP    2126
-  $47  SRE  SRE   mode=ZP    1678
-  $48  PHA        mode=IMP   12555
-  $49  EOR        mode=IMM   5332
-  $4A  LSR        mode=ACC   9083
-  $4B  ALR  ALR   mode=IMM   3294
-  $4C  JMP        mode=ABS   43890
-  $4D  EOR        mode=ABS   1999
-  $4E  LSR        mode=ABS   1478
-  $4F  SRE  SRE   mode=ABS   1017
-  $50  BVC        mode=REL   6518
-  $51  EOR        mode=INDY  4385
-  $52  ???  KIL   mode=IMP   3782
-  $53  SRE  SRE   mode=INDY  3939
-  $54  NOP*  NOP*  mode=ZPX   3804
-  $55  EOR        mode=ZPX   4916
-  $56  LSR        mode=ZPX   2342
-  $57  SRE  SRE   mode=ZPX   1160
-  $58  CLI        mode=IMP   2722
-  $59  EOR        mode=ABSY  1596
-  $5A  NOP  NOP*  mode=IMP   2674
-  $5B  SRE  SRE   mode=ABSY  1605
-  $5C  NOP*  NOP*  mode=ABSX  2198
-  $5D  EOR        mode=ABSX  1398
-  $5E  LSR        mode=ABSX  1699
-  $5F  SRE  SRE   mode=ABSX  1667
-  $60  RTS        mode=IMP   34308
-  $61  ADC        mode=INDX  2352
-  $62  ???  KIL   mode=IMP   4089
-  $63  RRA  RRA   mode=INDX  2096
-  $64  NOP*  NOP*  mode=ZP    1896
-  $65  ADC        mode=ZP    7201
-  $66  ROR        mode=ZP    1958
-  $67  RRA  RRA   mode=ZP    1187
-  $68  PLA        mode=IMP   13962
-  $69  ADC        mode=IMM   11020
-  $6A  ROR        mode=ACC   3266
-  $6B  ARR  ARR   mode=IMM   1310
-  $6C  JMP        mode=IND   2500
-  $6D  ADC        mode=ABS   3015
-  $6E  ROR        mode=ABS   2062
-  $6F  RRA  RRA   mode=ABS   1143
-  $70  BVS        mode=REL   2527
-  $71  ADC        mode=INDY  2205
-  $72  ???  KIL   mode=IMP   3903
-  $73  RRA  RRA   mode=INDY  1782
-  $74  NOP*  NOP*  mode=ZPX   2037
-  $75  ADC        mode=ZPX   2050
-  $76  ROR        mode=ZPX   2271
-  $77  RRA  RRA   mode=ZPX   1386
-  $78  SEI        mode=IMP   1668
-  $79  ADC        mode=ABSY  2574
-  $7A  NOP  NOP*  mode=IMP   1822
-  $7B  RRA  RRA   mode=ABSY  884
-  $7C  NOP*  NOP*  mode=ABSX  920
-  $7D  ADC        mode=ABSX  4596
-  $7E  ROR        mode=ABSX  1266
-  $7F  RRA  RRA   mode=ABSX  1961
-  $80  NOP  NOP*  mode=IMM   13239
-  $81  STA        mode=INDX  7117
-  $82  NOP  NOP*  mode=IMM   3218
-  $83  SAX  SAX   mode=INDX  6012
-  $84  STY        mode=ZP    6203
-  $85  STA        mode=ZP    38950
-  $86  STX        mode=ZP    6479
-  $87  SAX  SAX   mode=ZP    3065
-  $88  DEY        mode=IMP   9792
-  $89  NOP  NOP*  mode=IMM   2556
-  $8A  TXA        mode=IMP   5801
-  $8B  ???  XAA   mode=IMM   2778
-  $8C  STY        mode=ABS   7110
-  $8D  STA        mode=ABS   29507
-  $8E  STX        mode=ABS   4556
-  $8F  SAX  SAX   mode=ABS   3331
-  $90  BCC        mode=REL   31638
-  $91  STA        mode=INDY  4115
-  $92  ???  KIL   mode=IMP   3775
-  $93  ???  SHA   mode=INDY  2407
-  $94  STY        mode=ZPX   3884
-  $95  STA        mode=ZPX   7796
-  $96  STX        mode=ZPY   3776
-  $97  SAX  SAX   mode=ZPY   2988
-  $98  TYA        mode=IMP   11807
-  $99  STA        mode=ABSY  6890
-  $9A  TXS        mode=IMP   4270
-  $9B  ???  TAS   mode=ABSY  2149
-  $9C  ???  SHY   mode=ABSX  2312
-  $9D  STA        mode=ABSX  36721
-  $9E  ???  SHX   mode=ABSY  1160
-  $9F  ???  SHA   mode=ABSY  1294
-  $A0  LDY        mode=IMM   25701
-  $A1  LDA        mode=INDX  2847
-  $A2  LDX        mode=IMM   27022
-  $A3  LAX  LAX   mode=INDX  2471
-  $A4  LDY        mode=ZP    6799
-  $A5  LDA        mode=ZP    26152
-  $A6  LDX        mode=ZP    25306
-  $A7  LAX  LAX   mode=ZP    2596
-  $A8  TAY        mode=IMP   13252
-  $A9  LDA        mode=IMM   53629
-  $AA  TAX        mode=IMP   18112
-  $AB  LAX  LAX   mode=IMM   3830
-  $AC  LDY        mode=ABS   4574
-  $AD  LDA        mode=ABS   18181
-  $AE  LDX        mode=ABS   6242
-  $AF  LAX  LAX   mode=ABS   3946
-  $B0  BCS        mode=REL   21215
-  $B1  LDA        mode=INDY  15009
-  $B2  ???  KIL   mode=IMP   4179
-  $B3  LAX  LAX   mode=INDY  3563
-  $B4  LDY        mode=ZPX   4719
-  $B5  LDA        mode=ZPX   6679
-  $B6  LDX        mode=ZPY   2685
-  $B7  LAX  LAX   mode=ZPY   2806
-  $B8  CLV        mode=IMP   3714
-  $B9  LDA        mode=ABSY  18598
-  $BA  TSX        mode=IMP   3065
-  $BB  ???  LAS   mode=ABSY  2032
-  $BC  LDY        mode=ABSX  7652
-  $BD  LDA        mode=ABSX  28753
-  $BE  LDX        mode=ABSY  3230
-  $BF  LAX  LAX   mode=ABSY  2207
-  $C0  CPY        mode=IMM   8414
-  $C1  CMP        mode=INDX  3745
-  $C2  NOP  NOP*  mode=IMM   2366
-  $C3  DCP  DCP   mode=INDX  2089
-  $C4  CPY        mode=ZP    3473
-  $C5  CMP        mode=ZP    2860
-  $C6  DEC        mode=ZP    4195
-  $C7  DCP  DCP   mode=ZP    1312
-  $C8  INY        mode=IMP   14467
-  $C9  CMP        mode=IMM   16668
-  $CA  DEX        mode=IMP   3801
-  $CB  AXS  AXS   mode=IMM   1053
-  $CC  CPY        mode=ABS   1411
-  $CD  CMP        mode=ABS   2706
-  $CE  DEC        mode=ABS   1849
-  $CF  DCP  DCP   mode=ABS   1207
-  $D0  BNE        mode=REL   43059
-  $D1  CMP        mode=INDY  1917
-  $D2  ???  KIL   mode=IMP   2231
-  $D3  DCP  DCP   mode=INDY  1631
-  $D4  NOP*  NOP*  mode=ZPX   2493
-  $D5  CMP        mode=ZPX   1649
-  $D6  DEC        mode=ZPX   1242
-  $D7  DCP  DCP   mode=ZPX   779
-  $D8  CLD        mode=IMP   2484
-  $D9  CMP        mode=ABSY  3892
-  $DA  NOP  NOP*  mode=IMP   1546
-  $DB  DCP  DCP   mode=ABSY  727
-  $DC  NOP*  NOP*  mode=ABSX  3698
-  $DD  CMP        mode=ABSX  2180
-  $DE  DEC        mode=ABSX  8466
-  $DF  DCP  DCP   mode=ABSX  1665
-  $E0  CPX        mode=IMM   6211
-  $E1  SBC        mode=INDX  1147
-  $E2  NOP  NOP*  mode=IMM   3712
-  $E3  ISC  ISC   mode=INDX  1649
-  $E4  CPX        mode=ZP    2704
-  $E5  SBC        mode=ZP    4267
-  $E6  INC        mode=ZP    3784
-  $E7  ISC  ISC   mode=ZP    1773
-  $E8  INX        mode=IMP   5994
-  $E9  SBC        mode=IMM   4817
-  $EA  NOP        mode=IMP   1953
-  $EB  SBC  SBC*  mode=IMM   2294
-  $EC  CPX        mode=ABS   1999
-  $ED  SBC        mode=ABS   2949
-  $EE  INC        mode=ABS   2779
-  $EF  ISC  ISC   mode=ABS   1752
-  $F0  BEQ        mode=REL   27779
-  $F1  SBC        mode=INDY  6195
-  $F2  ???  KIL   mode=IMP   4419
-  $F3  ISC  ISC   mode=INDY  4293
-  $F4  NOP*  NOP*  mode=ZPX   13151
-  $F5  SBC        mode=ZPX   8395
-  $F6  INC        mode=ZPX   8232
-  $F7  ISC  ISC   mode=ZPX   9684
-  $F8  SED        mode=IMP   9973
-  $F9  SBC        mode=ABSY  1881
-  $FA  NOP  NOP*  mode=IMP   8305
-  $FB  ISC  ISC   mode=ABSY  3783
-  $FC  NOP*  NOP*  mode=ABSX  12468
-  $FD  SBC        mode=ABSX  7622
-  $FE  INC        mode=ABSX  9507
-  $FF  ISC  ISC   mode=ABSX  20928
+  $00  BRK        mode=IMP   130005
+  $01  ORA        mode=INDX  43063
+  $02  ???  KIL   mode=IMP   36533
+  $03  SLO  SLO   mode=INDX  21044
+  $04  NOP*  NOP*  mode=ZP    21550
+  $05  ORA        mode=ZP    15184
+  $06  ASL        mode=ZP    15529
+  $07  SLO  SLO   mode=ZP    9063
+  $08  PHP        mode=IMP   19301
+  $09  ORA        mode=IMM   8994
+  $0A  ASL        mode=ACC   11548
+  $0B  ANC  AAC   mode=IMM   6792
+  $0C  NOP*  NOP*  mode=ABS   6362
+  $0D  ORA        mode=ABS   10419
+  $0E  ASL        mode=ABS   3877
+  $0F  SLO  SLO   mode=ABS   8142
+  $10  BPL        mode=REL   21595
+  $11  ORA        mode=INDY  11273
+  $12  ???  KIL   mode=IMP   3511
+  $13  SLO  SLO   mode=INDY  2074
+  $14  NOP*  NOP*  mode=ZPX   4898
+  $15  ORA        mode=ZPX   3006
+  $16  ASL        mode=ZPX   2551
+  $17  SLO  SLO   mode=ZPX   7532
+  $18  CLC        mode=IMP   19120
+  $19  ORA        mode=ABSY  4870
+  $1A  NOP  NOP*  mode=IMP   5107
+  $1B  SLO  SLO   mode=ABSY  3658
+  $1C  NOP*  NOP*  mode=ABSX  4720
+  $1D  ORA        mode=ABSX  3110
+  $1E  ASL        mode=ABSX  5313
+  $1F  SLO  SLO   mode=ABSX  3890
+  $20  JSR        mode=ABS   67344
+  $21  AND        mode=INDX  4317
+  $22  ???  KIL   mode=IMP   6747
+  $23  RLA  RLA   mode=INDX  3397
+  $24  BIT        mode=ZP    3537
+  $25  AND        mode=ZP    3329
+  $26  ROL        mode=ZP    3023
+  $27  RLA  RLA   mode=ZP    2577
+  $28  PLP        mode=IMP   4989
+  $29  AND        mode=IMM   11239
+  $2A  ROL        mode=ACC   3915
+  $2B  ANC  AAC   mode=IMM   2115
+  $2C  BIT        mode=ABS   2006
+  $2D  AND        mode=ABS   2313
+  $2E  ROL        mode=ABS   1839
+  $2F  RLA  RLA   mode=ABS   1407
+  $30  BMI        mode=REL   9018
+  $31  AND        mode=INDY  1566
+  $32  ???  KIL   mode=IMP   2074
+  $33  RLA  RLA   mode=INDY  1659
+  $34  NOP*  NOP*  mode=ZPX   2036
+  $35  AND        mode=ZPX   1496
+  $36  ROL        mode=ZPX   1774
+  $37  RLA  RLA   mode=ZPX   1395
+  $38  SEC        mode=IMP   13781
+  $39  AND        mode=ABSY  2188
+  $3A  NOP  NOP*  mode=IMP   2238
+  $3B  RLA  RLA   mode=ABSY  1997
+  $3C  NOP*  NOP*  mode=ABSX  2256
+  $3D  AND        mode=ABSX  1562
+  $3E  ROL        mode=ABSX  1704
+  $3F  RLA  RLA   mode=ABSX  2556
+  $40  RTI        mode=IMP   9871
+  $41  EOR        mode=INDX  5423
+  $42  ???  KIL   mode=IMP   3100
+  $43  SRE  SRE   mode=INDX  4871
+  $44  NOP*  NOP*  mode=ZP    2948
+  $45  EOR        mode=ZP    2420
+  $46  LSR        mode=ZP    1626
+  $47  SRE  SRE   mode=ZP    1401
+  $48  PHA        mode=IMP   10443
+  $49  EOR        mode=IMM   4914
+  $4A  LSR        mode=ACC   7562
+  $4B  ALR  ALR   mode=IMM   2915
+  $4C  JMP        mode=ABS   37082
+  $4D  EOR        mode=ABS   1723
+  $4E  LSR        mode=ABS   1319
+  $4F  SRE  SRE   mode=ABS   860
+  $50  BVC        mode=REL   6102
+  $51  EOR        mode=INDY  3980
+  $52  ???  KIL   mode=IMP   3318
+  $53  SRE  SRE   mode=INDY  3496
+  $54  NOP*  NOP*  mode=ZPX   3486
+  $55  EOR        mode=ZPX   4544
+  $56  LSR        mode=ZPX   2143
+  $57  SRE  SRE   mode=ZPX   1081
+  $58  CLI        mode=IMP   2349
+  $59  EOR        mode=ABSY  1526
+  $5A  NOP  NOP*  mode=IMP   2391
+  $5B  SRE  SRE   mode=ABSY  1501
+  $5C  NOP*  NOP*  mode=ABSX  1954
+  $5D  EOR        mode=ABSX  1231
+  $5E  LSR        mode=ABSX  1535
+  $5F  SRE  SRE   mode=ABSX  1538
+  $60  RTS        mode=IMP   31356
+  $61  ADC        mode=INDX  2179
+  $62  ???  KIL   mode=IMP   3690
+  $63  RRA  RRA   mode=INDX  1967
+  $64  NOP*  NOP*  mode=ZP    1705
+  $65  ADC        mode=ZP    5958
+  $66  ROR        mode=ZP    1653
+  $67  RRA  RRA   mode=ZP    987
+  $68  PLA        mode=IMP   11700
+  $69  ADC        mode=IMM   9616
+  $6A  ROR        mode=ACC   3031
+  $6B  ARR  ARR   mode=IMM   1260
+  $6C  JMP        mode=IND   2150
+  $6D  ADC        mode=ABS   2750
+  $6E  ROR        mode=ABS   1912
+  $6F  RRA  RRA   mode=ABS   1073
+  $70  BVS        mode=REL   2364
+  $71  ADC        mode=INDY  2173
+  $72  ???  KIL   mode=IMP   3736
+  $73  RRA  RRA   mode=INDY  1597
+  $74  NOP*  NOP*  mode=ZPX   1733
+  $75  ADC        mode=ZPX   1696
+  $76  ROR        mode=ZPX   1798
+  $77  RRA  RRA   mode=ZPX   1247
+  $78  SEI        mode=IMP   1551
+  $79  ADC        mode=ABSY  2299
+  $7A  NOP  NOP*  mode=IMP   1606
+  $7B  RRA  RRA   mode=ABSY  860
+  $7C  NOP*  NOP*  mode=ABSX  803
+  $7D  ADC        mode=ABSX  4057
+  $7E  ROR        mode=ABSX  1106
+  $7F  RRA  RRA   mode=ABSX  1833
+  $80  NOP  NOP*  mode=IMM   10948
+  $81  STA        mode=INDX  5512
+  $82  NOP  NOP*  mode=IMM   2773
+  $83  SAX  SAX   mode=INDX  5714
+  $84  STY        mode=ZP    5641
+  $85  STA        mode=ZP    32058
+  $86  STX        mode=ZP    5382
+  $87  SAX  SAX   mode=ZP    2841
+  $88  DEY        mode=IMP   8417
+  $89  NOP  NOP*  mode=IMM   2250
+  $8A  TXA        mode=IMP   4828
+  $8B  ???  XAA   mode=IMM   2524
+  $8C  STY        mode=ABS   6394
+  $8D  STA        mode=ABS   26579
+  $8E  STX        mode=ABS   4137
+  $8F  SAX  SAX   mode=ABS   2872
+  $90  BCC        mode=REL   27435
+  $91  STA        mode=INDY  3327
+  $92  ???  KIL   mode=IMP   3460
+  $93  ???  SHA   mode=INDY  2211
+  $94  STY        mode=ZPX   3052
+  $95  STA        mode=ZPX   6684
+  $96  STX        mode=ZPY   2982
+  $97  SAX  SAX   mode=ZPY   2253
+  $98  TYA        mode=IMP   9479
+  $99  STA        mode=ABSY  5727
+  $9A  TXS        mode=IMP   3108
+  $9B  ???  TAS   mode=ABSY  1626
+  $9C  ???  SHY   mode=ABSX  1867
+  $9D  STA        mode=ABSX  32175
+  $9E  ???  SHX   mode=ABSY  1002
+  $9F  ???  SHA   mode=ABSY  1169
+  $A0  LDY        mode=IMM   22070
+  $A1  LDA        mode=INDX  2548
+  $A2  LDX        mode=IMM   23235
+  $A3  LAX  LAX   mode=INDX  2091
+  $A4  LDY        mode=ZP    5824
+  $A5  LDA        mode=ZP    22922
+  $A6  LDX        mode=ZP    21848
+  $A7  LAX  LAX   mode=ZP    2173
+  $A8  TAY        mode=IMP   11680
+  $A9  LDA        mode=IMM   46961
+  $AA  TAX        mode=IMP   16525
+  $AB  LAX  LAX   mode=IMM   3154
+  $AC  LDY        mode=ABS   3979
+  $AD  LDA        mode=ABS   16433
+  $AE  LDX        mode=ABS   5115
+  $AF  LAX  LAX   mode=ABS   3052
+  $B0  BCS        mode=REL   18528
+  $B1  LDA        mode=INDY  10983
+  $B2  ???  KIL   mode=IMP   3631
+  $B3  LAX  LAX   mode=INDY  3165
+  $B4  LDY        mode=ZPX   4003
+  $B5  LDA        mode=ZPX   5930
+  $B6  LDX        mode=ZPY   2417
+  $B7  LAX  LAX   mode=ZPY   2376
+  $B8  CLV        mode=IMP   3423
+  $B9  LDA        mode=ABSY  17005
+  $BA  TSX        mode=IMP   2713
+  $BB  ???  LAS   mode=ABSY  1782
+  $BC  LDY        mode=ABSX  6723
+  $BD  LDA        mode=ABSX  25163
+  $BE  LDX        mode=ABSY  2904
+  $BF  LAX  LAX   mode=ABSY  1682
+  $C0  CPY        mode=IMM   7498
+  $C1  CMP        mode=INDX  3319
+  $C2  NOP  NOP*  mode=IMM   2247
+  $C3  DCP  DCP   mode=INDX  1983
+  $C4  CPY        mode=ZP    3038
+  $C5  CMP        mode=ZP    2396
+  $C6  DEC        mode=ZP    3788
+  $C7  DCP  DCP   mode=ZP    1193
+  $C8  INY        mode=IMP   11851
+  $C9  CMP        mode=IMM   15502
+  $CA  DEX        mode=IMP   3413
+  $CB  AXS  AXS   mode=IMM   865
+  $CC  CPY        mode=ABS   1273
+  $CD  CMP        mode=ABS   2429
+  $CE  DEC        mode=ABS   1675
+  $CF  DCP  DCP   mode=ABS   1001
+  $D0  BNE        mode=REL   38883
+  $D1  CMP        mode=INDY  1580
+  $D2  ???  KIL   mode=IMP   2042
+  $D3  DCP  DCP   mode=INDY  1261
+  $D4  NOP*  NOP*  mode=ZPX   2112
+  $D5  CMP        mode=ZPX   1365
+  $D6  DEC        mode=ZPX   1090
+  $D7  DCP  DCP   mode=ZPX   596
+  $D8  CLD        mode=IMP   2161
+  $D9  CMP        mode=ABSY  3184
+  $DA  NOP  NOP*  mode=IMP   1366
+  $DB  DCP  DCP   mode=ABSY  645
+  $DC  NOP*  NOP*  mode=ABSX  3160
+  $DD  CMP        mode=ABSX  1986
+  $DE  DEC        mode=ABSX  7751
+  $DF  DCP  DCP   mode=ABSX  1520
+  $E0  CPX        mode=IMM   5923
+  $E1  SBC        mode=INDX  981
+  $E2  NOP  NOP*  mode=IMM   3386
+  $E3  ISC  ISC   mode=INDX  1537
+  $E4  CPX        mode=ZP    2388
+  $E5  SBC        mode=ZP    3747
+  $E6  INC        mode=ZP    3212
+  $E7  ISC  ISC   mode=ZP    1485
+  $E8  INX        mode=IMP   5450
+  $E9  SBC        mode=IMM   4358
+  $EA  NOP        mode=IMP   1842
+  $EB  SBC  SBC*  mode=IMM   2087
+  $EC  CPX        mode=ABS   1722
+  $ED  SBC        mode=ABS   2728
+  $EE  INC        mode=ABS   2633
+  $EF  ISC  ISC   mode=ABS   1464
+  $F0  BEQ        mode=REL   26320
+  $F1  SBC        mode=INDY  6078
+  $F2  ???  KIL   mode=IMP   4267
+  $F3  ISC  ISC   mode=INDY  4054
+  $F4  NOP*  NOP*  mode=ZPX   13258
+  $F5  SBC        mode=ZPX   8502
+  $F6  INC        mode=ZPX   8244
+  $F7  ISC  ISC   mode=ZPX   6748
+  $F8  SED        mode=IMP   8496
+  $F9  SBC        mode=ABSY  1680
+  $FA  NOP  NOP*  mode=IMP   8198
+  $FB  ISC  ISC   mode=ABSY  3645
+  $FC  NOP*  NOP*  mode=ABSX  11541
+  $FD  SBC        mode=ABSX  7548
+  $FE  INC        mode=ABSX  9009
+  $FF  ISC  ISC   mode=ABSX  20227
