@@ -55,6 +55,7 @@ include(${CMAKE_SOURCE_DIR}/recomp-ui/recomp_ui.cmake)
 recomp_target_launcher_ui(KirbysAdventureRecomp BOXART ${CMAKE_SOURCE_DIR}/boxart.tga)
 target_compile_definitions(KirbysAdventureRecomp PRIVATE NESRECOMP_GAME_BATTERY)
 target_compile_definitions(KirbysAdventureRecomp PRIVATE
+    NESRECOMP_SPLIT_PARTS_EXTERNAL
     $<$<CONFIG:Debug>:RECOMP_STACK_TRACKING>
 )
 
