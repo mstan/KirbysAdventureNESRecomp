@@ -15,11 +15,16 @@ include(${NESRECOMP_ROOT}/runner/runner.cmake)
 list(APPEND CMAKE_PREFIX_PATH "${NESRECOMP_ROOT}/runner/external/SDL2/cmake")
 find_package(SDL2 REQUIRED)
 
+file(GLOB KIRBY_GENERATED_BANK_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_SOURCE_DIR}/generated/kirbys-adventure_full_bank*.c"
+)
+
 add_executable(KirbysAdventureRecomp
     ${NESRECOMP_RUNNER_SOURCES}
     extras.c
     generated/kirbys-adventure_full.c
     generated/kirbys-adventure_dispatch.c
+    ${KIRBY_GENERATED_BANK_SOURCES}
 )
 
 target_include_directories(KirbysAdventureRecomp PRIVATE
@@ -49,6 +54,9 @@ endif()
 include(${CMAKE_SOURCE_DIR}/recomp-ui/recomp_ui.cmake)
 recomp_target_launcher_ui(KirbysAdventureRecomp BOXART ${CMAKE_SOURCE_DIR}/boxart.tga)
 target_compile_definitions(KirbysAdventureRecomp PRIVATE NESRECOMP_GAME_BATTERY)
+target_compile_definitions(KirbysAdventureRecomp PRIVATE
+    $<$<CONFIG:Debug>:RECOMP_STACK_TRACKING>
+)
 
 # Single-player (one controller) — hide the launcher's Player 2 card.
 target_compile_definitions(KirbysAdventureRecomp PRIVATE NESRECOMP_GAME_PLAYERS=1)

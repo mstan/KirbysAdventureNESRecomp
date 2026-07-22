@@ -1,0 +1,17 @@
+WAIT 900
+SCREENSHOT C:\temp\kirby_attract_0900.png
+WAIT 900
+SCREENSHOT C:\temp\kirby_attract_1800.png
+WAIT 900
+SCREENSHOT C:\temp\kirby_attract_2700.png
+WAIT 900
+SCREENSHOT C:\temp\kirby_attract_3600.png
+WAIT 900
+SCREENSHOT C:\temp\kirby_attract_4500.png
+WAIT 900
+SCREENSHOT C:\temp\kirby_attract_5400.png
+WAIT 900
+SCREENSHOT C:\temp\kirby_attract_6300.png
+WAIT 900
+SCREENSHOT C:\temp\kirby_attract_7200.png
+EXIT 0

@@ -1,0 +1,27 @@
+# Press through title/file-start windows and capture visual checkpoints.
+WAIT 900
+SCREENSHOT C:\temp\kirby_title_0900.png
+HOLD START
+WAIT 10
+RELEASE START
+WAIT 240
+HOLD START
+WAIT 10
+RELEASE START
+WAIT 240
+HOLD START
+WAIT 10
+RELEASE START
+WAIT 900
+SCREENSHOT C:\temp\kirby_gameplay_2300.png
+HOLD RIGHT
+WAIT 90
+RELEASE RIGHT
+HOLD A
+WAIT 16
+RELEASE A
+WAIT 600
+SCREENSHOT C:\temp\kirby_gameplay_3000.png
+WAIT 2000
+SCREENSHOT C:\temp\kirby_gameplay_5000.png
+EXIT 0
