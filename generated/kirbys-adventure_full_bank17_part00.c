@@ -14480,7 +14480,7 @@ label_97F8:;
 label_97FB:;
     /* $97FB: D0 */ maybe_trigger_vblank(2); if (!g_cpu.Z) { maybe_trigger_vblank(2); goto label_985E; }
 label_97FD:;
-    /* $97FD: 4C */ maybe_trigger_vblank(3); maybe_trigger_vblank(2); call_by_address_tail(0x98BB, 17); return;
+    /* $97FD: 4C */ maybe_trigger_vblank(3); maybe_trigger_vblank(2); if (nes_dispatch_indirect_continuation(0x98BB, 17, 0x98D8)) goto label_98D9; return;
 label_9800:;
     /* $9800: AE */ maybe_trigger_vblank(4); g_cpu.X = nes_read(0x006E); FLAG_NZ(g_cpu.X);
 label_9803:;
