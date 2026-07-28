@@ -18040,10 +18040,9 @@ void func_EAE0(void) {
 void func_D91E_body(int _entry) {
     switch (_entry) {
         case 1: goto label_D923;
-        case 2: goto label_D920;
-        case 3: goto label_D941;
-        case 4: goto label_D92D;
-        case 5: goto label_D92F;
+        case 2: goto label_D941;
+        case 3: goto label_D92D;
+        case 4: goto label_D92F;
     }
 label_D91E:;
     /* $D91E: A6 */ nes_instruction_boundary(0xD91E, 3); g_cpu.X = nes_read(0xD8); FLAG_NZ(g_cpu.X);
@@ -18112,21 +18111,11 @@ void func_D923(void) {
 #endif
 }
 
-void func_D920(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_D920");
-#endif
-    func_D91E_body(2);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
 void func_D941(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_D941");
 #endif
-    func_D91E_body(3);
+    func_D91E_body(2);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -18136,7 +18125,7 @@ void func_D92D(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_D92D");
 #endif
-    func_D91E_body(4);
+    func_D91E_body(3);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -18146,7 +18135,7 @@ void func_D92F(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_D92F");
 #endif
-    func_D91E_body(5);
+    func_D91E_body(4);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif

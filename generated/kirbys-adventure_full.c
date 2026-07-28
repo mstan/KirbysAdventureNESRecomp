@@ -9362,16 +9362,6 @@ void func_A5B0_b18(void) {
 #endif
 }
 
-void func_A524_b18(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_A524_b18");
-#endif
-    (void)nes_interp_dispatch_bank(0xA524, 0xA524, 18);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
 void func_A320_b18(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_A320_b18");
