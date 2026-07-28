@@ -50,7 +50,7 @@ if(MSVC)
 endif()
 
 # ---- Pre-boot GUI launcher (recomp-ui / Dear ImGui) ----
-# recomp-ui/ is a directory junction -> the shared recomp-ui checkout.
+# recomp-ui/ is the pinned shared launcher submodule.
 include(${CMAKE_SOURCE_DIR}/recomp-ui/recomp_ui.cmake)
 recomp_target_launcher_ui(KirbysAdventureRecomp BOXART ${CMAKE_SOURCE_DIR}/boxart.tga)
 target_compile_definitions(KirbysAdventureRecomp PRIVATE NESRECOMP_GAME_BATTERY)
