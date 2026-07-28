@@ -1,9 +1,9 @@
 # NESRecomp coverage report
 # ROM: 32 PRG banks x 16KB, mapper 4
-# Analyzed functions: 10319  Reachable instructions: 1766460
+# Analyzed functions: 10325  Reachable instructions: 1766730
 
 ## Reachable opcode classes
-  OFFICIAL                                            count=1234668   distinct_bytes=150
+  OFFICIAL                                            count=1234938   distinct_bytes=150
   BRK (official)                                      count=129840    distinct_bytes=1
   LAX (unofficial, implemented)                       count=17508     distinct_bytes=7
   NOP/DOP/TOP (unofficial, implemented)               count=126263    distinct_bytes=27
@@ -3227,13 +3227,13 @@
   $07  SLO  SLO   mode=ZP    9046
   $08  PHP        mode=IMP   19220
   $09  ORA        mode=IMM   8848
-  $0A  ASL        mode=ACC   11337
+  $0A  ASL        mode=ACC   11338
   $0B  ANC  AAC   mode=IMM   6781
   $0C  NOP*  NOP*  mode=ABS   6304
-  $0D  ORA        mode=ABS   10252
+  $0D  ORA        mode=ABS   10253
   $0E  ASL        mode=ABS   3836
   $0F  SLO  SLO   mode=ABS   8142
-  $10  BPL        mode=REL   21144
+  $10  BPL        mode=REL   21148
   $11  ORA        mode=INDY  11287
   $12  ???  KIL   mode=IMP   3464
   $13  SLO  SLO   mode=INDY  2060
@@ -3241,7 +3241,7 @@
   $15  ORA        mode=ZPX   2990
   $16  ASL        mode=ZPX   2524
   $17  SLO  SLO   mode=ZPX   7469
-  $18  CLC        mode=IMP   18883
+  $18  CLC        mode=IMP   18890
   $19  ORA        mode=ABSY  4856
   $1A  NOP  NOP*  mode=IMP   5068
   $1B  SLO  SLO   mode=ABSY  3613
@@ -3249,7 +3249,7 @@
   $1D  ORA        mode=ABSX  3088
   $1E  ASL        mode=ABSX  5283
   $1F  SLO  SLO   mode=ABSX  3865
-  $20  JSR        mode=ABS   66867
+  $20  JSR        mode=ABS   66880
   $21  AND        mode=INDX  4247
   $22  ???  KIL   mode=IMP   6686
   $23  RLA  RLA   mode=INDX  3360
@@ -3258,7 +3258,7 @@
   $26  ROL        mode=ZP    2987
   $27  RLA  RLA   mode=ZP    2553
   $28  PLP        mode=IMP   4940
-  $29  AND        mode=IMM   11043
+  $29  AND        mode=IMM   11047
   $2A  ROL        mode=ACC   3860
   $2B  ANC  AAC   mode=IMM   2080
   $2C  BIT        mode=ABS   1997
@@ -3273,7 +3273,7 @@
   $35  AND        mode=ZPX   1492
   $36  ROL        mode=ZPX   1772
   $37  RLA  RLA   mode=ZPX   1387
-  $38  SEC        mode=IMP   13578
+  $38  SEC        mode=IMP   13585
   $39  AND        mode=ABSY  2176
   $3A  NOP  NOP*  mode=IMP   2217
   $3B  RLA  RLA   mode=ABSY  1944
@@ -3289,11 +3289,11 @@
   $45  EOR        mode=ZP    2386
   $46  LSR        mode=ZP    1592
   $47  SRE  SRE   mode=ZP    1308
-  $48  PHA        mode=IMP   10255
-  $49  EOR        mode=IMM   4843
-  $4A  LSR        mode=ACC   7261
+  $48  PHA        mode=IMP   10261
+  $49  EOR        mode=IMM   4848
+  $4A  LSR        mode=ACC   7262
   $4B  ALR  ALR   mode=IMM   2835
-  $4C  JMP        mode=ABS   36939
+  $4C  JMP        mode=ABS   36947
   $4D  EOR        mode=ABS   1614
   $4E  LSR        mode=ABS   1270
   $4F  SRE  SRE   mode=ABS   824
@@ -3313,16 +3313,16 @@
   $5D  EOR        mode=ABSX  1207
   $5E  LSR        mode=ABSX  1510
   $5F  SRE  SRE   mode=ABSX  1519
-  $60  RTS        mode=IMP   30841
+  $60  RTS        mode=IMP   30850
   $61  ADC        mode=INDX  2160
   $62  ???  KIL   mode=IMP   3676
   $63  RRA  RRA   mode=INDX  1956
   $64  NOP*  NOP*  mode=ZP    1656
-  $65  ADC        mode=ZP    5799
+  $65  ADC        mode=ZP    5800
   $66  ROR        mode=ZP    1640
   $67  RRA  RRA   mode=ZP    957
-  $68  PLA        mode=IMP   11590
-  $69  ADC        mode=IMM   9471
+  $68  PLA        mode=IMP   11599
+  $69  ADC        mode=IMM   9477
   $6A  ROR        mode=ACC   2996
   $6B  ARR  ARR   mode=IMM   1251
   $6C  JMP        mode=IND   2129
@@ -3334,7 +3334,7 @@
   $72  ???  KIL   mode=IMP   3739
   $73  RRA  RRA   mode=INDY  1592
   $74  NOP*  NOP*  mode=ZPX   1691
-  $75  ADC        mode=ZPX   1684
+  $75  ADC        mode=ZPX   1685
   $76  ROR        mode=ZPX   1796
   $77  RRA  RRA   mode=ZPX   1242
   $78  SEI        mode=IMP   1527
@@ -3342,7 +3342,7 @@
   $7A  NOP  NOP*  mode=IMP   1608
   $7B  RRA  RRA   mode=ABSY  860
   $7C  NOP*  NOP*  mode=ABSX  795
-  $7D  ADC        mode=ABSX  4006
+  $7D  ADC        mode=ABSX  4007
   $7E  ROR        mode=ABSX  1093
   $7F  RRA  RRA   mode=ABSX  1818
   $80  NOP  NOP*  mode=IMM   10909
@@ -3350,23 +3350,23 @@
   $82  NOP  NOP*  mode=IMM   2740
   $83  SAX  SAX   mode=INDX  5708
   $84  STY        mode=ZP    5590
-  $85  STA        mode=ZP    31396
+  $85  STA        mode=ZP    31418
   $86  STX        mode=ZP    5257
   $87  SAX  SAX   mode=ZP    2829
   $88  DEY        mode=IMP   8299
   $89  NOP  NOP*  mode=IMM   2220
-  $8A  TXA        mode=IMP   4797
+  $8A  TXA        mode=IMP   4799
   $8B  ???  XAA   mode=IMM   2458
   $8C  STY        mode=ABS   6244
-  $8D  STA        mode=ABS   25815
+  $8D  STA        mode=ABS   25820
   $8E  STX        mode=ABS   4102
   $8F  SAX  SAX   mode=ABS   2864
-  $90  BCC        mode=REL   27275
+  $90  BCC        mode=REL   27281
   $91  STA        mode=INDY  3290
   $92  ???  KIL   mode=IMP   3438
   $93  ???  SHA   mode=INDY  2208
   $94  STY        mode=ZPX   3058
-  $95  STA        mode=ZPX   6634
+  $95  STA        mode=ZPX   6636
   $96  STX        mode=ZPY   2985
   $97  SAX  SAX   mode=ZPY   2239
   $98  TYA        mode=IMP   9393
@@ -3374,39 +3374,39 @@
   $9A  TXS        mode=IMP   3098
   $9B  ???  TAS   mode=ABSY  1620
   $9C  ???  SHY   mode=ABSX  1870
-  $9D  STA        mode=ABSX  31656
+  $9D  STA        mode=ABSX  31662
   $9E  ???  SHX   mode=ABSY  1009
   $9F  ???  SHA   mode=ABSY  1144
-  $A0  LDY        mode=IMM   21732
+  $A0  LDY        mode=IMM   21741
   $A1  LDA        mode=INDX  2531
-  $A2  LDX        mode=IMM   23084
+  $A2  LDX        mode=IMM   23088
   $A3  LAX  LAX   mode=INDX  2071
-  $A4  LDY        mode=ZP    5776
-  $A5  LDA        mode=ZP    22462
-  $A6  LDX        mode=ZP    21475
+  $A4  LDY        mode=ZP    5777
+  $A5  LDA        mode=ZP    22470
+  $A6  LDX        mode=ZP    21488
   $A7  LAX  LAX   mode=ZP    2103
   $A8  TAY        mode=IMP   11486
-  $A9  LDA        mode=IMM   46010
-  $AA  TAX        mode=IMP   16400
+  $A9  LDA        mode=IMM   46037
+  $AA  TAX        mode=IMP   16408
   $AB  LAX  LAX   mode=IMM   3100
   $AC  LDY        mode=ABS   3947
-  $AD  LDA        mode=ABS   16113
+  $AD  LDA        mode=ABS   16114
   $AE  LDX        mode=ABS   5051
   $AF  LAX  LAX   mode=ABS   3030
-  $B0  BCS        mode=REL   18325
+  $B0  BCS        mode=REL   18332
   $B1  LDA        mode=INDY  10754
   $B2  ???  KIL   mode=IMP   3583
   $B3  LAX  LAX   mode=INDY  3150
   $B4  LDY        mode=ZPX   3993
-  $B5  LDA        mode=ZPX   5929
+  $B5  LDA        mode=ZPX   5939
   $B6  LDX        mode=ZPY   2444
   $B7  LAX  LAX   mode=ZPY   2378
   $B8  CLV        mode=IMP   3409
-  $B9  LDA        mode=ABSY  16587
+  $B9  LDA        mode=ABSY  16585
   $BA  TSX        mode=IMP   2688
   $BB  ???  LAS   mode=ABSY  1766
-  $BC  LDY        mode=ABSX  6631
-  $BD  LDA        mode=ABSX  24748
+  $BC  LDY        mode=ABSX  6632
+  $BD  LDA        mode=ABSX  24758
   $BE  LDX        mode=ABSY  2876
   $BF  LAX  LAX   mode=ABSY  1676
   $C0  CPY        mode=IMM   7386
@@ -3415,17 +3415,17 @@
   $C3  DCP  DCP   mode=INDX  1982
   $C4  CPY        mode=ZP    3020
   $C5  CMP        mode=ZP    2391
-  $C6  DEC        mode=ZP    3660
+  $C6  DEC        mode=ZP    3661
   $C7  DCP  DCP   mode=ZP    1169
   $C8  INY        mode=IMP   11434
-  $C9  CMP        mode=IMM   15288
+  $C9  CMP        mode=IMM   15296
   $CA  DEX        mode=IMP   3150
   $CB  AXS  AXS   mode=IMM   862
   $CC  CPY        mode=ABS   1242
   $CD  CMP        mode=ABS   2333
   $CE  DEC        mode=ABS   1675
   $CF  DCP  DCP   mode=ABS   990
-  $D0  BNE        mode=REL   38148
+  $D0  BNE        mode=REL   38161
   $D1  CMP        mode=INDY  1579
   $D2  ???  KIL   mode=IMP   2029
   $D3  DCP  DCP   mode=INDY  1263
@@ -3438,26 +3438,26 @@
   $DA  NOP  NOP*  mode=IMP   1341
   $DB  DCP  DCP   mode=ABSY  627
   $DC  NOP*  NOP*  mode=ABSX  3198
-  $DD  CMP        mode=ABSX  1929
-  $DE  DEC        mode=ABSX  7717
+  $DD  CMP        mode=ABSX  1933
+  $DE  DEC        mode=ABSX  7716
   $DF  DCP  DCP   mode=ABSX  1522
-  $E0  CPX        mode=IMM   5858
+  $E0  CPX        mode=IMM   5859
   $E1  SBC        mode=INDX  964
   $E2  NOP  NOP*  mode=IMM   3344
   $E3  ISC  ISC   mode=INDX  1534
   $E4  CPX        mode=ZP    2343
-  $E5  SBC        mode=ZP    3708
+  $E5  SBC        mode=ZP    3715
   $E6  INC        mode=ZP    3125
   $E7  ISC  ISC   mode=ZP    1473
-  $E8  INX        mode=IMP   5417
-  $E9  SBC        mode=IMM   4294
+  $E8  INX        mode=IMP   5419
+  $E9  SBC        mode=IMM   4297
   $EA  NOP        mode=IMP   1810
   $EB  SBC  SBC*  mode=IMM   2079
   $EC  CPX        mode=ABS   1707
   $ED  SBC        mode=ABS   2687
   $EE  INC        mode=ABS   2598
   $EF  ISC  ISC   mode=ABS   1464
-  $F0  BEQ        mode=REL   26046
+  $F0  BEQ        mode=REL   26051
   $F1  SBC        mode=INDY  6054
   $F2  ???  KIL   mode=IMP   4255
   $F3  ISC  ISC   mode=INDY  4027
@@ -3471,5 +3471,5 @@
   $FB  ISC  ISC   mode=ABSY  3625
   $FC  NOP*  NOP*  mode=ABSX  11536
   $FD  SBC        mode=ABSX  7546
-  $FE  INC        mode=ABSX  8894
+  $FE  INC        mode=ABSX  8897
   $FF  ISC  ISC   mode=ABSX  20175

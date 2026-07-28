@@ -22582,6 +22582,32 @@ void func_F4D2(void) {
 #endif
 }
 
+void func_F4C6(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_F4C6");
+#endif
+label_F4C6:;
+    /* $F4C6: A5 */ maybe_trigger_vblank(3); g_cpu.A = nes_read(0x12); FLAG_NZ(g_cpu.A);
+label_F4C8:;
+    /* $F4C8: C9 */ maybe_trigger_vblank(2); { int r=g_cpu.A-0x08; g_cpu.C=(g_cpu.A>=0x08)?1:0; FLAG_NZ(r&0xFF); }
+label_F4CA:;
+    /* $F4CA: 90 */ maybe_trigger_vblank(2); if (!g_cpu.C) { call_by_address_tail((uint16_t)(g_code_window_base | 0x14A8), -1); return; }
+label_F4CC:;
+    /* $F4CC: 29 */ maybe_trigger_vblank(2); g_cpu.A &= 0x07; FLAG_NZ(g_cpu.A);
+label_F4CE:;
+    /* $F4CE: 0A */ maybe_trigger_vblank(2); g_cpu.C = (g_cpu.A>>7)&1; g_cpu.A = (g_cpu.A<<1)&0xFF; FLAG_NZ(g_cpu.A);
+label_F4CF:;
+    /* $F4CF: 18 */ maybe_trigger_vblank(2); g_cpu.C = 0;
+label_F4D0:;
+    /* $F4D0: 69 */ maybe_trigger_vblank(2); { uint16_t r = g_cpu.A + 0x10 + g_cpu.C; FLAG_NZC_ADD(r,g_cpu.A,0x10); g_cpu.A=r&0xFF; }
+label_F4D2:;
+    /* $F4D2: 38 */ maybe_trigger_vblank(2); g_cpu.C = 1;
+label_F4D3:;
+    /* $F4D3: E5 */ maybe_trigger_vblank(3); { uint8_t m=nes_read(0x11); int16_t r=g_cpu.A-m-(1-g_cpu.C); FLAG_NZC_SUB(r,g_cpu.A,m); g_cpu.A=r&0xFF; }
+label_F4D5:;
+    /* $F4D5: 4C */ maybe_trigger_vblank(3); maybe_trigger_vblank(2); { uint16_t _swb = g_code_window_base; g_code_window_base = 0xE000; func_F62E(); g_code_window_base = _swb; } return;
+}
+
 void func_F52B_body(int _entry) {
     switch (_entry) {
         case 1: goto label_F539;

@@ -804,24 +804,6 @@ label_B051:;
     return;
 }
 
-void func_97DA_b20(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_97DA_b20");
-#endif
-label_97DA:;
-    /* $97DA: B9 */ maybe_trigger_vblank(4); g_cpu.A = nes_read((0xB835 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
-label_97DD:;
-    /* $97DD: 9D */ maybe_trigger_vblank(5); nes_write((0x6182 + g_cpu.X) & 0xFFFF, g_cpu.A);
-label_97E0:;
-    /* $97E0: B9 */ maybe_trigger_vblank(4); g_cpu.A = nes_read((0xB837 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
-label_97E3:;
-    /* $97E3: 9D */ maybe_trigger_vblank(5); nes_write((0x6194 + g_cpu.X) & 0xFFFF, g_cpu.A);
-label_97E6:;
-    /* $97E6: DE */ maybe_trigger_vblank(7); { uint16_t a=(0x625A + g_cpu.X) & 0xFFFF; uint8_t v=(nes_read(a)-1)&0xFF; nes_write(a,v); FLAG_NZ(v); }
-label_97E9:;
-    /* $97E9: 4C */ maybe_trigger_vblank(3); maybe_trigger_vblank(2); call_by_address_tail(0xB839, 20); return;
-}
-
 void func_AED6_b20(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_AED6_b20");
@@ -1321,10 +1303,10 @@ label_A4C7:;
     /* $A4C7: 4C */ maybe_trigger_vblank(3); maybe_trigger_vblank(2); call_by_address_tail(0xB036, 20); return;
 }
 
-void func_97D8_b20(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_97D8_b20");
-#endif
+void func_97D8_b20_body(int _entry) {
+    switch (_entry) {
+        case 1: goto label_97DA;
+    }
 label_97D8:;
     /* $97D8: 4A */ maybe_trigger_vblank(2); g_cpu.C = g_cpu.A&1; g_cpu.A >>= 1; FLAG_NZ(g_cpu.A);
 label_97D9:;
@@ -1341,6 +1323,26 @@ label_97E6:;
     /* $97E6: DE */ maybe_trigger_vblank(7); { uint16_t a=(0x625A + g_cpu.X) & 0xFFFF; uint8_t v=(nes_read(a)-1)&0xFF; nes_write(a,v); FLAG_NZ(v); }
 label_97E9:;
     /* $97E9: 4C */ maybe_trigger_vblank(3); maybe_trigger_vblank(2); call_by_address_tail(0xB839, 20); return;
+}
+
+void func_97D8_b20(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_97D8_b20");
+#endif
+    func_97D8_b20_body(0);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_97DA_b20(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_97DA_b20");
+#endif
+    func_97D8_b20_body(1);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
 }
 
 void func_B7D8_b20(void) {
