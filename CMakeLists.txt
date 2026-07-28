@@ -56,7 +56,7 @@ recomp_target_launcher_ui(KirbysAdventureRecomp BOXART ${CMAKE_SOURCE_DIR}/boxar
 target_compile_definitions(KirbysAdventureRecomp PRIVATE NESRECOMP_GAME_BATTERY)
 target_compile_definitions(KirbysAdventureRecomp PRIVATE
     NESRECOMP_SPLIT_PARTS_EXTERNAL
-    $<$<CONFIG:Debug>:RECOMP_STACK_TRACKING>
+    $<$<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>:RECOMP_STACK_TRACKING>
 )
 
 # Single-player (one controller) — hide the launcher's Player 2 card.
