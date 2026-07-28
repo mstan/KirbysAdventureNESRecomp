@@ -13694,19 +13694,6 @@ label_E3B7:;
     /* $E3B7: 4C */ nes_instruction_boundary(0xE3B7, 3); nes_cpu_instruction_boundary(0xD787, 2); call_by_address_tail(0xD787, -1); return;
 }
 
-void func_E3A6(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_E3A6");
-#endif
-label_E3A6:;
-    /* $E3A6: 60 */ nes_instruction_boundary(0xE3A6, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
-
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-    return;
-}
-
 void func_E4A6(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_E4A6");

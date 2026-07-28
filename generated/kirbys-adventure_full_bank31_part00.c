@@ -28941,10 +28941,10 @@ label_E392:;
     return;
 }
 
-void func_E393(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_E393");
-#endif
+void func_E393_body(int _entry) {
+    switch (_entry) {
+        case 1: goto label_E3A6;
+    }
 label_E393:;
     /* $E393: 18 */ nes_instruction_boundary(0xE393, 2); g_cpu.C = 0;
 label_E394:;
@@ -28968,6 +28968,26 @@ label_E3A6:;
     recomp_stack_pop();
 #endif
     return;
+}
+
+void func_E393(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_E393");
+#endif
+    func_E393_body(0);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_E3A6(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_E3A6");
+#endif
+    func_E393_body(1);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
 }
 
 void func_CCA0(void) {
@@ -31953,10 +31973,9 @@ label_C08A:;
 
 void func_C42B_body(int _entry) {
     switch (_entry) {
-        case 1: goto label_C42F;
-        case 2: goto label_C42D;
-        case 3: goto label_C436;
-        case 4: goto label_C439;
+        case 1: goto label_C42D;
+        case 2: goto label_C436;
+        case 3: goto label_C439;
     }
 label_C42B:;
     /* $C42B: A9 */ nes_instruction_boundary(0xC42B, 2); g_cpu.A = 0x00; FLAG_NZ(g_cpu.A);
@@ -31989,21 +32008,11 @@ void func_C42B(void) {
 #endif
 }
 
-void func_C42F(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_C42F");
-#endif
-    func_C42B_body(1);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
 void func_C42D(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_C42D");
 #endif
-    func_C42B_body(2);
+    func_C42B_body(1);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -32013,7 +32022,7 @@ void func_C436(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_C436");
 #endif
-    func_C42B_body(3);
+    func_C42B_body(2);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -32023,7 +32032,7 @@ void func_C439(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_C439");
 #endif
-    func_C42B_body(4);
+    func_C42B_body(3);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif

@@ -100,6 +100,27 @@ label_F304:;
     /* $F304: 4C */ nes_instruction_boundary(0xF304, 3); nes_cpu_instruction_boundary(0xF62E, 2); { uint16_t _swb = g_code_window_base; g_code_window_base = 0xE000; func_F62E(); g_code_window_base = _swb; } return;
 }
 
+void func_C42F(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_C42F");
+#endif
+label_C42F:;
+    /* $C42F: A9 */ nes_instruction_boundary(0xC42F, 2); g_cpu.A = 0x01; FLAG_NZ(g_cpu.A);
+label_C431:;
+    /* $C431: 85 */ nes_instruction_boundary(0xC431, 3); nes_write(0x4A, g_cpu.A);
+label_C433:;
+    /* $C433: 8D */ nes_instruction_boundary(0xC433, 4); nes_write(0xA000, g_cpu.A);
+label_C436:;
+    /* $C436: 8D */ nes_instruction_boundary(0xC436, 4); nes_write(0xA000, g_cpu.A);
+label_C439:;
+    /* $C439: 60 */ nes_instruction_boundary(0xC439, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+}
+
 void func_E9BB_body(int _entry) {
     switch (_entry) {
         case 1: goto label_E9C1;
