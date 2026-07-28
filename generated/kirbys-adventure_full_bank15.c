@@ -20027,3 +20027,4 @@ label_A9F9:;
 label_A9FC:;
     /* $A9FC: 00 */ nes_instruction_boundary(0xA9FC, 7); nes_brk_executed(0xA9FC); return;
 }
+

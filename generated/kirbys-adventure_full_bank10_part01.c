@@ -20686,3 +20686,4 @@ if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
 label_A85C:;
     /* $A85C: 4C */ nes_instruction_boundary(0xA85C, 3); nes_cpu_instruction_boundary(0x805B, 2); call_by_address_tail(0x805B, 10); return;
 }
+

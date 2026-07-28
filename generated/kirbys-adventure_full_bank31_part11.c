@@ -939,7 +939,7 @@ label_F5CC:;
     /* $F5CC: F5 */ nes_instruction_boundary(0xF5CC, 4); { uint8_t m=nes_read((0x48 + g_cpu.X) & 0xFF); int16_t r=g_cpu.A-m-(1-g_cpu.C); FLAG_NZC_SUB(r,g_cpu.A,m); g_cpu.A=r&0xFF; }
 label_F5CE:;
     /* $F5CE: 60 */ nes_instruction_boundary(0xF5CE, 6); { g_cpu.S++; uint8_t _lo=g_ram[0x100+g_cpu.S]; g_cpu.S++; uint8_t _hi=g_ram[0x100+g_cpu.S]; call_by_address(((uint16_t)_hi<<8|_lo)+1); }
-
+    
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -1470,7 +1470,7 @@ label_F2BA:;
     /* $F2BA: 48 */ nes_instruction_boundary(0xF2BA, 3); g_ram[0x100 + g_cpu.S] = g_cpu.A; g_cpu.S--;
 label_F2BB:;
     /* $F2BB: 60 */ nes_instruction_boundary(0xF2BB, 6); { g_cpu.S++; uint8_t _lo=g_ram[0x100+g_cpu.S]; g_cpu.S++; uint8_t _hi=g_ram[0x100+g_cpu.S]; call_by_address(((uint16_t)_hi<<8|_lo)+1); }
-
+    
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -6514,7 +6514,7 @@ label_F33C:;
     /* $F33C: 48 */ nes_instruction_boundary(0xF33C, 3); g_ram[0x100 + g_cpu.S] = g_cpu.A; g_cpu.S--;
 label_F33D:;
     /* $F33D: 60 */ nes_instruction_boundary(0xF33D, 6); { g_cpu.S++; uint8_t _lo=g_ram[0x100+g_cpu.S]; g_cpu.S++; uint8_t _hi=g_ram[0x100+g_cpu.S]; call_by_address(((uint16_t)_hi<<8|_lo)+1); }
-
+    
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -19281,3 +19281,4 @@ label_E870:;
 label_E873:;
     /* $E873: 4C */ nes_instruction_boundary(0xE873, 3); goto label_E813;
 }
+

@@ -4181,3 +4181,4 @@ label_9F52:;
 label_9F54:;
     /* $9F54: 00 */ nes_instruction_boundary(0x9F54, 7); nes_brk_executed(0x9F54); return;
 }
+

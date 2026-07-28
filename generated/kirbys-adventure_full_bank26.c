@@ -15056,3 +15056,4 @@ label_812C:;
 label_812F:;
     /* $812F: 4C */ nes_instruction_boundary(0x812F, 3); nes_cpu_instruction_boundary(0xC977, 2); call_by_address_tail(0xC977, -1); return;
 }
+

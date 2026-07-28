@@ -157,3 +157,4 @@ label_98F8:;
 label_98F9:;
     /* $98F9: 00 */ nes_instruction_boundary(0x98F9, 7); nes_brk_executed(0x98F9); return;
 }
+

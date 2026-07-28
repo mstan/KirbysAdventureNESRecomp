@@ -2949,3 +2949,4 @@ label_8777:;
 label_8779:;
     /* $8779: 00 */ nes_instruction_boundary(0x8779, 7); nes_brk_executed(0x8779); return;
 }
+

@@ -23920,3 +23920,4 @@ label_9EB3:;
 label_9EB5:;
     /* $9EB5: 4C */ nes_instruction_boundary(0x9EB5, 3); nes_cpu_instruction_boundary(0xCCA7, 2); call_by_address_tail(0xCCA7, -1); return;
 }
+

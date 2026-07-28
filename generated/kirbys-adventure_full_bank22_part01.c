@@ -16976,3 +16976,4 @@ if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
 label_9607:;
     /* $9607: 4C */ nes_instruction_boundary(0x9607, 3); nes_cpu_instruction_boundary(0xBBFB, 2); call_by_address_tail(0xBBFB, 22); return;
 }
+

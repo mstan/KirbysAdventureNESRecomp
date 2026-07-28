@@ -47,3 +47,4 @@ label_8063:;
 label_8065:;
     /* $8065: 00 */ nes_instruction_boundary(0x8065, 7); nes_brk_executed(0x8065); return;
 }
+

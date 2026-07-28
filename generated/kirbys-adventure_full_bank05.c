@@ -2792,3 +2792,4 @@ label_A980:;
 label_A983:;
     /* $A983: 00 */ nes_instruction_boundary(0xA983, 7); nes_brk_executed(0xA983); return;
 }
+

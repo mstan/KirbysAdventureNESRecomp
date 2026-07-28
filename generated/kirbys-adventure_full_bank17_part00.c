@@ -27295,3 +27295,4 @@ label_836C:;
 label_836E:;
     /* $836E: 4C */ nes_instruction_boundary(0x836E, 3); nes_cpu_instruction_boundary(0xCCA7, 2); call_by_address_tail(0xCCA7, -1); return;
 }
+

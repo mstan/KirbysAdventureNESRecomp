@@ -2682,3 +2682,4 @@ label_8300:;
 label_8302:;
     /* $8302: 6C */ nes_instruction_boundary(0x8302, 5); { uint16_t _jt = nes_read16_jmpbug(0x0283); nes_cpu_instruction_boundary(_jt, 2); call_by_address_tail(_jt, -1); return; }
 }
+
