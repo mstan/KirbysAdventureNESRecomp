@@ -12,8 +12,8 @@
 A native build of *Kirby's Adventure* (NES, MMC3 / mapper 4) produced by the
 [nesrecomp](https://github.com/mstan/nesrecomp) static 6502→C recompiler. This
 repo holds only the per-game inputs and the recompiler's generated output; the
-shared recompiler/runner framework is consumed from `nesrecomp/` (cloned and
-pinned by `setup`, see below).
+shared recompiler/runner framework and launcher are consumed from the pinned
+`nesrecomp/` and `recomp-ui/` submodules.
 
 > **You must supply your own ROM.** No copyrighted Nintendo data is distributed
 > here — the ROM, its extracted PRG/CHR bank dumps, SRAM saves, and the Ghidra
@@ -29,7 +29,8 @@ pinned by `setup`, see below).
 | `recomp_stack.c` / `.h` | ✅ | Stack-tracking helpers |
 | `CMakeLists.txt` | ✅ | Build wiring against the framework submodule |
 | `nesrecomp/` | ✅ | Pinned nesrecomp submodule |
-| `setup.bat` / `setup.sh` | ✅ | Clone + pin `nesrecomp`, junction `nestopia-core` |
+| `recomp-ui/` | ✅ | Pinned shared pre-boot launcher submodule |
+| `setup.bat` / `setup.sh` | ✅ | Initialize both submodules and link `nestopia-core` |
 | `generated/` | ✅ | Recompiler output (`*_full.c`, `*_dispatch.c`, `*_coverage.txt`) — committed for reproducibility |
 | `*_auto_entries.csv`, `*_finder_audit.csv` | ✅ | Function-finder audit output |
 | `Kirby's Adventure # NES.NES`, `banks/`, `ghidra/` | ❌ ignored | Copyrighted ROM data and RE workspace — supply locally |
@@ -45,9 +46,16 @@ setup.bat
 cmake -S . -B build_debug
 cmake --build build_debug
 
-:: 3. Run (headless smoke, or windowed)
+:: 3. Run normally: opens the recomp-ui launcher
+build_debug\KirbysAdventureRecomp.exe
+
+:: Direct ROM arguments bypass the launcher for development/automation
 build_debug\KirbysAdventureRecomp.exe "Kirby's Adventure # NES.NES" --smoke 120
 ```
+
+The launcher provides ROM selection and verification, display/audio settings,
+Player 1 input configuration, SRAM import/clear, and the option to skip the
+launcher on later boots. Pass `--launcher` to force it open again.
 
 Regenerating after a `game.toml` change requires the recompiler binary:
 
