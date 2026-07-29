@@ -1758,6 +1758,7 @@ void func_82E6_b14(void);
 void func_82E6_b15(void);
 void func_82E6_b16(void);
 void func_82E6_b17(void);
+void func_938A_b17(void);
 void func_82E6_b19(void);
 void func_82E6_b20(void);
 void func_82E6_b21(void);
@@ -5995,12 +5996,15 @@ void func_BA85_b21(void);
 void func_8CD9_b21(void);
 void func_ACD9_b21(void);
 void func_B7A8_b21(void);
+void func_B899_b21(void);
+void func_B917_b21(void);
+void func_B905_b21(void);
+void func_B912_b21(void);
 void func_B137_b21(void);
+void func_B14D_b21(void);
 void func_B990_b21(void);
 void func_BA37_b21(void);
-void func_B899_b21(void);
 void func_B93E_b21(void);
-void func_B917_b21(void);
 void func_8501_b21(void);
 void func_8A9E_b21(void);
 void func_A814_b21(void);
@@ -7872,7 +7876,6 @@ void func_B905_b16(void);
 void func_B905_b17(void);
 void func_B905_b19(void);
 void func_B905_b20(void);
-void func_B905_b21(void);
 void func_B905_b23(void);
 void func_B905_b24(void);
 void func_B905_b25(void);
@@ -12509,7 +12512,6 @@ void func_A609_b21(void);
 void func_901E_b21(void);
 void func_A611_b21(void);
 void func_A46E_b21(void);
-void func_B912_b21(void);
 void func_A203_b21(void);
 void func_A400_b21(void);
 void func_B96E_b21(void);
@@ -12976,7 +12978,6 @@ void func_8E42_b21(void);
 void func_9F2F_b21(void);
 void func_9F50_b21(void);
 void func_9CEC_b21(void);
-void func_B14D_b21(void);
 void func_9DB5_b22(void);
 void func_A041_b22(void);
 void func_8275_b22(void);
@@ -13750,6 +13751,7 @@ void func_8DDC_b17(void);
 void func_8F8B_b17(void);
 void func_9425_b17(void);
 void func_9AA4_b17(void);
+void func_9137_b17(void);
 void func_8078_b18(void);
 void func_80DD_b18(void);
 void func_8110_b18(void);
@@ -13889,6 +13891,7 @@ void func_9436_b20(void);
 void func_B55C_b21(void);
 void func_B560_b21(void);
 void func_B56B_b21(void);
+void func_B745_b21(void);
 void func_A7D7_b22(void);
 void func_A800_b22(void);
 void func_A356_b22(void);
@@ -20135,6 +20138,14 @@ _dispatch_retry:
                 default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
             }
             break;
+        case 0x938A:
+            switch (_bank) {
+                case 17: func_938A_b17(); break;
+                case 20: func_938A_b20(); break;
+                case 21: func_938A_b21(); break;
+                default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
+            }
+            break;
         case 0xC115:
             func_C115(); break;
         case 0xC175:
@@ -21856,6 +21867,7 @@ _dispatch_retry:
                 case 10: func_B905_b10(); break;
                 case 22: func_B905_b22(); break;
                 case 12: func_B905_b12(); break;
+                case 21: func_B905_b21(); break;
                 case 0: func_B905_b0(); break;
                 case 1: func_B905_b1(); break;
                 case 2: func_B905_b2(); break;
@@ -21874,7 +21886,6 @@ _dispatch_retry:
                 case 17: func_B905_b17(); break;
                 case 19: func_B905_b19(); break;
                 case 20: func_B905_b20(); break;
-                case 21: func_B905_b21(); break;
                 case 23: func_B905_b23(); break;
                 case 24: func_B905_b24(); break;
                 case 25: func_B905_b25(); break;
@@ -22599,13 +22610,6 @@ _dispatch_retry:
                 default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
             }
             break;
-        case 0x938A:
-            switch (_bank) {
-                case 20: func_938A_b20(); break;
-                case 21: func_938A_b21(); break;
-                default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
-            }
-            break;
         case 0xA4E8:
             switch (_bank) {
                 case 31: func_E4E8(); break;
@@ -22631,6 +22635,7 @@ _dispatch_retry:
                 case 22: func_9137_b22(); break;
                 case 23: func_9137_b23(); break;
                 case 21: func_9137_b21(); break;
+                case 17: func_9137_b17(); break;
                 default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
             }
             break;
@@ -34237,6 +34242,24 @@ _dispatch_retry:
                 default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
             }
             break;
+        case 0xB917:
+            switch (_bank) {
+                case 21: func_B917_b21(); break;
+                default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
+            }
+            break;
+        case 0xB912:
+            switch (_bank) {
+                case 21: func_B912_b21(); break;
+                default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
+            }
+            break;
+        case 0xB14D:
+            switch (_bank) {
+                case 21: func_B14D_b21(); break;
+                default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
+            }
+            break;
         case 0xB990:
             switch (_bank) {
                 case 21: func_B990_b21(); break;
@@ -34248,12 +34271,6 @@ _dispatch_retry:
                 case 31: func_FA37(); break;
                 case 21: func_BA37_b21(); break;
                 case 19: func_BA37_b19(); break;
-                default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
-            }
-            break;
-        case 0xB917:
-            switch (_bank) {
-                case 21: func_B917_b21(); break;
                 default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
             }
             break;
@@ -48982,12 +48999,6 @@ _dispatch_retry:
                 default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
             }
             break;
-        case 0xB912:
-            switch (_bank) {
-                case 21: func_B912_b21(); break;
-                default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
-            }
-            break;
         case 0xA203:
             switch (_bank) {
                 case 21: func_A203_b21(); break;
@@ -50506,12 +50517,6 @@ _dispatch_retry:
         case 0x9CEC:
             switch (_bank) {
                 case 21: func_9CEC_b21(); break;
-                default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
-            }
-            break;
-        case 0xB14D:
-            switch (_bank) {
-                case 21: func_B14D_b21(); break;
                 default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
             }
             break;
@@ -53814,6 +53819,12 @@ _dispatch_retry:
         case 0xB56B:
             switch (_bank) {
                 case 21: func_B56B_b21(); break;
+                default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
+            }
+            break;
+        case 0xB745:
+            switch (_bank) {
+                case 21: func_B745_b21(); break;
                 default: return nes_interp_dispatch_bank(_cpu_addr, addr, _bank);
             }
             break;

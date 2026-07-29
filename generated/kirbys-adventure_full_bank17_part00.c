@@ -7791,10 +7791,10 @@ label_9C0D:;
     return;
 }
 
-void func_9386_b17(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_9386_b17");
-#endif
+void func_9386_b17_body(int _entry) {
+    switch (_entry) {
+        case 1: goto label_938A;
+    }
 label_9386:;
     /* $9386: 85 */ nes_instruction_boundary(0x9386, 3); nes_write(0x00, g_cpu.A);
 label_9388:;
@@ -7836,6 +7836,26 @@ label_93A8:;
     recomp_stack_pop();
 #endif
     return;
+}
+
+void func_9386_b17(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9386_b17");
+#endif
+    func_9386_b17_body(0);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_938A_b17(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_938A_b17");
+#endif
+    func_9386_b17_body(1);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
 }
 
 void func_B386_b17(void) {
