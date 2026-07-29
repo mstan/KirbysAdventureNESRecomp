@@ -2584,10 +2584,10 @@ label_8A43:;
     /* $8A43: 20 */ nes_instruction_boundary(0x8A43, 6); /* trampoline $D805 (mmc3 $A000): target=$A196 raw_bank=$14 -> func_8196_b10 */
 { uint8_t _sa=g_cpu.A,_sx=g_cpu.X,_sy=g_cpu.Y;
   uint8_t _sbank=g_ram[0x0049];
-  g_cpu.A=0x14; g_ram[0x100+g_cpu.S]=0; g_cpu.S--; g_ram[0x100+g_cpu.S]=0; g_cpu.S--; func_D796();
+  g_cpu.A=0x14; { uint8_t _cbs=g_cpu.S; uint64_t _irq_epoch=runtime_get_interrupt_epoch(); g_rti_target=0; g_rti_source=0; g_rti_bank=-1; g_ram[0x100+g_cpu.S]=0; g_cpu.S--; g_ram[0x100+g_cpu.S]=0; g_cpu.S--; func_D796(); if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) return; }
   g_cpu.A=_sa; g_cpu.X=_sx; g_cpu.Y=_sy;
-  g_ram[0x100+g_cpu.S]=0; g_cpu.S--; g_ram[0x100+g_cpu.S]=0; g_cpu.S--; func_8196_b10();
-  g_cpu.A=_sbank; g_ram[0x100+g_cpu.S]=0; g_cpu.S--; g_ram[0x100+g_cpu.S]=0; g_cpu.S--; func_D796(); }
+  { uint16_t _swb=g_code_window_base; g_code_window_base=0xA000; uint8_t _cbs=g_cpu.S; uint64_t _irq_epoch=runtime_get_interrupt_epoch(); g_rti_target=0; g_rti_source=0; g_rti_bank=-1; g_ram[0x100+g_cpu.S]=0; g_cpu.S--; g_ram[0x100+g_cpu.S]=0; g_cpu.S--; func_8196_b10(); int _ok=nes_jsr_stack_ok_after_call(_cbs, _irq_epoch); g_code_window_base=_swb; if (!_ok) return; }
+  g_cpu.A=_sbank; { uint8_t _cbs=g_cpu.S; uint64_t _irq_epoch=runtime_get_interrupt_epoch(); g_rti_target=0; g_rti_source=0; g_rti_bank=-1; g_ram[0x100+g_cpu.S]=0; g_cpu.S--; g_ram[0x100+g_cpu.S]=0; g_cpu.S--; func_D796(); if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) return; } }
 label_8A49:;
     /* $8A49: 68 */ nes_instruction_boundary(0x8A49, 4); g_cpu.S++; g_cpu.A = g_ram[0x100 + g_cpu.S]; FLAG_NZ(g_cpu.A);
 label_8A4A:;
@@ -6017,99 +6017,6 @@ label_BA8A:;
     /* $BA8A: 9D */ nes_instruction_boundary(0xBA8A, 5); nes_write((0x62FC + g_cpu.X) & 0xFFFF, g_cpu.A);
 label_BA8D:;
     /* $BA8D: 4C */ nes_instruction_boundary(0xBA8D, 3); nes_cpu_instruction_boundary(0xD655, 2); call_by_address_tail(0xD655, -1); return;
-}
-
-void func_9A86_b23(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_9A86_b23");
-#endif
-label_9A86:;
-    /* $9A86: A6 */ nes_instruction_boundary(0x9A86, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
-label_9A88:;
-    /* $9A88: A5 */ nes_instruction_boundary(0x9A88, 3); g_cpu.A = nes_read(0x83); FLAG_NZ(g_cpu.A);
-label_9A8A:;
-    /* $9A8A: 18 */ nes_instruction_boundary(0x9A8A, 2); g_cpu.C = 0;
-label_9A8B:;
-    /* $9A8B: 65 */ nes_instruction_boundary(0x9A8B, 3); { uint8_t m=nes_read(0x00); uint16_t r=g_cpu.A+m+g_cpu.C; FLAG_NZC_ADD(r,g_cpu.A,m); g_cpu.A=r&0xFF; }
-label_9A8D:;
-    /* $9A8D: 95 */ nes_instruction_boundary(0x9A8D, 4); nes_write((0x82 + g_cpu.X) & 0xFF, g_cpu.A);
-label_9A8F:;
-    /* $9A8F: 9D */ nes_instruction_boundary(0x9A8F, 5); nes_write((0x6074 + g_cpu.X) & 0xFFFF, g_cpu.A);
-label_9A92:;
-    /* $9A92: A5 */ nes_instruction_boundary(0x9A92, 3); g_cpu.A = nes_read(0x95); FLAG_NZ(g_cpu.A);
-label_9A94:;
-    /* $9A94: 65 */ nes_instruction_boundary(0x9A94, 3); { uint8_t m=nes_read(0x01); uint16_t r=g_cpu.A+m+g_cpu.C; FLAG_NZC_ADD(r,g_cpu.A,m); g_cpu.A=r&0xFF; }
-label_9A96:;
-    /* $9A96: 95 */ nes_instruction_boundary(0x9A96, 4); nes_write((0x94 + g_cpu.X) & 0xFF, g_cpu.A);
-label_9A98:;
-    /* $9A98: 9D */ nes_instruction_boundary(0x9A98, 5); nes_write((0x6086 + g_cpu.X) & 0xFFFF, g_cpu.A);
-label_9A9B:;
-    /* $9A9B: A5 */ nes_instruction_boundary(0x9A9B, 3); g_cpu.A = nes_read(0xB9); FLAG_NZ(g_cpu.A);
-label_9A9D:;
-    /* $9A9D: 18 */ nes_instruction_boundary(0x9A9D, 2); g_cpu.C = 0;
-label_9A9E:;
-    /* $9A9E: 65 */ nes_instruction_boundary(0x9A9E, 3); { uint8_t m=nes_read(0x02); uint16_t r=g_cpu.A+m+g_cpu.C; FLAG_NZC_ADD(r,g_cpu.A,m); g_cpu.A=r&0xFF; }
-label_9AA0:;
-    /* $9AA0: 95 */ nes_instruction_boundary(0x9AA0, 4); nes_write((0xB8 + g_cpu.X) & 0xFF, g_cpu.A);
-label_9AA2:;
-    /* $9AA2: 9D */ nes_instruction_boundary(0x9AA2, 5); nes_write((0x6098 + g_cpu.X) & 0xFFFF, g_cpu.A);
-label_9AA5:;
-    /* $9AA5: A5 */ nes_instruction_boundary(0x9AA5, 3); g_cpu.A = nes_read(0xCB); FLAG_NZ(g_cpu.A);
-label_9AA7:;
-    /* $9AA7: 65 */ nes_instruction_boundary(0x9AA7, 3); { uint8_t m=nes_read(0x03); uint16_t r=g_cpu.A+m+g_cpu.C; FLAG_NZC_ADD(r,g_cpu.A,m); g_cpu.A=r&0xFF; }
-label_9AA9:;
-    /* $9AA9: 95 */ nes_instruction_boundary(0x9AA9, 4); nes_write((0xCA + g_cpu.X) & 0xFF, g_cpu.A);
-label_9AAB:;
-    /* $9AAB: 9D */ nes_instruction_boundary(0x9AAB, 5); nes_write((0x60AA + g_cpu.X) & 0xFFFF, g_cpu.A);
-label_9AAE:;
-    /* $9AAE: 60 */ nes_instruction_boundary(0x9AAE, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
-
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-    return;
-}
-
-void func_9B03_b23(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_9B03_b23");
-#endif
-label_9B03:;
-    /* $9B03: 20 */ nes_instruction_boundary(0x9B03, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x1B05); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; { uint16_t _swb = g_code_window_base; g_code_window_base = 0xE000; func_E6D5(); g_code_window_base = _swb; }
-if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
-#ifdef RECOMP_STACK_TRACKING
-    bail_trace(0x9B03, _cbs);
-    recomp_stack_pop();
-#endif
-    return; } }
-label_9B06:;
-    /* $9B06: 4C */ nes_instruction_boundary(0x9B06, 3); nes_cpu_instruction_boundary(0xC977, 2); call_by_address_tail(0xC977, -1); return;
-}
-
-void func_9B7A_b23(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_9B7A_b23");
-#endif
-label_9B7A:;
-    /* $9B7A: A9 */ nes_instruction_boundary(0x9B7A, 2); g_cpu.A = 0x98; FLAG_NZ(g_cpu.A);
-label_9B7C:;
-    /* $9B7C: 18 */ nes_instruction_boundary(0x9B7C, 2); g_cpu.C = 0;
-label_9B7D:;
-    /* $9B7D: 79 */ nes_instruction_boundary(0x9B7D, 4); { uint8_t m=nes_read((0xBB8F + g_cpu.Y) & 0xFFFF); uint16_t r=g_cpu.A+m+g_cpu.C; FLAG_NZC_ADD(r,g_cpu.A,m); g_cpu.A=r&0xFF; }
-label_9B80:;
-    /* $9B80: 85 */ nes_instruction_boundary(0x9B80, 3); nes_write(0x18, g_cpu.A);
-label_9B82:;
-    /* $9B82: A9 */ nes_instruction_boundary(0x9B82, 2); g_cpu.A = 0xBB; FLAG_NZ(g_cpu.A);
-label_9B84:;
-    /* $9B84: 69 */ nes_instruction_boundary(0x9B84, 2); { uint16_t r = g_cpu.A + 0x00 + g_cpu.C; FLAG_NZC_ADD(r,g_cpu.A,0x00); g_cpu.A=r&0xFF; }
-label_9B86:;
-    /* $9B86: 85 */ nes_instruction_boundary(0x9B86, 3); nes_write(0x19, g_cpu.A);
-label_9B88:;
-    /* $9B88: A9 */ nes_instruction_boundary(0x9B88, 2); g_cpu.A = 0x14; FLAG_NZ(g_cpu.A);
-label_9B8A:;
-    /* $9B8A: A0 */ nes_instruction_boundary(0x9B8A, 2); g_cpu.Y = 0x04; FLAG_NZ(g_cpu.Y);
-label_9B8C:;
-    /* $9B8C: 4C */ nes_instruction_boundary(0x9B8C, 3); nes_cpu_instruction_boundary(0xC90E, 2); call_by_address_tail(0xC90E, -1); return;
 }
 
 void func_A584_b23(void) {
@@ -13716,59 +13623,6 @@ label_A8E8:;
     return;
 }
 
-void func_9691_b23(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_9691_b23");
-#endif
-label_9691:;
-    /* $9691: 20 */ nes_instruction_boundary(0x9691, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x1693); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0x1ED9, -1)) g_cpu.S += 2;
-if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
-#ifdef RECOMP_STACK_TRACKING
-    bail_trace(0x9691, _cbs);
-    recomp_stack_pop();
-#endif
-    return; } }
-label_9694:;
-    /* $9694: 01 */ nes_instruction_boundary(0x9694, 6); g_cpu.A |= nes_read(nes_read16zp((0x0F + g_cpu.X) & 0xFF)); FLAG_NZ(g_cpu.A);
-label_9696:;
-    /* $9696: 0A */ nes_instruction_boundary(0x9696, 2); g_cpu.C = (g_cpu.A>>7)&1; g_cpu.A = (g_cpu.A<<1)&0xFF; FLAG_NZ(g_cpu.A);
-label_9697:;
-    /* $9697: AB */ nes_instruction_boundary(0x9697, 2); g_cpu.A = g_cpu.X = 0xB6; FLAG_NZ(g_cpu.A);
-label_9699:;
-    /* $9699: B8 */ nes_instruction_boundary(0x9699, 2); g_cpu.V = 0;
-label_969A:;
-    /* $969A: B6 */ nes_instruction_boundary(0x969A, 4); g_cpu.X = nes_read((0xC5 + g_cpu.Y) & 0xFF); FLAG_NZ(g_cpu.X);
-label_969C:;
-    /* $969C: B6 */ nes_instruction_boundary(0x969C, 4); g_cpu.X = nes_read((0xD4 + g_cpu.Y) & 0xFF); FLAG_NZ(g_cpu.X);
-label_969E:;
-    /* $969E: B6 */ nes_instruction_boundary(0x969E, 4); g_cpu.X = nes_read((0xE3 + g_cpu.Y) & 0xFF); FLAG_NZ(g_cpu.X);
-label_96A0:;
-    /* $96A0: B6 */ nes_instruction_boundary(0x96A0, 4); g_cpu.X = nes_read((0xF4 + g_cpu.Y) & 0xFF); FLAG_NZ(g_cpu.X);
-label_96A2:;
-    /* $96A2: B6 */ nes_instruction_boundary(0x96A2, 4); g_cpu.X = nes_read((0x01 + g_cpu.Y) & 0xFF); FLAG_NZ(g_cpu.X);
-label_96A4:;
-    /* $96A4: B7 */ nes_instruction_boundary(0x96A4, 4); g_cpu.A = g_cpu.X = nes_read((0x0E + g_cpu.Y) & 0xFF); FLAG_NZ(g_cpu.A);
-label_96A6:;
-    /* $96A6: B7 */ nes_instruction_boundary(0x96A6, 4); g_cpu.A = g_cpu.X = nes_read((0x1D + g_cpu.Y) & 0xFF); FLAG_NZ(g_cpu.A);
-label_96A8:;
-    /* $96A8: B7 */ nes_instruction_boundary(0x96A8, 4); g_cpu.A = g_cpu.X = nes_read((0x2E + g_cpu.Y) & 0xFF); FLAG_NZ(g_cpu.A);
-label_96AA:;
-    /* $96AA: B7 */ nes_instruction_boundary(0x96AA, 4); g_cpu.A = g_cpu.X = nes_read((0x50 + g_cpu.Y) & 0xFF); FLAG_NZ(g_cpu.A);
-label_96AC:;
-    /* $96AC: FF */ nes_instruction_boundary(0x96AC, 7); { uint16_t a=(0x1E06 + g_cpu.X) & 0xFFFF; uint8_t v=(nes_read(a)+1)&0xFF; nes_write(a,v); int16_t r=g_cpu.A-v-(1-g_cpu.C); FLAG_NZC_SUB(r,g_cpu.A,v); g_cpu.A=r&0xFF; }
-label_96AF:;
-    /* $96AF: 2A */ nes_instruction_boundary(0x96AF, 2); { uint8_t c=g_cpu.C; g_cpu.C=(g_cpu.A>>7)&1; g_cpu.A=((g_cpu.A<<1)|c)&0xFF; FLAG_NZ(g_cpu.A); }
-label_96B0:;
-    /* $96B0: 40 */ nes_instruction_boundary(0x96B0, 6); /* RTI */ g_rti_source = 0x96B0; g_rti_bank = 23; g_cpu.S++; { uint8_t p=g_ram[0x100+g_cpu.S]; g_cpu.N=(p>>7)&1; g_cpu.V=(p>>6)&1; g_cpu.D=(p>>3)&1; g_cpu.I=(p>>2)&1; g_cpu.Z=(p>>1)&1; g_cpu.C=p&1; }
-    g_cpu.S++; { uint8_t _rti_lo = g_ram[0x100+g_cpu.S];
-    g_cpu.S++; uint8_t _rti_hi = g_ram[0x100+g_cpu.S];
-    g_rti_target = (_rti_hi << 8) | _rti_lo; }
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-    return;
-}
-
 void func_8008_b23_body(int _entry) {
     switch (_entry) {
         case 1: goto label_8029;
@@ -14038,6 +13892,941 @@ label_807D:;
     }
 label_807F:;
     /* $807F: 60 */ nes_instruction_boundary(0x807F, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+}
+
+void func_A0DC_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A0DC_b23");
+#endif
+label_A0DC:;
+    /* $A0DC: 20 */ nes_instruction_boundary(0xA0DC, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x00DE); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xA683, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xA0DC, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_A0DF:;
+    /* $A0DF: AD */ nes_instruction_boundary(0xA0DF, 4); g_cpu.A = nes_read(0x00E0); FLAG_NZ(g_cpu.A);
+label_A0E2:;
+    /* $A0E2: 8D */ nes_instruction_boundary(0xA0E2, 4); nes_write(0x05C6, g_cpu.A);
+label_A0E5:;
+    /* $A0E5: AD */ nes_instruction_boundary(0xA0E5, 4); g_cpu.A = nes_read(0x00E1); FLAG_NZ(g_cpu.A);
+label_A0E8:;
+    /* $A0E8: 8D */ nes_instruction_boundary(0xA0E8, 4); nes_write(0x05C7, g_cpu.A);
+label_A0EB:;
+    /* $A0EB: EE */ nes_instruction_boundary(0xA0EB, 6); { uint16_t a=0x05C7; uint8_t v=(nes_read(a)+1)&0xFF; nes_write(a,v); FLAG_NZ(v); }
+label_A0EE:;
+    /* $A0EE: AD */ nes_instruction_boundary(0xA0EE, 4); g_cpu.A = nes_read(0x00E0); FLAG_NZ(g_cpu.A);
+label_A0F1:;
+    /* $A0F1: 38 */ nes_instruction_boundary(0xA0F1, 2); g_cpu.C = 1;
+label_A0F2:;
+    /* $A0F2: E9 */ nes_instruction_boundary(0xA0F2, 2); { uint8_t m=0x70; int16_t r=g_cpu.A-m-(1-g_cpu.C); FLAG_NZC_SUB(r,g_cpu.A,m); g_cpu.A=r&0xFF; }
+label_A0F4:;
+    /* $A0F4: AD */ nes_instruction_boundary(0xA0F4, 4); g_cpu.A = nes_read(0x00E1); FLAG_NZ(g_cpu.A);
+label_A0F7:;
+    /* $A0F7: E9 */ nes_instruction_boundary(0xA0F7, 2); { uint8_t m=0x01; int16_t r=g_cpu.A-m-(1-g_cpu.C); FLAG_NZC_SUB(r,g_cpu.A,m); g_cpu.A=r&0xFF; }
+label_A0F9:;
+    /* $A0F9: 10 */ nes_instruction_boundary(0xA0F9, 2); if (!g_cpu.N) goto label_A10A;
+label_A0FB:;
+    /* $A0FB: A9 */ nes_instruction_boundary(0xA0FB, 2); g_cpu.A = 0x2F; FLAG_NZ(g_cpu.A);
+label_A0FD:;
+    /* $A0FD: 8D */ nes_instruction_boundary(0xA0FD, 4); nes_write(0x6031, g_cpu.A);
+label_A100:;
+    /* $A100: A9 */ nes_instruction_boundary(0xA100, 2); g_cpu.A = 0x0D; FLAG_NZ(g_cpu.A);
+label_A102:;
+    /* $A102: A0 */ nes_instruction_boundary(0xA102, 2); g_cpu.Y = 0xA8; FLAG_NZ(g_cpu.Y);
+label_A104:;
+    /* $A104: A6 */ nes_instruction_boundary(0xA104, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_A106:;
+    /* $A106: 4C */ nes_instruction_boundary(0xA106, 3); nes_cpu_instruction_boundary(0xCCA7, 2); call_by_address_tail(0xCCA7, -1); return;
+label_A10A:;
+    /* $A10A: A6 */ nes_instruction_boundary(0xA10A, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_A10C:;
+    /* $A10C: BD */ nes_instruction_boundary(0xA10C, 4); g_cpu.A = nes_read((0x61CA + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A10F:;
+    /* $A10F: 48 */ nes_instruction_boundary(0xA10F, 3); g_ram[0x100 + g_cpu.S] = g_cpu.A; g_cpu.S--;
+label_A110:;
+    /* $A110: A9 */ nes_instruction_boundary(0xA110, 2); g_cpu.A = 0xEC; FLAG_NZ(g_cpu.A);
+label_A112:;
+    /* $A112: A2 */ nes_instruction_boundary(0xA112, 2); g_cpu.X = 0x93; FLAG_NZ(g_cpu.X);
+label_A114:;
+    /* $A114: 20 */ nes_instruction_boundary(0xA114, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x0116); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; { uint16_t _swb = g_code_window_base; g_code_window_base = 0xE000; func_E31D(); g_code_window_base = _swb; }
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xA114, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_A117:;
+    /* $A117: 68 */ nes_instruction_boundary(0xA117, 4); g_cpu.S++; g_cpu.A = g_ram[0x100 + g_cpu.S]; FLAG_NZ(g_cpu.A);
+label_A118:;
+    /* $A118: A6 */ nes_instruction_boundary(0xA118, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_A11A:;
+    /* $A11A: 9D */ nes_instruction_boundary(0xA11A, 5); nes_write((0x61CA + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_A11D:;
+    /* $A11D: BD */ nes_instruction_boundary(0xA11D, 4); g_cpu.A = nes_read((0x6200 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A120:;
+    /* $A120: C9 */ nes_instruction_boundary(0xA120, 2); { int r=g_cpu.A-0x07; g_cpu.C=(g_cpu.A>=0x07)?1:0; FLAG_NZ(r&0xFF); }
+label_A122:;
+    /* $A122: F0 */ nes_instruction_boundary(0xA122, 2); if (g_cpu.Z) goto label_A133;
+label_A124:;
+    /* $A124: C9 */ nes_instruction_boundary(0xA124, 2); { int r=g_cpu.A-0x09; g_cpu.C=(g_cpu.A>=0x09)?1:0; FLAG_NZ(r&0xFF); }
+label_A126:;
+    /* $A126: F0 */ nes_instruction_boundary(0xA126, 2); if (g_cpu.Z) goto label_A133;
+label_A128:;
+    /* $A128: C9 */ nes_instruction_boundary(0xA128, 2); { int r=g_cpu.A-0x0A; g_cpu.C=(g_cpu.A>=0x0A)?1:0; FLAG_NZ(r&0xFF); }
+label_A12A:;
+    /* $A12A: F0 */ nes_instruction_boundary(0xA12A, 2); if (g_cpu.Z) goto label_A133;
+label_A12C:;
+    /* $A12C: A2 */ nes_instruction_boundary(0xA12C, 2); g_cpu.X = 0xD8; FLAG_NZ(g_cpu.X);
+label_A12E:;
+    /* $A12E: A0 */ nes_instruction_boundary(0xA12E, 2); g_cpu.Y = 0xA0; FLAG_NZ(g_cpu.Y);
+label_A130:;
+    /* $A130: 20 */ nes_instruction_boundary(0xA130, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x0132); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0x9481, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xA130, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_A133:;
+    /* $A133: BD */ nes_instruction_boundary(0xA133, 4); g_cpu.A = nes_read((0x6236 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A136:;
+    /* $A136: 30 */ nes_instruction_boundary(0xA136, 2); if (g_cpu.N) goto label_A150;
+label_A138:;
+    /* $A138: A9 */ nes_instruction_boundary(0xA138, 2); g_cpu.A = 0x00; FLAG_NZ(g_cpu.A);
+label_A13A:;
+    /* $A13A: AC */ nes_instruction_boundary(0xA13A, 4); g_cpu.Y = nes_read(0x05E1); FLAG_NZ(g_cpu.Y);
+label_A13D:;
+    /* $A13D: C0 */ nes_instruction_boundary(0xA13D, 2); { int r=g_cpu.Y-0x0D; g_cpu.C=(g_cpu.Y>=0x0D)?1:0; FLAG_NZ(r&0xFF); }
+label_A13F:;
+    /* $A13F: D0 */ nes_instruction_boundary(0xA13F, 2); if (!g_cpu.Z) goto label_A14D;
+label_A141:;
+    /* $A141: FE */ nes_instruction_boundary(0xA141, 7); { uint16_t a=(0x6236 + g_cpu.X) & 0xFFFF; uint8_t v=(nes_read(a)+1)&0xFF; nes_write(a,v); FLAG_NZ(v); }
+label_A144:;
+    /* $A144: BD */ nes_instruction_boundary(0xA144, 4); g_cpu.A = nes_read((0x6236 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A147:;
+    /* $A147: C9 */ nes_instruction_boundary(0xA147, 2); { int r=g_cpu.A-0x78; g_cpu.C=(g_cpu.A>=0x78)?1:0; FLAG_NZ(r&0xFF); }
+label_A149:;
+    /* $A149: 90 */ nes_instruction_boundary(0xA149, 2); if (!g_cpu.C) goto label_A150;
+label_A14B:;
+    /* $A14B: A9 */ nes_instruction_boundary(0xA14B, 2); g_cpu.A = 0x80; FLAG_NZ(g_cpu.A);
+label_A14D:;
+    /* $A14D: 9D */ nes_instruction_boundary(0xA14D, 5); nes_write((0x6236 + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_A150:;
+    /* $A150: A6 */ nes_instruction_boundary(0xA150, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_A152:;
+    /* $A152: BD */ nes_instruction_boundary(0xA152, 4); g_cpu.A = nes_read((0x6200 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A155:;
+    /* $A155: C9 */ nes_instruction_boundary(0xA155, 2); { int r=g_cpu.A-0x0B; g_cpu.C=(g_cpu.A>=0x0B)?1:0; FLAG_NZ(r&0xFF); }
+label_A157:;
+    /* $A157: B0 */ nes_instruction_boundary(0xA157, 2); if (g_cpu.C) {
+    nes_instruction_boundary(0xA157, 2);
+#ifdef WATCHDOG_ENABLED
+    watchdog_check();
+#endif
+    goto label_A157;
+    }
+label_A159:;
+    /* $A159: 0A */ nes_instruction_boundary(0xA159, 2); g_cpu.C = (g_cpu.A>>7)&1; g_cpu.A = (g_cpu.A<<1)&0xFF; FLAG_NZ(g_cpu.A);
+label_A15A:;
+    /* $A15A: A8 */ nes_instruction_boundary(0xA15A, 2); g_cpu.Y = g_cpu.A; FLAG_NZ(g_cpu.Y);
+label_A15B:;
+    /* $A15B: B9 */ nes_instruction_boundary(0xA15B, 4); g_cpu.A = nes_read((0xA16A + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A15E:;
+    /* $A15E: 8D */ nes_instruction_boundary(0xA15E, 4); nes_write(0x6038, g_cpu.A);
+label_A161:;
+    /* $A161: B9 */ nes_instruction_boundary(0xA161, 4); g_cpu.A = nes_read((0xA16B + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A164:;
+    /* $A164: 8D */ nes_instruction_boundary(0xA164, 4); nes_write(0x6039, g_cpu.A);
+label_A167:;
+    /* $A167: 6C */ nes_instruction_boundary(0xA167, 5); { uint16_t _jt = nes_read16_jmpbug(0x6038); nes_cpu_instruction_boundary(_jt, 2); call_by_address_tail(_jt, -1); return; }
+}
+
+void func_A6B8_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A6B8_b23");
+#endif
+label_A6B8:;
+    /* $A6B8: A4 */ nes_instruction_boundary(0xA6B8, 3); g_cpu.Y = nes_read(0x6E); FLAG_NZ(g_cpu.Y);
+label_A6BA:;
+    /* $A6BA: B9 */ nes_instruction_boundary(0xA6BA, 4); g_cpu.A = nes_read((0x61CA + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A6BD:;
+    /* $A6BD: F0 */ nes_instruction_boundary(0xA6BD, 2); if (g_cpu.Z) goto label_A6CD;
+label_A6BF:;
+    /* $A6BF: A9 */ nes_instruction_boundary(0xA6BF, 2); g_cpu.A = 0x2F; FLAG_NZ(g_cpu.A);
+label_A6C1:;
+    /* $A6C1: 8D */ nes_instruction_boundary(0xA6C1, 4); nes_write(0x6031, g_cpu.A);
+label_A6C4:;
+    /* $A6C4: A9 */ nes_instruction_boundary(0xA6C4, 2); g_cpu.A = 0x40; FLAG_NZ(g_cpu.A);
+label_A6C6:;
+    /* $A6C6: A0 */ nes_instruction_boundary(0xA6C6, 2); g_cpu.Y = 0xAA; FLAG_NZ(g_cpu.Y);
+label_A6C8:;
+    /* $A6C8: A6 */ nes_instruction_boundary(0xA6C8, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_A6CA:;
+    /* $A6CA: 4C */ nes_instruction_boundary(0xA6CA, 3); nes_cpu_instruction_boundary(0xCCA7, 2); call_by_address_tail(0xCCA7, -1); return;
+label_A6CD:;
+    /* $A6CD: BE */ nes_instruction_boundary(0xA6CD, 4); g_cpu.X = nes_read((0x61EE + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.X);
+label_A6D0:;
+    /* $A6D0: 20 */ nes_instruction_boundary(0xA6D0, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x06D2); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0x91C6, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xA6D0, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_A6D3:;
+    /* $A6D3: A4 */ nes_instruction_boundary(0xA6D3, 3); g_cpu.Y = nes_read(0x6E); FLAG_NZ(g_cpu.Y);
+label_A6D5:;
+    /* $A6D5: BE */ nes_instruction_boundary(0xA6D5, 4); g_cpu.X = nes_read((0x61EE + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.X);
+label_A6D8:;
+    /* $A6D8: BD */ nes_instruction_boundary(0xA6D8, 4); g_cpu.A = nes_read((0x6248 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A6DB:;
+    /* $A6DB: 85 */ nes_instruction_boundary(0xA6DB, 3); nes_write(0x00, g_cpu.A);
+label_A6DD:;
+    /* $A6DD: 29 */ nes_instruction_boundary(0xA6DD, 2); g_cpu.A &= 0x7F; FLAG_NZ(g_cpu.A);
+label_A6DF:;
+    /* $A6DF: 9D */ nes_instruction_boundary(0xA6DF, 5); nes_write((0x6248 + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_A6E2:;
+    /* $A6E2: A8 */ nes_instruction_boundary(0xA6E2, 2); g_cpu.Y = g_cpu.A; FLAG_NZ(g_cpu.Y);
+label_A6E3:;
+    /* $A6E3: B9 */ nes_instruction_boundary(0xA6E3, 4); g_cpu.A = nes_read((0xA6F3 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A6E6:;
+    /* $A6E6: A4 */ nes_instruction_boundary(0xA6E6, 3); g_cpu.Y = nes_read(0x6E); FLAG_NZ(g_cpu.Y);
+label_A6E8:;
+    /* $A6E8: 99 */ nes_instruction_boundary(0xA6E8, 5); nes_write((0x6212 + g_cpu.Y) & 0xFFFF, g_cpu.A);
+label_A6EB:;
+    /* $A6EB: A5 */ nes_instruction_boundary(0xA6EB, 3); g_cpu.A = nes_read(0x00); FLAG_NZ(g_cpu.A);
+label_A6ED:;
+    /* $A6ED: 10 */ nes_instruction_boundary(0xA6ED, 2); if (!g_cpu.N) goto label_A6F2;
+label_A6EF:;
+    /* $A6EF: 20 */ nes_instruction_boundary(0xA6EF, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x06F1); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0x8851, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xA6EF, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_A6F2:;
+    /* $A6F2: 60 */ nes_instruction_boundary(0xA6F2, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+}
+
+void func_A877_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A877_b23");
+#endif
+label_A877:;
+    /* $A877: 20 */ nes_instruction_boundary(0xA877, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x0879); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xA683, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xA877, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_A87A:;
+    /* $A87A: A6 */ nes_instruction_boundary(0xA87A, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_A87C:;
+    /* $A87C: BD */ nes_instruction_boundary(0xA87C, 4); g_cpu.A = nes_read((0x6200 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A87F:;
+    /* $A87F: C9 */ nes_instruction_boundary(0xA87F, 2); { int r=g_cpu.A-0x04; g_cpu.C=(g_cpu.A>=0x04)?1:0; FLAG_NZ(r&0xFF); }
+label_A881:;
+    /* $A881: B0 */ nes_instruction_boundary(0xA881, 2); if (g_cpu.C) {
+    nes_instruction_boundary(0xA881, 2);
+#ifdef WATCHDOG_ENABLED
+    watchdog_check();
+#endif
+    goto label_A881;
+    }
+label_A883:;
+    /* $A883: 0A */ nes_instruction_boundary(0xA883, 2); g_cpu.C = (g_cpu.A>>7)&1; g_cpu.A = (g_cpu.A<<1)&0xFF; FLAG_NZ(g_cpu.A);
+label_A884:;
+    /* $A884: A8 */ nes_instruction_boundary(0xA884, 2); g_cpu.Y = g_cpu.A; FLAG_NZ(g_cpu.Y);
+label_A885:;
+    /* $A885: B9 */ nes_instruction_boundary(0xA885, 4); g_cpu.A = nes_read((0xA894 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A888:;
+    /* $A888: 8D */ nes_instruction_boundary(0xA888, 4); nes_write(0x6038, g_cpu.A);
+label_A88B:;
+    /* $A88B: B9 */ nes_instruction_boundary(0xA88B, 4); g_cpu.A = nes_read((0xA895 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_A88E:;
+    /* $A88E: 8D */ nes_instruction_boundary(0xA88E, 4); nes_write(0x6039, g_cpu.A);
+label_A891:;
+    /* $A891: 6C */ nes_instruction_boundary(0xA891, 5); { uint16_t _jt = nes_read16_jmpbug(0x6038); nes_cpu_instruction_boundary(_jt, 2); call_by_address_tail(_jt, -1); return; }
+}
+
+void func_A93C_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A93C_b23");
+#endif
+label_A93C:;
+    /* $A93C: A6 */ nes_instruction_boundary(0xA93C, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_A93E:;
+    /* $A93E: BC */ nes_instruction_boundary(0xA93E, 4); g_cpu.Y = nes_read((0x61EE + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.Y);
+label_A941:;
+    /* $A941: A9 */ nes_instruction_boundary(0xA941, 2); g_cpu.A = 0x01; FLAG_NZ(g_cpu.A);
+label_A943:;
+    /* $A943: 99 */ nes_instruction_boundary(0xA943, 5); nes_write((0x61CA + g_cpu.Y) & 0xFFFF, g_cpu.A);
+label_A946:;
+    /* $A946: 60 */ nes_instruction_boundary(0xA946, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+}
+
+void func_AB0E_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_AB0E_b23");
+#endif
+label_AB0E:;
+    /* $AB0E: A4 */ nes_instruction_boundary(0xAB0E, 3); g_cpu.Y = nes_read(0x6E); FLAG_NZ(g_cpu.Y);
+label_AB10:;
+    /* $AB10: BE */ nes_instruction_boundary(0xAB10, 4); g_cpu.X = nes_read((0x61EE + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.X);
+label_AB13:;
+    /* $AB13: 20 */ nes_instruction_boundary(0xAB13, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x0B15); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0x91C6, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xAB13, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_AB16:;
+    /* $AB16: 60 */ nes_instruction_boundary(0xAB16, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+}
+
+void func_A947_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A947_b23");
+#endif
+label_A947:;
+    /* $A947: A6 */ nes_instruction_boundary(0xA947, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_A949:;
+    /* $A949: A9 */ nes_instruction_boundary(0xA949, 2); g_cpu.A = 0x00; FLAG_NZ(g_cpu.A);
+label_A94B:;
+    /* $A94B: 9D */ nes_instruction_boundary(0xA94B, 5); nes_write((0x00CA + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_A94E:;
+    /* $A94E: 9D */ nes_instruction_boundary(0xA94E, 5); nes_write((0x00A6 + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_A951:;
+    /* $A951: A9 */ nes_instruction_boundary(0xA951, 2); g_cpu.A = 0x40; FLAG_NZ(g_cpu.A);
+label_A953:;
+    /* $A953: 9D */ nes_instruction_boundary(0xA953, 5); nes_write((0x00B8 + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_A956:;
+    /* $A956: 60 */ nes_instruction_boundary(0xA956, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+}
+
+void func_AABC_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_AABC_b23");
+#endif
+label_AABC:;
+    /* $AABC: A4 */ nes_instruction_boundary(0xAABC, 3); g_cpu.Y = nes_read(0x6E); FLAG_NZ(g_cpu.Y);
+label_AABE:;
+    /* $AABE: BE */ nes_instruction_boundary(0xAABE, 4); g_cpu.X = nes_read((0x61EE + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.X);
+label_AAC1:;
+    /* $AAC1: BD */ nes_instruction_boundary(0xAAC1, 4); g_cpu.A = nes_read((0x6236 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AAC4:;
+    /* $AAC4: F0 */ nes_instruction_boundary(0xAAC4, 2); if (g_cpu.Z) goto label_AAE4;
+label_AAC6:;
+    /* $AAC6: C9 */ nes_instruction_boundary(0xAAC6, 2); { int r=g_cpu.A-0x01; g_cpu.C=(g_cpu.A>=0x01)?1:0; FLAG_NZ(r&0xFF); }
+label_AAC8:;
+    /* $AAC8: F0 */ nes_instruction_boundary(0xAAC8, 2); if (g_cpu.Z) goto label_AADC;
+label_AACA:;
+    /* $AACA: AD */ nes_instruction_boundary(0xAACA, 4); g_cpu.A = nes_read(0x603D); FLAG_NZ(g_cpu.A);
+label_AACD:;
+    /* $AACD: 29 */ nes_instruction_boundary(0xAACD, 2); g_cpu.A &= 0x03; FLAG_NZ(g_cpu.A);
+label_AACF:;
+    /* $AACF: D0 */ nes_instruction_boundary(0xAACF, 2); if (!g_cpu.Z) goto label_AADC;
+label_AAD1:;
+    /* $AAD1: B9 */ nes_instruction_boundary(0xAAD1, 4); g_cpu.A = nes_read((0x62FC + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AAD4:;
+    /* $AAD4: 49 */ nes_instruction_boundary(0xAAD4, 2); g_cpu.A ^= 0x80; FLAG_NZ(g_cpu.A);
+label_AAD6:;
+    /* $AAD6: 99 */ nes_instruction_boundary(0xAAD6, 5); nes_write((0x62FC + g_cpu.Y) & 0xFFFF, g_cpu.A);
+label_AAD9:;
+    /* $AAD9: 4C */ nes_instruction_boundary(0xAAD9, 3); nes_cpu_instruction_boundary(0xAAE4, 2); call_by_address_tail(0xAAE4, 23); return;
+label_AADC:;
+    /* $AADC: B9 */ nes_instruction_boundary(0xAADC, 4); g_cpu.A = nes_read((0x62FC + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AADF:;
+    /* $AADF: 29 */ nes_instruction_boundary(0xAADF, 2); g_cpu.A &= 0x7F; FLAG_NZ(g_cpu.A);
+label_AAE1:;
+    /* $AAE1: 99 */ nes_instruction_boundary(0xAAE1, 5); nes_write((0x62FC + g_cpu.Y) & 0xFFFF, g_cpu.A);
+label_AAE4:;
+    /* $AAE4: A4 */ nes_instruction_boundary(0xAAE4, 3); g_cpu.Y = nes_read(0x6E); FLAG_NZ(g_cpu.Y);
+label_AAE6:;
+    /* $AAE6: BE */ nes_instruction_boundary(0xAAE6, 4); g_cpu.X = nes_read((0x61EE + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.X);
+label_AAE9:;
+    /* $AAE9: 20 */ nes_instruction_boundary(0xAAE9, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x0AEB); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0x91C6, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xAAE9, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_AAEC:;
+    /* $AAEC: A4 */ nes_instruction_boundary(0xAAEC, 3); g_cpu.Y = nes_read(0x6E); FLAG_NZ(g_cpu.Y);
+label_AAEE:;
+    /* $AAEE: BE */ nes_instruction_boundary(0xAAEE, 4); g_cpu.X = nes_read((0x61EE + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.X);
+label_AAF1:;
+    /* $AAF1: BD */ nes_instruction_boundary(0xAAF1, 4); g_cpu.A = nes_read((0x6248 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AAF4:;
+    /* $AAF4: 99 */ nes_instruction_boundary(0xAAF4, 5); nes_write((0x6212 + g_cpu.Y) & 0xFFFF, g_cpu.A);
+label_AAF7:;
+    /* $AAF7: D9 */ nes_instruction_boundary(0xAAF7, 4); { uint8_t m=nes_read((0x6224 + g_cpu.Y) & 0xFFFF); int r=g_cpu.A-m; g_cpu.C=(g_cpu.A>=m)?1:0; FLAG_NZ(r&0xFF); }
+label_AAFA:;
+    /* $AAFA: D0 */ nes_instruction_boundary(0xAAFA, 2); if (!g_cpu.Z) goto label_AAFD;
+label_AAFC:;
+    /* $AAFC: 60 */ nes_instruction_boundary(0xAAFC, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+label_AAFD:;
+    /* $AAFD: 99 */ nes_instruction_boundary(0xAAFD, 5); nes_write((0x6224 + g_cpu.Y) & 0xFFFF, g_cpu.A);
+label_AB00:;
+    /* $AB00: A9 */ nes_instruction_boundary(0xAB00, 2); g_cpu.A = 0x2F; FLAG_NZ(g_cpu.A);
+label_AB02:;
+    /* $AB02: 8D */ nes_instruction_boundary(0xAB02, 4); nes_write(0x6031, g_cpu.A);
+label_AB05:;
+    /* $AB05: A9 */ nes_instruction_boundary(0xAB05, 2); g_cpu.A = 0x4F; FLAG_NZ(g_cpu.A);
+label_AB07:;
+    /* $AB07: A0 */ nes_instruction_boundary(0xAB07, 2); g_cpu.Y = 0xAA; FLAG_NZ(g_cpu.Y);
+label_AB09:;
+    /* $AB09: A6 */ nes_instruction_boundary(0xAB09, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_AB0B:;
+    /* $AB0B: 4C */ nes_instruction_boundary(0xAB0B, 3); nes_cpu_instruction_boundary(0xCCA7, 2); call_by_address_tail(0xCCA7, -1); return;
+}
+
+void func_AE4C_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_AE4C_b23");
+#endif
+label_AE4C:;
+    /* $AE4C: A6 */ nes_instruction_boundary(0xAE4C, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_AE4E:;
+    /* $AE4E: BC */ nes_instruction_boundary(0xAE4E, 4); g_cpu.Y = nes_read((0x6224 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.Y);
+label_AE51:;
+    /* $AE51: F0 */ nes_instruction_boundary(0xAE51, 2); if (g_cpu.Z) goto label_AE7E;
+label_AE53:;
+    /* $AE53: AD */ nes_instruction_boundary(0xAE53, 4); g_cpu.A = nes_read(0x603D); FLAG_NZ(g_cpu.A);
+label_AE56:;
+    /* $AE56: 29 */ nes_instruction_boundary(0xAE56, 2); g_cpu.A &= 0x01; FLAG_NZ(g_cpu.A);
+label_AE58:;
+    /* $AE58: D0 */ nes_instruction_boundary(0xAE58, 2); if (!g_cpu.Z) goto label_AE65;
+label_AE5A:;
+    /* $AE5A: FE */ nes_instruction_boundary(0xAE5A, 7); { uint16_t a=(0x62C6 + g_cpu.X) & 0xFFFF; uint8_t v=(nes_read(a)+1)&0xFF; nes_write(a,v); FLAG_NZ(v); }
+label_AE5D:;
+    /* $AE5D: BD */ nes_instruction_boundary(0xAE5D, 4); g_cpu.A = nes_read((0x62C6 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AE60:;
+    /* $AE60: 29 */ nes_instruction_boundary(0xAE60, 2); g_cpu.A &= 0x03; FLAG_NZ(g_cpu.A);
+label_AE62:;
+    /* $AE62: 9D */ nes_instruction_boundary(0xAE62, 5); nes_write((0x62C6 + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_AE65:;
+    /* $AE65: 20 */ nes_instruction_boundary(0xAE65, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x0E67); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0x8DDC, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xAE65, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_AE68:;
+    /* $AE68: A6 */ nes_instruction_boundary(0xAE68, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_AE6A:;
+    /* $AE6A: DE */ nes_instruction_boundary(0xAE6A, 7); { uint16_t a=(0x6224 + g_cpu.X) & 0xFFFF; uint8_t v=(nes_read(a)-1)&0xFF; nes_write(a,v); FLAG_NZ(v); }
+label_AE6D:;
+    /* $AE6D: D0 */ nes_instruction_boundary(0xAE6D, 2); if (!g_cpu.Z) goto label_AE7D;
+label_AE6F:;
+    /* $AE6F: AD */ nes_instruction_boundary(0xAE6F, 4); g_cpu.A = nes_read(0x078B); FLAG_NZ(g_cpu.A);
+label_AE72:;
+    /* $AE72: 9D */ nes_instruction_boundary(0xAE72, 5); nes_write((0x6248 + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_AE75:;
+    /* $AE75: A9 */ nes_instruction_boundary(0xAE75, 2); g_cpu.A = 0x3C; FLAG_NZ(g_cpu.A);
+label_AE77:;
+    /* $AE77: 9D */ nes_instruction_boundary(0xAE77, 5); nes_write((0x6236 + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_AE7A:;
+    /* $AE7A: 20 */ nes_instruction_boundary(0xAE7A, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x0E7C); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0x8D84, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xAE7A, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_AE7D:;
+    /* $AE7D: 60 */ nes_instruction_boundary(0xAE7D, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+label_AE7E:;
+    /* $AE7E: A6 */ nes_instruction_boundary(0xAE7E, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_AE80:;
+    /* $AE80: BD */ nes_instruction_boundary(0xAE80, 4); g_cpu.A = nes_read((0x6236 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AE83:;
+    /* $AE83: F0 */ nes_instruction_boundary(0xAE83, 2); if (g_cpu.Z) goto label_AEA7;
+label_AE85:;
+    /* $AE85: DE */ nes_instruction_boundary(0xAE85, 7); { uint16_t a=(0x6236 + g_cpu.X) & 0xFFFF; uint8_t v=(nes_read(a)-1)&0xFF; nes_write(a,v); FLAG_NZ(v); }
+label_AE88:;
+    /* $AE88: F0 */ nes_instruction_boundary(0xAE88, 2); if (g_cpu.Z) goto label_AE9C;
+label_AE8A:;
+    /* $AE8A: AD */ nes_instruction_boundary(0xAE8A, 4); g_cpu.A = nes_read(0x603D); FLAG_NZ(g_cpu.A);
+label_AE8D:;
+    /* $AE8D: 29 */ nes_instruction_boundary(0xAE8D, 2); g_cpu.A &= 0x03; FLAG_NZ(g_cpu.A);
+label_AE8F:;
+    /* $AE8F: D0 */ nes_instruction_boundary(0xAE8F, 2); if (!g_cpu.Z) goto label_AE9C;
+label_AE91:;
+    /* $AE91: BD */ nes_instruction_boundary(0xAE91, 4); g_cpu.A = nes_read((0x62FC + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AE94:;
+    /* $AE94: 49 */ nes_instruction_boundary(0xAE94, 2); g_cpu.A ^= 0x80; FLAG_NZ(g_cpu.A);
+label_AE96:;
+    /* $AE96: 9D */ nes_instruction_boundary(0xAE96, 5); nes_write((0x62FC + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_AE99:;
+    /* $AE99: 4C */ nes_instruction_boundary(0xAE99, 3); nes_cpu_instruction_boundary(0xAEAE, 2); call_by_address_tail(0xAEAE, 23); return;
+label_AE9C:;
+    /* $AE9C: BD */ nes_instruction_boundary(0xAE9C, 4); g_cpu.A = nes_read((0x62FC + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AE9F:;
+    /* $AE9F: 29 */ nes_instruction_boundary(0xAE9F, 2); g_cpu.A &= 0x7F; FLAG_NZ(g_cpu.A);
+label_AEA1:;
+    /* $AEA1: 9D */ nes_instruction_boundary(0xAEA1, 5); nes_write((0x62FC + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_AEA4:;
+    /* $AEA4: 4C */ nes_instruction_boundary(0xAEA4, 3); nes_cpu_instruction_boundary(0xAEAE, 2); call_by_address_tail(0xAEAE, 23); return;
+label_AEA7:;
+    /* $AEA7: A9 */ nes_instruction_boundary(0xAEA7, 2); g_cpu.A = 0x04; FLAG_NZ(g_cpu.A);
+label_AEA9:;
+    /* $AEA9: A2 */ nes_instruction_boundary(0xAEA9, 2); g_cpu.X = 0x94; FLAG_NZ(g_cpu.X);
+label_AEAB:;
+    /* $AEAB: 20 */ nes_instruction_boundary(0xAEAB, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x0EAD); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; { uint16_t _swb = g_code_window_base; g_code_window_base = 0xE000; func_E31D(); g_code_window_base = _swb; }
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xAEAB, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_AEAE:;
+    /* $AEAE: A6 */ nes_instruction_boundary(0xAEAE, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_AEB0:;
+    /* $AEB0: BD */ nes_instruction_boundary(0xAEB0, 4); g_cpu.A = nes_read((0x6224 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AEB3:;
+    /* $AEB3: F0 */ nes_instruction_boundary(0xAEB3, 2); if (g_cpu.Z) goto label_AEC9;
+label_AEB5:;
+    /* $AEB5: BD */ nes_instruction_boundary(0xAEB5, 4); g_cpu.A = nes_read((0x6248 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AEB8:;
+    /* $AEB8: 8D */ nes_instruction_boundary(0xAEB8, 4); nes_write(0x078B, g_cpu.A);
+label_AEBB:;
+    /* $AEBB: A9 */ nes_instruction_boundary(0xAEBB, 2); g_cpu.A = 0x03; FLAG_NZ(g_cpu.A);
+label_AEBD:;
+    /* $AEBD: 9D */ nes_instruction_boundary(0xAEBD, 5); nes_write((0x6248 + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_AEC0:;
+    /* $AEC0: 20 */ nes_instruction_boundary(0xAEC0, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x0EC2); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0x8D21, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xAEC0, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_AEC3:;
+    /* $AEC3: A9 */ nes_instruction_boundary(0xAEC3, 2); g_cpu.A = 0x34; FLAG_NZ(g_cpu.A);
+label_AEC5:;
+    /* $AEC5: 20 */ nes_instruction_boundary(0xAEC5, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x0EC7); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; { uint16_t _swb = g_code_window_base; g_code_window_base = 0xE000; func_F826(); g_code_window_base = _swb; }
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xAEC5, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_AEC8:;
+    /* $AEC8: 60 */ nes_instruction_boundary(0xAEC8, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+label_AEC9:;
+    /* $AEC9: 20 */ nes_instruction_boundary(0xAEC9, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x0ECB); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xA683, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xAEC9, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_AECC:;
+    /* $AECC: A6 */ nes_instruction_boundary(0xAECC, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_AECE:;
+    /* $AECE: BD */ nes_instruction_boundary(0xAECE, 4); g_cpu.A = nes_read((0x6200 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AED1:;
+    /* $AED1: C9 */ nes_instruction_boundary(0xAED1, 2); { int r=g_cpu.A-0x06; g_cpu.C=(g_cpu.A>=0x06)?1:0; FLAG_NZ(r&0xFF); }
+label_AED3:;
+    /* $AED3: B0 */ nes_instruction_boundary(0xAED3, 2); if (g_cpu.C) {
+    nes_instruction_boundary(0xAED3, 2);
+#ifdef WATCHDOG_ENABLED
+    watchdog_check();
+#endif
+    goto label_AED3;
+    }
+label_AED5:;
+    /* $AED5: 0A */ nes_instruction_boundary(0xAED5, 2); g_cpu.C = (g_cpu.A>>7)&1; g_cpu.A = (g_cpu.A<<1)&0xFF; FLAG_NZ(g_cpu.A);
+label_AED6:;
+    /* $AED6: A8 */ nes_instruction_boundary(0xAED6, 2); g_cpu.Y = g_cpu.A; FLAG_NZ(g_cpu.Y);
+label_AED7:;
+    /* $AED7: B9 */ nes_instruction_boundary(0xAED7, 4); g_cpu.A = nes_read((0xAEE6 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AEDA:;
+    /* $AEDA: 8D */ nes_instruction_boundary(0xAEDA, 4); nes_write(0x6038, g_cpu.A);
+label_AEDD:;
+    /* $AEDD: B9 */ nes_instruction_boundary(0xAEDD, 4); g_cpu.A = nes_read((0xAEE7 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AEE0:;
+    /* $AEE0: 8D */ nes_instruction_boundary(0xAEE0, 4); nes_write(0x6039, g_cpu.A);
+label_AEE3:;
+    /* $AEE3: 6C */ nes_instruction_boundary(0xAEE3, 5); { uint16_t _jt = nes_read16_jmpbug(0x6038); nes_cpu_instruction_boundary(_jt, 2); call_by_address_tail(_jt, -1); return; }
+}
+
+void func_AFE6_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_AFE6_b23");
+#endif
+label_AFE6:;
+    /* $AFE6: 60 */ nes_instruction_boundary(0xAFE6, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+}
+
+void func_AFC2_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_AFC2_b23");
+#endif
+label_AFC2:;
+    /* $AFC2: AD */ nes_instruction_boundary(0xAFC2, 4); g_cpu.A = nes_read(0xAFEC); FLAG_NZ(g_cpu.A);
+label_AFC5:;
+    /* $AFC5: 8D */ nes_instruction_boundary(0xAFC5, 4); nes_write(0x018E, g_cpu.A);
+label_AFC8:;
+    /* $AFC8: 8D */ nes_instruction_boundary(0xAFC8, 4); nes_write(0x0192, g_cpu.A);
+label_AFCB:;
+    /* $AFCB: 8D */ nes_instruction_boundary(0xAFCB, 4); nes_write(0x0196, g_cpu.A);
+label_AFCE:;
+    /* $AFCE: 8D */ nes_instruction_boundary(0xAFCE, 4); nes_write(0x019A, g_cpu.A);
+label_AFD1:;
+    /* $AFD1: 8D */ nes_instruction_boundary(0xAFD1, 4); nes_write(0x019E, g_cpu.A);
+label_AFD4:;
+    /* $AFD4: A2 */ nes_instruction_boundary(0xAFD4, 2); g_cpu.X = 0x00; FLAG_NZ(g_cpu.X);
+label_AFD6:;
+    /* $AFD6: BD */ nes_instruction_boundary(0xAFD6, 4); g_cpu.A = nes_read((0xAFEC + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_AFD9:;
+    /* $AFD9: 9D */ nes_instruction_boundary(0xAFD9, 5); nes_write((0x0182 + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_AFDC:;
+    /* $AFDC: E8 */ nes_instruction_boundary(0xAFDC, 2); g_cpu.X = (g_cpu.X+1)&0xFF; FLAG_NZ(g_cpu.X);
+label_AFDD:;
+    /* $AFDD: E0 */ nes_instruction_boundary(0xAFDD, 2); { int r=g_cpu.X-0x0C; g_cpu.C=(g_cpu.X>=0x0C)?1:0; FLAG_NZ(r&0xFF); }
+label_AFDF:;
+    /* $AFDF: D0 */ nes_instruction_boundary(0xAFDF, 2); if (!g_cpu.Z) {
+    nes_instruction_boundary(0xAFD6, 2);
+#ifdef WATCHDOG_ENABLED
+    watchdog_check();
+#endif
+    goto label_AFD6;
+    }
+label_AFE1:;
+    /* $AFE1: 20 */ nes_instruction_boundary(0xAFE1, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x0FE3); g_rts_target = 0; g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xC0BE, 23)) g_cpu.S += 2;
+if (g_cpu.S == (uint8_t)(_cbs - 2) && g_rts_target != 0 && g_rts_target != _rp) { call_by_address((uint16_t)(g_rts_target + 1)); }
+if (g_cpu.S == _cbs && g_rts_target != 0 && g_rts_target != _rp) { call_by_address((uint16_t)(g_rts_target + 1)); return; }
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xAFE1, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_AFE4:;
+    /* $AFE4: E7 */ nes_instruction_boundary(0xAFE4, 5); { uint16_t a=0xAF; uint8_t v=(nes_read(a)+1)&0xFF; nes_write(a,v); int16_t r=g_cpu.A-v-(1-g_cpu.C); FLAG_NZC_SUB(r,g_cpu.A,v); g_cpu.A=r&0xFF; }
+label_AFE6:;
+    /* $AFE6: 60 */ nes_instruction_boundary(0xAFE6, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+}
+
+void func_AFFC_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_AFFC_b23");
+#endif
+label_AFFC:;
+    /* $AFFC: AD */ nes_instruction_boundary(0xAFFC, 4); g_cpu.A = nes_read(0xB024); FLAG_NZ(g_cpu.A);
+label_AFFF:;
+    /* $AFFF: 8D */ nes_instruction_boundary(0xAFFF, 4); nes_write(0x018E, g_cpu.A);
+label_B002:;
+    /* $B002: 8D */ nes_instruction_boundary(0xB002, 4); nes_write(0x0192, g_cpu.A);
+label_B005:;
+    /* $B005: 8D */ nes_instruction_boundary(0xB005, 4); nes_write(0x0196, g_cpu.A);
+label_B008:;
+    /* $B008: 8D */ nes_instruction_boundary(0xB008, 4); nes_write(0x019A, g_cpu.A);
+label_B00B:;
+    /* $B00B: 8D */ nes_instruction_boundary(0xB00B, 4); nes_write(0x019E, g_cpu.A);
+label_B00E:;
+    /* $B00E: A2 */ nes_instruction_boundary(0xB00E, 2); g_cpu.X = 0x0B; FLAG_NZ(g_cpu.X);
+label_B010:;
+    /* $B010: BD */ nes_instruction_boundary(0xB010, 4); g_cpu.A = nes_read((0xB024 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_B013:;
+    /* $B013: 9D */ nes_instruction_boundary(0xB013, 5); nes_write((0x0182 + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_B016:;
+    /* $B016: CA */ nes_instruction_boundary(0xB016, 2); g_cpu.X = (g_cpu.X-1)&0xFF; FLAG_NZ(g_cpu.X);
+label_B017:;
+    /* $B017: 10 */ nes_instruction_boundary(0xB017, 2); if (!g_cpu.N) {
+    nes_instruction_boundary(0xB010, 2);
+#ifdef WATCHDOG_ENABLED
+    watchdog_check();
+#endif
+    goto label_B010;
+    }
+label_B019:;
+    /* $B019: 20 */ nes_instruction_boundary(0xB019, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x101B); g_rts_target = 0; g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xC0BE, 23)) g_cpu.S += 2;
+if (g_cpu.S == (uint8_t)(_cbs - 2) && g_rts_target != 0 && g_rts_target != _rp) { call_by_address((uint16_t)(g_rts_target + 1)); }
+if (g_cpu.S == _cbs && g_rts_target != 0 && g_rts_target != _rp) { call_by_address((uint16_t)(g_rts_target + 1)); return; }
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xB019, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_B01C:;
+    /* $B01C: 1F */ nes_instruction_boundary(0xB01C, 7); { uint16_t a=(0x60B0 + g_cpu.X) & 0xFFFF; uint8_t v=nes_read(a); g_cpu.C=(v>>7)&1; v=(v<<1)&0xFF; nes_write(a,v); g_cpu.A|=v; FLAG_NZ(g_cpu.A); }
+label_B01F:;
+    /* $B01F: 00 */ nes_instruction_boundary(0xB01F, 7); nes_brk_executed(0xB01F); return;
+}
+
+void func_B01E_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_B01E_b23");
+#endif
+label_B01E:;
+    /* $B01E: 60 */ nes_instruction_boundary(0xB01E, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+}
+
+void func_B05F_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_B05F_b23");
+#endif
+label_B05F:;
+    /* $B05F: AD */ nes_instruction_boundary(0xB05F, 4); g_cpu.A = nes_read(0x0785); FLAG_NZ(g_cpu.A);
+label_B062:;
+    /* $B062: C9 */ nes_instruction_boundary(0xB062, 2); { int r=g_cpu.A-0x04; g_cpu.C=(g_cpu.A>=0x04)?1:0; FLAG_NZ(r&0xFF); }
+label_B064:;
+    /* $B064: B0 */ nes_instruction_boundary(0xB064, 2); if (g_cpu.C) {
+    nes_instruction_boundary(0xB064, 2);
+#ifdef WATCHDOG_ENABLED
+    watchdog_check();
+#endif
+    goto label_B064;
+    }
+label_B066:;
+    /* $B066: 0A */ nes_instruction_boundary(0xB066, 2); g_cpu.C = (g_cpu.A>>7)&1; g_cpu.A = (g_cpu.A<<1)&0xFF; FLAG_NZ(g_cpu.A);
+label_B067:;
+    /* $B067: A8 */ nes_instruction_boundary(0xB067, 2); g_cpu.Y = g_cpu.A; FLAG_NZ(g_cpu.Y);
+label_B068:;
+    /* $B068: B9 */ nes_instruction_boundary(0xB068, 4); g_cpu.A = nes_read((0xB077 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_B06B:;
+    /* $B06B: 8D */ nes_instruction_boundary(0xB06B, 4); nes_write(0x6038, g_cpu.A);
+label_B06E:;
+    /* $B06E: B9 */ nes_instruction_boundary(0xB06E, 4); g_cpu.A = nes_read((0xB078 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_B071:;
+    /* $B071: 8D */ nes_instruction_boundary(0xB071, 4); nes_write(0x6039, g_cpu.A);
+label_B074:;
+    /* $B074: 6C */ nes_instruction_boundary(0xB074, 5); { uint16_t _jt = nes_read16_jmpbug(0x6038); nes_cpu_instruction_boundary(_jt, 2); call_by_address_tail(_jt, -1); return; }
+}
+
+void func_B161_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_B161_b23");
+#endif
+label_B161:;
+    /* $B161: A9 */ nes_instruction_boundary(0xB161, 2); g_cpu.A = 0x1C; FLAG_NZ(g_cpu.A);
+label_B163:;
+    /* $B163: A2 */ nes_instruction_boundary(0xB163, 2); g_cpu.X = 0x94; FLAG_NZ(g_cpu.X);
+label_B165:;
+    /* $B165: 20 */ nes_instruction_boundary(0xB165, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x1167); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; { uint16_t _swb = g_code_window_base; g_code_window_base = 0xE000; func_E31D(); g_code_window_base = _swb; }
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xB165, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_B168:;
+    /* $B168: 60 */ nes_instruction_boundary(0xB168, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+}
+
+void func_B169_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_B169_b23");
+#endif
+label_B169:;
+    /* $B169: A9 */ nes_instruction_boundary(0xB169, 2); g_cpu.A = 0x10; FLAG_NZ(g_cpu.A);
+label_B16B:;
+    /* $B16B: 20 */ nes_instruction_boundary(0xB16B, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x116D); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xC8DD, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xB16B, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_B16E:;
+    /* $B16E: 38 */ nes_instruction_boundary(0xB16E, 2); g_cpu.C = 1;
+label_B16F:;
+    /* $B16F: E9 */ nes_instruction_boundary(0xB16F, 2); { uint8_t m=0x08; int16_t r=g_cpu.A-m-(1-g_cpu.C); FLAG_NZC_SUB(r,g_cpu.A,m); g_cpu.A=r&0xFF; }
+label_B171:;
+    /* $B171: 20 */ nes_instruction_boundary(0xB171, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x1173); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xB1F9, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xB171, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_B174:;
+    /* $B174: A9 */ nes_instruction_boundary(0xB174, 2); g_cpu.A = 0x0C; FLAG_NZ(g_cpu.A);
+label_B176:;
+    /* $B176: 20 */ nes_instruction_boundary(0xB176, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x1178); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xC8DD, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xB176, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_B179:;
+    /* $B179: A6 */ nes_instruction_boundary(0xB179, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_B17B:;
+    /* $B17B: 9D */ nes_instruction_boundary(0xB17B, 5); nes_write((0x62C6 + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_B17E:;
+    /* $B17E: A0 */ nes_instruction_boundary(0xB17E, 2); g_cpu.Y = 0x00; FLAG_NZ(g_cpu.Y);
+label_B180:;
+    /* $B180: C9 */ nes_instruction_boundary(0xB180, 2); { int r=g_cpu.A-0x04; g_cpu.C=(g_cpu.A>=0x04)?1:0; FLAG_NZ(r&0xFF); }
+label_B182:;
+    /* $B182: 90 */ nes_instruction_boundary(0xB182, 2); if (!g_cpu.C) goto label_B18A;
+label_B184:;
+    /* $B184: C9 */ nes_instruction_boundary(0xB184, 2); { int r=g_cpu.A-0x08; g_cpu.C=(g_cpu.A>=0x08)?1:0; FLAG_NZ(r&0xFF); }
+label_B186:;
+    /* $B186: 90 */ nes_instruction_boundary(0xB186, 2); if (!g_cpu.C) goto label_B189;
+label_B188:;
+    /* $B188: C8 */ nes_instruction_boundary(0xB188, 2); g_cpu.Y = (g_cpu.Y+1)&0xFF; FLAG_NZ(g_cpu.Y);
+label_B189:;
+    /* $B189: C8 */ nes_instruction_boundary(0xB189, 2); g_cpu.Y = (g_cpu.Y+1)&0xFF; FLAG_NZ(g_cpu.Y);
+label_B18A:;
+    /* $B18A: 98 */ nes_instruction_boundary(0xB18A, 2); g_cpu.A = g_cpu.Y; FLAG_NZ(g_cpu.A);
+label_B18B:;
+    /* $B18B: 9D */ nes_instruction_boundary(0xB18B, 5); nes_write((0x6200 + g_cpu.X) & 0xFFFF, g_cpu.A);
+label_B18E:;
+    /* $B18E: B9 */ nes_instruction_boundary(0xB18E, 4); g_cpu.A = nes_read((0xB1C2 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_B191:;
+    /* $B191: 20 */ nes_instruction_boundary(0xB191, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x1193); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xB1F9, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xB191, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_B194:;
+    /* $B194: 60 */ nes_instruction_boundary(0xB194, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
+
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+    return;
+}
+
+void func_B1B3_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_B1B3_b23");
+#endif
+label_B1B3:;
+    /* $B1B3: A6 */ nes_instruction_boundary(0xB1B3, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_B1B5:;
+    /* $B1B5: BC */ nes_instruction_boundary(0xB1B5, 4); g_cpu.Y = nes_read((0x61EE + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.Y);
+label_B1B8:;
+    /* $B1B8: B9 */ nes_instruction_boundary(0xB1B8, 4); g_cpu.A = nes_read((0x6200 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_B1BB:;
+    /* $B1BB: A8 */ nes_instruction_boundary(0xB1BB, 2); g_cpu.Y = g_cpu.A; FLAG_NZ(g_cpu.Y);
+label_B1BC:;
+    /* $B1BC: B9 */ nes_instruction_boundary(0xB1BC, 4); g_cpu.A = nes_read((0xB1C2 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_B1BF:;
+    /* $B1BF: 4C */ nes_instruction_boundary(0xB1BF, 3); nes_cpu_instruction_boundary(0xB171, 2); call_by_address_tail(0xB171, 23); return;
+}
+
+void func_B1DA_b23(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_B1DA_b23");
+#endif
+label_B1DA:;
+    /* $B1DA: A6 */ nes_instruction_boundary(0xB1DA, 3); g_cpu.X = nes_read(0x6E); FLAG_NZ(g_cpu.X);
+label_B1DC:;
+    /* $B1DC: BC */ nes_instruction_boundary(0xB1DC, 4); g_cpu.Y = nes_read((0x61EE + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.Y);
+label_B1DF:;
+    /* $B1DF: B9 */ nes_instruction_boundary(0xB1DF, 4); g_cpu.A = nes_read((0x6200 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_B1E2:;
+    /* $B1E2: A8 */ nes_instruction_boundary(0xB1E2, 2); g_cpu.Y = g_cpu.A; FLAG_NZ(g_cpu.Y);
+label_B1E3:;
+    /* $B1E3: B9 */ nes_instruction_boundary(0xB1E3, 4); g_cpu.A = nes_read((0xB1C2 + g_cpu.Y) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_B1E6:;
+    /* $B1E6: 20 */ nes_instruction_boundary(0xB1E6, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x11E8); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xB1F9, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xB1E6, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_B1E9:;
+    /* $B1E9: A9 */ nes_instruction_boundary(0xB1E9, 2); g_cpu.A = 0x03; FLAG_NZ(g_cpu.A);
+label_B1EB:;
+    /* $B1EB: 20 */ nes_instruction_boundary(0xB1EB, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x11ED); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xC8DD, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xB1EB, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_B1EE:;
+    /* $B1EE: AA */ nes_instruction_boundary(0xB1EE, 2); g_cpu.X = g_cpu.A; FLAG_NZ(g_cpu.X);
+label_B1EF:;
+    /* $B1EF: BD */ nes_instruction_boundary(0xB1EF, 4); g_cpu.A = nes_read((0xB1F6 + g_cpu.X) & 0xFFFF); FLAG_NZ(g_cpu.A);
+label_B1F2:;
+    /* $B1F2: 20 */ nes_instruction_boundary(0xB1F2, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x11F4); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xB1F9, 23)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0xB1F2, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_B1F5:;
+    /* $B1F5: 60 */ nes_instruction_boundary(0xB1F5, 6); { g_cpu.S++; uint8_t _rts_lo = g_ram[0x100 + g_cpu.S]; g_cpu.S++; uint8_t _rts_hi = g_ram[0x100 + g_cpu.S]; g_rts_target = (uint16_t)(((uint16_t)_rts_hi << 8) | _rts_lo); } /* pop JSR return address */
 
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
