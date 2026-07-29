@@ -5257,6 +5257,66 @@ void func_9034_b11(void) {
 #endif
 }
 
+void func_83E4_b11(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_83E4_b11");
+#endif
+label_83E4:;
+    /* $83E4: 20 */ nes_instruction_boundary(0x83E4, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x03E6); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0x8049, 11)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0x83E4, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_83E7:;
+    /* $83E7: 20 */ nes_instruction_boundary(0x83E7, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x03E9); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xA404, 11)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0x83E7, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_83EA:;
+    /* $83EA: 20 */ nes_instruction_boundary(0x83EA, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x03EC); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0x9420, 11)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0x83EA, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_83ED:;
+    /* $83ED: 20 */ nes_instruction_boundary(0x83ED, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x03EF); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0xA19E, 11)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0x83ED, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_83F0:;
+    /* $83F0: 90 */ nes_instruction_boundary(0x83F0, 2); if (!g_cpu.C) goto label_83F7;
+label_83F2:;
+    /* $83F2: A2 */ nes_instruction_boundary(0x83F2, 2); g_cpu.X = 0x4A; FLAG_NZ(g_cpu.X);
+label_83F4:;
+    /* $83F4: 4C */ nes_instruction_boundary(0x83F4, 3); nes_cpu_instruction_boundary(0x8CE8, 2); call_by_address_tail(0x8CE8, 11); return;
+label_83F7:;
+    /* $83F7: 20 */ nes_instruction_boundary(0x83F7, 6); { uint8_t _cbs = g_cpu.S; uint64_t _irq_epoch = runtime_get_interrupt_epoch(); g_rti_target = 0; g_rti_source = 0; g_rti_bank = -1; uint16_t _rp = (uint16_t)(g_code_window_base | 0x03F9); g_ram[0x100 + g_cpu.S] = (uint8_t)(_rp >> 8); g_cpu.S--; g_ram[0x100 + g_cpu.S] = (uint8_t)_rp; g_cpu.S--; if (!nes_dispatch_call(0x89D9, 11)) g_cpu.S += 2;
+if (!nes_jsr_stack_ok_after_call(_cbs, _irq_epoch)) {
+#ifdef RECOMP_STACK_TRACKING
+    bail_trace(0x83F7, _cbs);
+    recomp_stack_pop();
+#endif
+    return; } }
+label_83FA:;
+    /* $83FA: 90 */ nes_instruction_boundary(0x83FA, 2); if (!g_cpu.C) goto label_8401;
+label_83FC:;
+    /* $83FC: A2 */ nes_instruction_boundary(0x83FC, 2); g_cpu.X = 0x3B; FLAG_NZ(g_cpu.X);
+label_83FE:;
+    /* $83FE: 4C */ nes_instruction_boundary(0x83FE, 3); nes_cpu_instruction_boundary(0x8CE8, 2); call_by_address_tail(0x8CE8, 11); return;
+label_8401:;
+    /* $8401: 4C */ nes_instruction_boundary(0x8401, 3); nes_cpu_instruction_boundary(0x805B, 2); call_by_address_tail(0x805B, 11); return;
+}
+
 void func_A38E_b11(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_A38E_b11");
@@ -5285,4 +5345,3 @@ label_A0BD:;
 #endif
     return;
 }
-

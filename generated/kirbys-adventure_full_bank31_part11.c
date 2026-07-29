@@ -19055,4 +19055,3 @@ label_E870:;
 label_E873:;
     /* $E873: 4C */ nes_instruction_boundary(0xE873, 3); goto label_E813;
 }
-

@@ -24290,4 +24290,3 @@ label_FB80:;
 label_FB83:;
     /* $FB83: 4C */ nes_instruction_boundary(0xFB83, 3); nes_cpu_instruction_boundary(0xFB22, 2); { uint16_t _swb = g_code_window_base; g_code_window_base = 0xE000; func_FB22(); g_code_window_base = _swb; } return;
 }
-

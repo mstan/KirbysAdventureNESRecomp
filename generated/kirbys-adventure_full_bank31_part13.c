@@ -19328,4 +19328,3 @@ label_D860:;
 label_D861:;
     /* $D861: 4C */ nes_instruction_boundary(0xD861, 3); nes_cpu_instruction_boundary(0xD796, 2); call_by_address_tail(0xD796, -1); return;
 }
-

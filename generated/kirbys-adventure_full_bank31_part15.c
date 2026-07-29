@@ -18921,4 +18921,3 @@ label_FCBE:;
 label_FCC0:;
     /* $FCC0: 00 */ nes_instruction_boundary(0xFCC0, 7); nes_brk_executed(0xFCC0); return;
 }
-

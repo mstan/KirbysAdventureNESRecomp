@@ -1,141 +1,141 @@
 # NESRecomp coverage report
 # ROM: 32 PRG banks x 16KB, mapper 4
-# Analyzed functions: 10177  Reachable instructions: 1667265
+# Analyzed functions: 10172  Reachable instructions: 1648894
 
 ## Reachable opcode classes
-  OFFICIAL                                            count=1159038   distinct_bytes=150
-  BRK (official)                                      count=122063    distinct_bytes=1
-  LAX (unofficial, implemented)                       count=16451     distinct_bytes=7
-  NOP/DOP/TOP (unofficial, implemented)               count=121768    distinct_bytes=27
+  OFFICIAL                                            count=1143620   distinct_bytes=150
+  BRK (official)                                      count=121229    distinct_bytes=1
+  LAX (unofficial, implemented)                       count=16301     distinct_bytes=7
+  NOP/DOP/TOP (unofficial, implemented)               count=121198    distinct_bytes=27
   SBC #imm alias \$EB (unofficial, implemented)       count=2049      distinct_bytes=1
-  SAX (unofficial, implemented)                       count=13421     distinct_bytes=4
-  DCP (unofficial, sized-skip)                        count=8028      distinct_bytes=7
-  ISC (unofficial, sized-skip)                        count=36879     distinct_bytes=7
-  SLO (unofficial, sized-skip)                        count=53274     distinct_bytes=7
-  RLA (unofficial, sized-skip)                        count=13995     distinct_bytes=7
-  SRE (unofficial, sized-skip)                        count=14046     distinct_bytes=7
-  RRA (unofficial, sized-skip)                        count=9252      distinct_bytes=7
-  AAC/ANC (unofficial, sized-skip)                    count=8700      distinct_bytes=2
-  ALR (unofficial, sized-skip)                        count=2712      distinct_bytes=1
-  ARR (unofficial, sized-skip)                        count=1244      distinct_bytes=1
+  SAX (unofficial, implemented)                       count=13365     distinct_bytes=4
+  DCP (unofficial, sized-skip)                        count=7987      distinct_bytes=7
+  ISC (unofficial, sized-skip)                        count=36747     distinct_bytes=7
+  SLO (unofficial, sized-skip)                        count=52847     distinct_bytes=7
+  RLA (unofficial, sized-skip)                        count=13976     distinct_bytes=7
+  SRE (unofficial, sized-skip)                        count=13966     distinct_bytes=7
+  RRA (unofficial, sized-skip)                        count=9248      distinct_bytes=7
+  AAC/ANC (unofficial, sized-skip)                    count=8604      distinct_bytes=2
+  ALR (unofficial, sized-skip)                        count=2692      distinct_bytes=1
+  ARR (unofficial, sized-skip)                        count=1221      distinct_bytes=1
   AXS (unofficial, sized-skip)                        count=847       distinct_bytes=1
-  XAA (unofficial UNSTABLE, sized-skip)               count=2382      distinct_bytes=1
-  LAS (unofficial UNSTABLE, sized-skip)               count=1609      distinct_bytes=1
+  XAA (unofficial UNSTABLE, sized-skip)               count=2368      distinct_bytes=1
+  LAS (unofficial UNSTABLE, sized-skip)               count=1598      distinct_bytes=1
   TAS (unofficial UNSTABLE, sized-skip)               count=1563      distinct_bytes=1
-  SHA (unofficial UNSTABLE, sized-skip)               count=3210      distinct_bytes=2
+  SHA (unofficial UNSTABLE, sized-skip)               count=3206      distinct_bytes=2
   SHX (unofficial UNSTABLE, sized-skip)               count=1006      distinct_bytes=1
-  SHY (unofficial UNSTABLE, sized-skip)               count=1841      distinct_bytes=1
-  KIL/STP/JAM (unofficial HALT)                       count=71887     distinct_bytes=12
+  SHY (unofficial UNSTABLE, sized-skip)               count=1836      distinct_bytes=1
+  KIL/STP/JAM (unofficial HALT)                       count=71420     distinct_bytes=12
 
 ## Unofficial opcodes seen (per byte)
-  $02  KIL    34497 sites
-  $03  SLO    20066 sites
-  $04  NOP*   20468 sites
-  $07  SLO    8805 sites
-  $0B  AAC    6666 sites
-  $0C  NOP*   6076 sites
-  $0F  SLO    8054 sites
-  $12  KIL    3341 sites
-  $13  SLO    1974 sites
-  $14  NOP*   4707 sites
-  $17  SLO    6959 sites
-  $1A  NOP*   4415 sites
-  $1B  SLO    3557 sites
-  $1C  NOP*   4680 sites
+  $02  KIL    34210 sites
+  $03  SLO    19940 sites
+  $04  NOP*   20295 sites
+  $07  SLO    8741 sites
+  $0B  AAC    6627 sites
+  $0C  NOP*   6034 sites
+  $0F  SLO    8034 sites
+  $12  KIL    3285 sites
+  $13  SLO    1945 sites
+  $14  NOP*   4675 sites
+  $17  SLO    6784 sites
+  $1A  NOP*   4390 sites
+  $1B  SLO    3544 sites
+  $1C  NOP*   4668 sites
   $1F  SLO    3859 sites
-  $22  KIL    6481 sites
-  $23  RLA    3266 sites
-  $27  RLA    2233 sites
-  $2B  AAC    2034 sites
-  $2F  RLA    1347 sites
-  $32  KIL    1835 sites
+  $22  KIL    6453 sites
+  $23  RLA    3263 sites
+  $27  RLA    2223 sites
+  $2B  AAC    1977 sites
+  $2F  RLA    1338 sites
+  $32  KIL    1837 sites
   $33  RLA    1428 sites
-  $34  NOP*   1899 sites
-  $37  RLA    1306 sites
-  $3A  NOP*   2105 sites
-  $3B  RLA    1901 sites
-  $3C  NOP*   2037 sites
+  $34  NOP*   1904 sites
+  $37  RLA    1305 sites
+  $3A  NOP*   2095 sites
+  $3B  RLA    1905 sites
+  $3C  NOP*   2036 sites
   $3F  RLA    2514 sites
-  $42  KIL    2991 sites
-  $43  SRE    4778 sites
-  $44  NOP*   2717 sites
+  $42  KIL    2959 sites
+  $43  SRE    4763 sites
+  $44  NOP*   2724 sites
   $47  SRE    1302 sites
-  $4B  ALR    2712 sites
+  $4B  ALR    2692 sites
   $4F  SRE    800 sites
-  $52  KIL    3120 sites
-  $53  SRE    3174 sites
-  $54  NOP*   3246 sites
-  $57  SRE    983 sites
-  $5A  NOP*   2318 sites
+  $52  KIL    3100 sites
+  $53  SRE    3115 sites
+  $54  NOP*   3239 sites
+  $57  SRE    981 sites
+  $5A  NOP*   2303 sites
   $5B  SRE    1480 sites
   $5C  NOP*   1925 sites
-  $5F  SRE    1529 sites
-  $62  KIL    3508 sites
-  $63  RRA    1929 sites
-  $64  NOP*   1653 sites
+  $5F  SRE    1525 sites
+  $62  KIL    3500 sites
+  $63  RRA    1931 sites
+  $64  NOP*   1649 sites
   $67  RRA    953 sites
-  $6B  ARR    1244 sites
-  $6F  RRA    1094 sites
-  $72  KIL    3385 sites
-  $73  RRA    1555 sites
-  $74  NOP*   1601 sites
-  $77  RRA    1075 sites
-  $7A  NOP*   1595 sites
+  $6B  ARR    1221 sites
+  $6F  RRA    1077 sites
+  $72  KIL    3373 sites
+  $73  RRA    1549 sites
+  $74  NOP*   1599 sites
+  $77  RRA    1092 sites
+  $7A  NOP*   1593 sites
   $7B  RRA    824 sites
   $7C  NOP*   785 sites
   $7F  RRA    1822 sites
-  $80  NOP*   9996 sites
-  $82  NOP*   2603 sites
-  $83  SAX    5679 sites
-  $87  SAX    2774 sites
-  $89  NOP*   2164 sites
-  $8B  XAA    2382 sites
-  $8F  SAX    2834 sites
-  $92  KIL    3198 sites
-  $93  SHA    2123 sites
-  $97  SAX    2134 sites
+  $80  NOP*   9939 sites
+  $82  NOP*   2596 sites
+  $83  SAX    5669 sites
+  $87  SAX    2777 sites
+  $89  NOP*   2149 sites
+  $8B  XAA    2368 sites
+  $8F  SAX    2808 sites
+  $92  KIL    3183 sites
+  $93  SHA    2119 sites
+  $97  SAX    2111 sites
   $9B  TAS    1563 sites
-  $9C  SHY    1841 sites
+  $9C  SHY    1836 sites
   $9E  SHX    1006 sites
   $9F  SHA    1087 sites
-  $A3  LAX    2005 sites
-  $A7  LAX    2029 sites
-  $AB  LAX    2814 sites
-  $AF  LAX    2952 sites
-  $B2  KIL    3309 sites
-  $B3  LAX    2942 sites
-  $B7  LAX    2033 sites
-  $BB  LAS    1609 sites
-  $BF  LAX    1676 sites
+  $A3  LAX    1985 sites
+  $A7  LAX    1986 sites
+  $AB  LAX    2777 sites
+  $AF  LAX    2913 sites
+  $B2  KIL    3311 sites
+  $B3  LAX    2945 sites
+  $B7  LAX    2043 sites
+  $BB  LAS    1598 sites
+  $BF  LAX    1652 sites
   $C2  NOP*   2087 sites
-  $C3  DCP    1941 sites
+  $C3  DCP    1935 sites
   $C7  DCP    1163 sites
   $CB  AXS    847 sites
-  $CF  DCP    986 sites
-  $D2  KIL    1939 sites
-  $D3  DCP    1214 sites
-  $D4  NOP*   1993 sites
-  $D7  DCP    587 sites
-  $DA  NOP*   1293 sites
-  $DB  DCP    623 sites
-  $DC  NOP*   3132 sites
-  $DF  DCP    1514 sites
-  $E2  NOP*   3153 sites
+  $CF  DCP    980 sites
+  $D2  KIL    1936 sites
+  $D3  DCP    1206 sites
+  $D4  NOP*   1984 sites
+  $D7  DCP    585 sites
+  $DA  NOP*   1280 sites
+  $DB  DCP    609 sites
+  $DC  NOP*   3126 sites
+  $DF  DCP    1509 sites
+  $E2  NOP*   3101 sites
   $E3  ISC    1523 sites
-  $E7  ISC    1468 sites
+  $E7  ISC    1457 sites
   $EB  SBC*   2049 sites
   $EF  ISC    1457 sites
-  $F2  KIL    4283 sites
+  $F2  KIL    4273 sites
   $F3  ISC    4072 sites
-  $F4  NOP*   13431 sites
+  $F4  NOP*   13432 sites
   $F7  ISC    6690 sites
-  $FA  NOP*   8244 sites
-  $FB  ISC    3674 sites
-  $FC  NOP*   11445 sites
-  $FF  ISC    17995 sites
+  $FA  NOP*   8206 sites
+  $FB  ISC    3672 sites
+  $FC  NOP*   11384 sites
+  $FF  ISC    17876 sites
 
 ## BRK ($00) reachable sites
-  count: unique=112063  (listing first 1024)
+  count: unique=111229  (listing first 1024)
     bank=31   addr=$FF8A
     bank=31   addr=$C994
     bank=31   addr=$C975
@@ -3217,259 +3217,259 @@
     bank=2    addr=$A47B
 
 ## Full opcode histogram (non-zero buckets)
-  $00  BRK        mode=IMP   122063
-  $01  ORA        mode=INDX  40716
-  $02  ???  KIL   mode=IMP   34497
-  $03  SLO  SLO   mode=INDX  20066
-  $04  NOP*  NOP*  mode=ZP    20468
-  $05  ORA        mode=ZP    14673
-  $06  ASL        mode=ZP    13905
-  $07  SLO  SLO   mode=ZP    8805
-  $08  PHP        mode=IMP   17825
-  $09  ORA        mode=IMM   8437
-  $0A  ASL        mode=ACC   11013
-  $0B  ANC  AAC   mode=IMM   6666
-  $0C  NOP*  NOP*  mode=ABS   6076
-  $0D  ORA        mode=ABS   8798
-  $0E  ASL        mode=ABS   3796
-  $0F  SLO  SLO   mode=ABS   8054
-  $10  BPL        mode=REL   19987
-  $11  ORA        mode=INDY  11067
-  $12  ???  KIL   mode=IMP   3341
-  $13  SLO  SLO   mode=INDY  1974
-  $14  NOP*  NOP*  mode=ZPX   4707
-  $15  ORA        mode=ZPX   2964
-  $16  ASL        mode=ZPX   2497
-  $17  SLO  SLO   mode=ZPX   6959
-  $18  CLC        mode=IMP   17693
-  $19  ORA        mode=ABSY  4531
-  $1A  NOP  NOP*  mode=IMP   4415
-  $1B  SLO  SLO   mode=ABSY  3557
-  $1C  NOP*  NOP*  mode=ABSX  4680
-  $1D  ORA        mode=ABSX  3058
-  $1E  ASL        mode=ABSX  4998
+  $00  BRK        mode=IMP   121229
+  $01  ORA        mode=INDX  40463
+  $02  ???  KIL   mode=IMP   34210
+  $03  SLO  SLO   mode=INDX  19940
+  $04  NOP*  NOP*  mode=ZP    20295
+  $05  ORA        mode=ZP    14641
+  $06  ASL        mode=ZP    13685
+  $07  SLO  SLO   mode=ZP    8741
+  $08  PHP        mode=IMP   17620
+  $09  ORA        mode=IMM   8332
+  $0A  ASL        mode=ACC   10873
+  $0B  ANC  AAC   mode=IMM   6627
+  $0C  NOP*  NOP*  mode=ABS   6034
+  $0D  ORA        mode=ABS   8634
+  $0E  ASL        mode=ABS   3759
+  $0F  SLO  SLO   mode=ABS   8034
+  $10  BPL        mode=REL   19759
+  $11  ORA        mode=INDY  11028
+  $12  ???  KIL   mode=IMP   3285
+  $13  SLO  SLO   mode=INDY  1945
+  $14  NOP*  NOP*  mode=ZPX   4675
+  $15  ORA        mode=ZPX   2946
+  $16  ASL        mode=ZPX   2493
+  $17  SLO  SLO   mode=ZPX   6784
+  $18  CLC        mode=IMP   17433
+  $19  ORA        mode=ABSY  4510
+  $1A  NOP  NOP*  mode=IMP   4390
+  $1B  SLO  SLO   mode=ABSY  3544
+  $1C  NOP*  NOP*  mode=ABSX  4668
+  $1D  ORA        mode=ABSX  3034
+  $1E  ASL        mode=ABSX  4933
   $1F  SLO  SLO   mode=ABSX  3859
-  $20  JSR        mode=ABS   62620
-  $21  AND        mode=INDX  4108
-  $22  ???  KIL   mode=IMP   6481
-  $23  RLA  RLA   mode=INDX  3266
+  $20  JSR        mode=ABS   61971
+  $21  AND        mode=INDX  4091
+  $22  ???  KIL   mode=IMP   6453
+  $23  RLA  RLA   mode=INDX  3263
   $24  BIT        mode=ZP    3507
-  $25  AND        mode=ZP    3129
-  $26  ROL        mode=ZP    2818
-  $27  RLA  RLA   mode=ZP    2233
-  $28  PLP        mode=IMP   4517
-  $29  AND        mode=IMM   10504
-  $2A  ROL        mode=ACC   3742
-  $2B  ANC  AAC   mode=IMM   2034
-  $2C  BIT        mode=ABS   1942
-  $2D  AND        mode=ABS   2076
-  $2E  ROL        mode=ABS   1772
-  $2F  RLA  RLA   mode=ABS   1347
-  $30  BMI        mode=REL   8180
-  $31  AND        mode=INDY  1327
-  $32  ???  KIL   mode=IMP   1835
+  $25  AND        mode=ZP    3125
+  $26  ROL        mode=ZP    2794
+  $27  RLA  RLA   mode=ZP    2223
+  $28  PLP        mode=IMP   4453
+  $29  AND        mode=IMM   10340
+  $2A  ROL        mode=ACC   3639
+  $2B  ANC  AAC   mode=IMM   1977
+  $2C  BIT        mode=ABS   1927
+  $2D  AND        mode=ABS   2033
+  $2E  ROL        mode=ABS   1747
+  $2F  RLA  RLA   mode=ABS   1338
+  $30  BMI        mode=REL   8101
+  $31  AND        mode=INDY  1337
+  $32  ???  KIL   mode=IMP   1837
   $33  RLA  RLA   mode=INDY  1428
-  $34  NOP*  NOP*  mode=ZPX   1899
-  $35  AND        mode=ZPX   1363
-  $36  ROL        mode=ZPX   1749
-  $37  RLA  RLA   mode=ZPX   1306
-  $38  SEC        mode=IMP   12650
-  $39  AND        mode=ABSY  2018
-  $3A  NOP  NOP*  mode=IMP   2105
-  $3B  RLA  RLA   mode=ABSY  1901
-  $3C  NOP*  NOP*  mode=ABSX  2037
-  $3D  AND        mode=ABSX  1504
-  $3E  ROL        mode=ABSX  1688
+  $34  NOP*  NOP*  mode=ZPX   1904
+  $35  AND        mode=ZPX   1360
+  $36  ROL        mode=ZPX   1750
+  $37  RLA  RLA   mode=ZPX   1305
+  $38  SEC        mode=IMP   12373
+  $39  AND        mode=ABSY  2021
+  $3A  NOP  NOP*  mode=IMP   2095
+  $3B  RLA  RLA   mode=ABSY  1905
+  $3C  NOP*  NOP*  mode=ABSX  2036
+  $3D  AND        mode=ABSX  1499
+  $3E  ROL        mode=ABSX  1682
   $3F  RLA  RLA   mode=ABSX  2514
-  $40  RTI        mode=IMP   8969
-  $41  EOR        mode=INDX  5245
-  $42  ???  KIL   mode=IMP   2991
-  $43  SRE  SRE   mode=INDX  4778
-  $44  NOP*  NOP*  mode=ZP    2717
-  $45  EOR        mode=ZP    2343
-  $46  LSR        mode=ZP    1533
+  $40  RTI        mode=IMP   8973
+  $41  EOR        mode=INDX  5246
+  $42  ???  KIL   mode=IMP   2959
+  $43  SRE  SRE   mode=INDX  4763
+  $44  NOP*  NOP*  mode=ZP    2724
+  $45  EOR        mode=ZP    2333
+  $46  LSR        mode=ZP    1527
   $47  SRE  SRE   mode=ZP    1302
-  $48  PHA        mode=IMP   9832
-  $49  EOR        mode=IMM   4484
-  $4A  LSR        mode=ACC   6970
-  $4B  ALR  ALR   mode=IMM   2712
-  $4C  JMP        mode=ABS   35476
-  $4D  EOR        mode=ABS   1601
+  $48  PHA        mode=IMP   9721
+  $49  EOR        mode=IMM   4390
+  $4A  LSR        mode=ACC   6846
+  $4B  ALR  ALR   mode=IMM   2692
+  $4C  JMP        mode=ABS   35119
+  $4D  EOR        mode=ABS   1590
   $4E  LSR        mode=ABS   1209
   $4F  SRE  SRE   mode=ABS   800
-  $50  BVC        mode=REL   5607
-  $51  EOR        mode=INDY  3571
-  $52  ???  KIL   mode=IMP   3120
-  $53  SRE  SRE   mode=INDY  3174
-  $54  NOP*  NOP*  mode=ZPX   3246
+  $50  BVC        mode=REL   5587
+  $51  EOR        mode=INDY  3530
+  $52  ???  KIL   mode=IMP   3100
+  $53  SRE  SRE   mode=INDY  3115
+  $54  NOP*  NOP*  mode=ZPX   3239
   $55  EOR        mode=ZPX   4459
-  $56  LSR        mode=ZPX   2052
-  $57  SRE  SRE   mode=ZPX   983
-  $58  CLI        mode=IMP   2216
-  $59  EOR        mode=ABSY  1435
-  $5A  NOP  NOP*  mode=IMP   2318
+  $56  LSR        mode=ZPX   2053
+  $57  SRE  SRE   mode=ZPX   981
+  $58  CLI        mode=IMP   2207
+  $59  EOR        mode=ABSY  1442
+  $5A  NOP  NOP*  mode=IMP   2303
   $5B  SRE  SRE   mode=ABSY  1480
   $5C  NOP*  NOP*  mode=ABSX  1925
   $5D  EOR        mode=ABSX  1191
   $5E  LSR        mode=ABSX  1366
-  $5F  SRE  SRE   mode=ABSX  1529
-  $60  RTS        mode=IMP   27753
-  $61  ADC        mode=INDX  2026
-  $62  ???  KIL   mode=IMP   3508
-  $63  RRA  RRA   mode=INDX  1929
-  $64  NOP*  NOP*  mode=ZP    1653
-  $65  ADC        mode=ZP    5520
-  $66  ROR        mode=ZP    1585
+  $5F  SRE  SRE   mode=ABSX  1525
+  $60  RTS        mode=IMP   27220
+  $61  ADC        mode=INDX  2003
+  $62  ???  KIL   mode=IMP   3500
+  $63  RRA  RRA   mode=INDX  1931
+  $64  NOP*  NOP*  mode=ZP    1649
+  $65  ADC        mode=ZP    5481
+  $66  ROR        mode=ZP    1556
   $67  RRA  RRA   mode=ZP    953
-  $68  PLA        mode=IMP   11015
-  $69  ADC        mode=IMM   8777
-  $6A  ROR        mode=ACC   2920
-  $6B  ARR  ARR   mode=IMM   1244
-  $6C  JMP        mode=IND   1976
+  $68  PLA        mode=IMP   10582
+  $69  ADC        mode=IMM   8666
+  $6A  ROR        mode=ACC   2906
+  $6B  ARR  ARR   mode=IMM   1221
+  $6C  JMP        mode=IND   1945
   $6D  ADC        mode=ABS   2362
-  $6E  ROR        mode=ABS   1745
-  $6F  RRA  RRA   mode=ABS   1094
+  $6E  ROR        mode=ABS   1715
+  $6F  RRA  RRA   mode=ABS   1077
   $70  BVS        mode=REL   2285
-  $71  ADC        mode=INDY  1866
-  $72  ???  KIL   mode=IMP   3385
-  $73  RRA  RRA   mode=INDY  1555
-  $74  NOP*  NOP*  mode=ZPX   1601
-  $75  ADC        mode=ZPX   1643
-  $76  ROR        mode=ZPX   1694
-  $77  RRA  RRA   mode=ZPX   1075
-  $78  SEI        mode=IMP   1447
-  $79  ADC        mode=ABSY  2078
-  $7A  NOP  NOP*  mode=IMP   1595
+  $71  ADC        mode=INDY  1863
+  $72  ???  KIL   mode=IMP   3373
+  $73  RRA  RRA   mode=INDY  1549
+  $74  NOP*  NOP*  mode=ZPX   1599
+  $75  ADC        mode=ZPX   1618
+  $76  ROR        mode=ZPX   1696
+  $77  RRA  RRA   mode=ZPX   1092
+  $78  SEI        mode=IMP   1449
+  $79  ADC        mode=ABSY  2049
+  $7A  NOP  NOP*  mode=IMP   1593
   $7B  RRA  RRA   mode=ABSY  824
   $7C  NOP*  NOP*  mode=ABSX  785
-  $7D  ADC        mode=ABSX  3807
+  $7D  ADC        mode=ABSX  3736
   $7E  ROR        mode=ABSX  1086
   $7F  RRA  RRA   mode=ABSX  1822
-  $80  NOP  NOP*  mode=IMM   9996
-  $81  STA        mode=INDX  4751
-  $82  NOP  NOP*  mode=IMM   2603
-  $83  SAX  SAX   mode=INDX  5679
-  $84  STY        mode=ZP    5397
-  $85  STA        mode=ZP    29976
-  $86  STX        mode=ZP    5160
-  $87  SAX  SAX   mode=ZP    2774
-  $88  DEY        mode=IMP   7795
-  $89  NOP  NOP*  mode=IMM   2164
-  $8A  TXA        mode=IMP   4699
-  $8B  ???  XAA   mode=IMM   2382
-  $8C  STY        mode=ABS   5867
-  $8D  STA        mode=ABS   24567
-  $8E  STX        mode=ABS   4024
-  $8F  SAX  SAX   mode=ABS   2834
-  $90  BCC        mode=REL   25905
-  $91  STA        mode=INDY  2923
-  $92  ???  KIL   mode=IMP   3198
-  $93  ???  SHA   mode=INDY  2123
-  $94  STY        mode=ZPX   2842
-  $95  STA        mode=ZPX   6307
-  $96  STX        mode=ZPY   2797
-  $97  SAX  SAX   mode=ZPY   2134
-  $98  TYA        mode=IMP   8876
-  $99  STA        mode=ABSY  5265
-  $9A  TXS        mode=IMP   3026
+  $80  NOP  NOP*  mode=IMM   9939
+  $81  STA        mode=INDX  4754
+  $82  NOP  NOP*  mode=IMM   2596
+  $83  SAX  SAX   mode=INDX  5669
+  $84  STY        mode=ZP    5358
+  $85  STA        mode=ZP    29527
+  $86  STX        mode=ZP    5127
+  $87  SAX  SAX   mode=ZP    2777
+  $88  DEY        mode=IMP   7597
+  $89  NOP  NOP*  mode=IMM   2149
+  $8A  TXA        mode=IMP   4686
+  $8B  ???  XAA   mode=IMM   2368
+  $8C  STY        mode=ABS   5771
+  $8D  STA        mode=ABS   24251
+  $8E  STX        mode=ABS   4001
+  $8F  SAX  SAX   mode=ABS   2808
+  $90  BCC        mode=REL   25731
+  $91  STA        mode=INDY  2872
+  $92  ???  KIL   mode=IMP   3183
+  $93  ???  SHA   mode=INDY  2119
+  $94  STY        mode=ZPX   2798
+  $95  STA        mode=ZPX   6188
+  $96  STX        mode=ZPY   2791
+  $97  SAX  SAX   mode=ZPY   2111
+  $98  TYA        mode=IMP   8827
+  $99  STA        mode=ABSY  5202
+  $9A  TXS        mode=IMP   3010
   $9B  ???  TAS   mode=ABSY  1563
-  $9C  ???  SHY   mode=ABSX  1841
-  $9D  STA        mode=ABSX  27912
+  $9C  ???  SHY   mode=ABSX  1836
+  $9D  STA        mode=ABSX  26789
   $9E  ???  SHX   mode=ABSY  1006
   $9F  ???  SHA   mode=ABSY  1087
-  $A0  LDY        mode=IMM   19818
-  $A1  LDA        mode=INDX  2388
-  $A2  LDX        mode=IMM   22437
-  $A3  LAX  LAX   mode=INDX  2005
-  $A4  LDY        mode=ZP    5483
-  $A5  LDA        mode=ZP    21239
-  $A6  LDX        mode=ZP    19334
-  $A7  LAX  LAX   mode=ZP    2029
-  $A8  TAY        mode=IMP   10505
-  $A9  LDA        mode=IMM   41841
-  $AA  TAX        mode=IMP   15826
-  $AB  LAX  LAX   mode=IMM   2814
-  $AC  LDY        mode=ABS   3719
-  $AD  LDA        mode=ABS   15657
-  $AE  LDX        mode=ABS   4893
-  $AF  LAX  LAX   mode=ABS   2952
-  $B0  BCS        mode=REL   16634
-  $B1  LDA        mode=INDY  10394
-  $B2  ???  KIL   mode=IMP   3309
-  $B3  LAX  LAX   mode=INDY  2942
-  $B4  LDY        mode=ZPX   3688
-  $B5  LDA        mode=ZPX   5286
-  $B6  LDX        mode=ZPY   2186
-  $B7  LAX  LAX   mode=ZPY   2033
-  $B8  CLV        mode=IMP   3129
-  $B9  LDA        mode=ABSY  14790
-  $BA  TSX        mode=IMP   2508
-  $BB  ???  LAS   mode=ABSY  1609
-  $BC  LDY        mode=ABSX  6024
-  $BD  LDA        mode=ABSX  22008
-  $BE  LDX        mode=ABSY  2705
-  $BF  LAX  LAX   mode=ABSY  1676
-  $C0  CPY        mode=IMM   6718
-  $C1  CMP        mode=INDX  3080
+  $A0  LDY        mode=IMM   19421
+  $A1  LDA        mode=INDX  2295
+  $A2  LDX        mode=IMM   22343
+  $A3  LAX  LAX   mode=INDX  1985
+  $A4  LDY        mode=ZP    5433
+  $A5  LDA        mode=ZP    20995
+  $A6  LDX        mode=ZP    18879
+  $A7  LAX  LAX   mode=ZP    1986
+  $A8  TAY        mode=IMP   10370
+  $A9  LDA        mode=IMM   41033
+  $AA  TAX        mode=IMP   15756
+  $AB  LAX  LAX   mode=IMM   2777
+  $AC  LDY        mode=ABS   3688
+  $AD  LDA        mode=ABS   15359
+  $AE  LDX        mode=ABS   4870
+  $AF  LAX  LAX   mode=ABS   2913
+  $B0  BCS        mode=REL   16353
+  $B1  LDA        mode=INDY  10382
+  $B2  ???  KIL   mode=IMP   3311
+  $B3  LAX  LAX   mode=INDY  2945
+  $B4  LDY        mode=ZPX   3693
+  $B5  LDA        mode=ZPX   5199
+  $B6  LDX        mode=ZPY   2176
+  $B7  LAX  LAX   mode=ZPY   2043
+  $B8  CLV        mode=IMP   3119
+  $B9  LDA        mode=ABSY  14352
+  $BA  TSX        mode=IMP   2435
+  $BB  ???  LAS   mode=ABSY  1598
+  $BC  LDY        mode=ABSX  5831
+  $BD  LDA        mode=ABSX  21406
+  $BE  LDX        mode=ABSY  2641
+  $BF  LAX  LAX   mode=ABSY  1652
+  $C0  CPY        mode=IMM   6611
+  $C1  CMP        mode=INDX  3100
   $C2  NOP  NOP*  mode=IMM   2087
-  $C3  DCP  DCP   mode=INDX  1941
-  $C4  CPY        mode=ZP    2767
-  $C5  CMP        mode=ZP    2285
-  $C6  DEC        mode=ZP    3457
+  $C3  DCP  DCP   mode=INDX  1935
+  $C4  CPY        mode=ZP    2757
+  $C5  CMP        mode=ZP    2273
+  $C6  DEC        mode=ZP    3440
   $C7  DCP  DCP   mode=ZP    1163
-  $C8  INY        mode=IMP   10946
-  $C9  CMP        mode=IMM   13758
-  $CA  DEX        mode=IMP   3098
+  $C8  INY        mode=IMP   10763
+  $C9  CMP        mode=IMM   13462
+  $CA  DEX        mode=IMP   3093
   $CB  AXS  AXS   mode=IMM   847
-  $CC  CPY        mode=ABS   1215
+  $CC  CPY        mode=ABS   1214
   $CD  CMP        mode=ABS   2291
-  $CE  DEC        mode=ABS   1606
-  $CF  DCP  DCP   mode=ABS   986
-  $D0  BNE        mode=REL   34756
-  $D1  CMP        mode=INDY  1491
-  $D2  ???  KIL   mode=IMP   1939
-  $D3  DCP  DCP   mode=INDY  1214
-  $D4  NOP*  NOP*  mode=ZPX   1993
+  $CE  DEC        mode=ABS   1566
+  $CF  DCP  DCP   mode=ABS   980
+  $D0  BNE        mode=REL   34038
+  $D1  CMP        mode=INDY  1467
+  $D2  ???  KIL   mode=IMP   1936
+  $D3  DCP  DCP   mode=INDY  1206
+  $D4  NOP*  NOP*  mode=ZPX   1984
   $D5  CMP        mode=ZPX   1346
-  $D6  DEC        mode=ZPX   979
-  $D7  DCP  DCP   mode=ZPX   587
-  $D8  CLD        mode=IMP   1939
-  $D9  CMP        mode=ABSY  2876
-  $DA  NOP  NOP*  mode=IMP   1293
-  $DB  DCP  DCP   mode=ABSY  623
-  $DC  NOP*  NOP*  mode=ABSX  3132
-  $DD  CMP        mode=ABSX  1817
-  $DE  DEC        mode=ABSX  7005
-  $DF  DCP  DCP   mode=ABSX  1514
-  $E0  CPX        mode=IMM   5736
+  $D6  DEC        mode=ZPX   974
+  $D7  DCP  DCP   mode=ZPX   585
+  $D8  CLD        mode=IMP   1920
+  $D9  CMP        mode=ABSY  2754
+  $DA  NOP  NOP*  mode=IMP   1280
+  $DB  DCP  DCP   mode=ABSY  609
+  $DC  NOP*  NOP*  mode=ABSX  3126
+  $DD  CMP        mode=ABSX  1793
+  $DE  DEC        mode=ABSX  6774
+  $DF  DCP  DCP   mode=ABSX  1509
+  $E0  CPX        mode=IMM   5724
   $E1  SBC        mode=INDX  952
-  $E2  NOP  NOP*  mode=IMM   3153
+  $E2  NOP  NOP*  mode=IMM   3101
   $E3  ISC  ISC   mode=INDX  1523
   $E4  CPX        mode=ZP    2335
-  $E5  SBC        mode=ZP    3469
-  $E6  INC        mode=ZP    2980
-  $E7  ISC  ISC   mode=ZP    1468
-  $E8  INX        mode=IMP   5187
-  $E9  SBC        mode=IMM   4045
-  $EA  NOP        mode=IMP   1790
+  $E5  SBC        mode=ZP    3381
+  $E6  INC        mode=ZP    2908
+  $E7  ISC  ISC   mode=ZP    1457
+  $E8  INX        mode=IMP   5183
+  $E9  SBC        mode=IMM   4034
+  $EA  NOP        mode=IMP   1773
   $EB  SBC  SBC*  mode=IMM   2049
-  $EC  CPX        mode=ABS   1674
-  $ED  SBC        mode=ABS   2599
-  $EE  INC        mode=ABS   2455
+  $EC  CPX        mode=ABS   1675
+  $ED  SBC        mode=ABS   2479
+  $EE  INC        mode=ABS   2432
   $EF  ISC  ISC   mode=ABS   1457
-  $F0  BEQ        mode=REL   25124
-  $F1  SBC        mode=INDY  6160
-  $F2  ???  KIL   mode=IMP   4283
+  $F0  BEQ        mode=REL   24799
+  $F1  SBC        mode=INDY  6141
+  $F2  ???  KIL   mode=IMP   4273
   $F3  ISC  ISC   mode=INDY  4072
-  $F4  NOP*  NOP*  mode=ZPX   13431
-  $F5  SBC        mode=ZPX   8562
-  $F6  INC        mode=ZPX   8300
+  $F4  NOP*  NOP*  mode=ZPX   13432
+  $F5  SBC        mode=ZPX   8552
+  $F6  INC        mode=ZPX   8294
   $F7  ISC  ISC   mode=ZPX   6690
-  $F8  SED        mode=IMP   8261
-  $F9  SBC        mode=ABSY  1615
-  $FA  NOP  NOP*  mode=IMP   8244
-  $FB  ISC  ISC   mode=ABSY  3674
-  $FC  NOP*  NOP*  mode=ABSX  11445
-  $FD  SBC        mode=ABSX  7463
-  $FE  INC        mode=ABSX  8004
-  $FF  ISC  ISC   mode=ABSX  17995
+  $F8  SED        mode=IMP   8216
+  $F9  SBC        mode=ABSY  1605
+  $FA  NOP  NOP*  mode=IMP   8206
+  $FB  ISC  ISC   mode=ABSY  3672
+  $FC  NOP*  NOP*  mode=ABSX  11384
+  $FD  SBC        mode=ABSX  7412
+  $FE  INC        mode=ABSX  7880
+  $FF  ISC  ISC   mode=ABSX  17876

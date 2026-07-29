@@ -19524,4 +19524,3 @@ label_17F4:;
 label_17F7:;
     /* $17F7: FF */ nes_instruction_boundary(0x17F7, 7); { uint16_t a=(0xFFFF + g_cpu.X) & 0xFFFF; uint8_t v=(nes_read(a)+1)&0xFF; nes_write(a,v); int16_t r=g_cpu.A-v-(1-g_cpu.C); FLAG_NZC_SUB(r,g_cpu.A,v); g_cpu.A=r&0xFF; }
 }
-

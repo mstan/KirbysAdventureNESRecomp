@@ -40,6 +40,7 @@ label_A604:;
 #endif
     return;
 }
+
 void func_A578_b28(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_A578_b28");

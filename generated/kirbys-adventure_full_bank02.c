@@ -9301,4 +9301,3 @@ label_93A5:;
 label_93A8:;
     /* $93A8: 00 */ nes_instruction_boundary(0x93A8, 7); nes_brk_executed(0x93A8); return;
 }
-

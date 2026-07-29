@@ -182,16 +182,6 @@ void func_A000_b20(void) {
 #endif
 }
 
-void func_A000_b21(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_A000_b21");
-#endif
-    (void)nes_interp_dispatch_bank(0xA000, 0xA000, 21);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
 void func_A000_b22(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_A000_b22");
@@ -2392,26 +2382,6 @@ void func_89D9_b10(void) {
 #endif
 }
 
-void func_99DE_b10(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_99DE_b10");
-#endif
-    (void)nes_interp_dispatch_bank(0x99DE, 0x99DE, 10);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_9A39_b10(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_9A39_b10");
-#endif
-    (void)nes_interp_dispatch_bank(0x9A39, 0x9A39, 10);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
 void func_9A8D_b10(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_9A8D_b10");
@@ -4102,6 +4072,16 @@ void func_97CC_b18(void) {
 #endif
 }
 
+void func_B79A_b18(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_B79A_b18");
+#endif
+    (void)nes_interp_dispatch_bank(0xB79A, 0xB79A, 18);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
 void func_864D_b18(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_864D_b18");
@@ -4142,31 +4122,11 @@ void func_B74F_b18(void) {
 #endif
 }
 
-void func_B79A_b18(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_B79A_b18");
-#endif
-    (void)nes_interp_dispatch_bank(0xB79A, 0xB79A, 18);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
 void func_B4BC_b18(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_B4BC_b18");
 #endif
     (void)nes_interp_dispatch_bank(0xB4BC, 0xB4BC, 18);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_B65E_b18(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_B65E_b18");
-#endif
-    (void)nes_interp_dispatch_bank(0xB65E, 0xB65E, 18);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -4187,16 +4147,6 @@ void func_B6CC_b18(void) {
     recomp_stack_push("func_B6CC_b18");
 #endif
     (void)nes_interp_dispatch_bank(0xB6CC, 0xB6CC, 18);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_B6C4_b18(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_B6C4_b18");
-#endif
-    (void)nes_interp_dispatch_bank(0xB6C4, 0xB6C4, 18);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -4487,16 +4437,6 @@ void func_BB34_b18(void) {
     recomp_stack_push("func_BB34_b18");
 #endif
     (void)nes_interp_dispatch_bank(0xBB34, 0xBB34, 18);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_BB14_b18(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_BB14_b18");
-#endif
-    (void)nes_interp_dispatch_bank(0xBB14, 0xBB14, 18);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -5542,6 +5482,16 @@ void func_8A36_b10(void) {
 #endif
 }
 
+void func_B9DE_b10(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_B9DE_b10");
+#endif
+    (void)nes_interp_dispatch_bank(0xB9DE, 0xB9DE, 10);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
 void func_8FE6_b10(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_8FE6_b10");
@@ -6447,16 +6397,6 @@ void func_B732_b10(void) {
     recomp_stack_push("func_B732_b10");
 #endif
     (void)nes_interp_dispatch_bank(0xB732, 0xB732, 10);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_B9DE_b10(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_B9DE_b10");
-#endif
-    (void)nes_interp_dispatch_bank(0xB9DE, 0xB9DE, 10);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -8062,16 +8002,6 @@ void func_B580_b20(void) {
 #endif
 }
 
-void func_B551_b20(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_B551_b20");
-#endif
-    (void)nes_interp_dispatch_bank(0xB551, 0xB551, 20);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
 void func_B855_b20(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_B855_b20");
@@ -9292,16 +9222,6 @@ void func_84E6_b19(void) {
 #endif
 }
 
-void func_851C_b19(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_851C_b19");
-#endif
-    (void)nes_interp_dispatch_bank(0x851C, 0x851C, 19);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
 void func_8503_b19(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_8503_b19");
@@ -9732,21 +9652,11 @@ void func_A9CB_b12(void) {
 #endif
 }
 
-void func_A19D_b19(void) {
+void func_9E50_b19(void) {
 #ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_A19D_b19");
+    recomp_stack_push("func_9E50_b19");
 #endif
-    (void)nes_interp_dispatch_bank(0xA19D, 0xA19D, 19);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_A196_b19(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_A196_b19");
-#endif
-    (void)nes_interp_dispatch_bank(0xA196, 0xA196, 19);
+    (void)nes_interp_dispatch_bank(0x9E50, 0x9E50, 19);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -9797,16 +9707,6 @@ void func_9624_b19(void) {
     recomp_stack_push("func_9624_b19");
 #endif
     (void)nes_interp_dispatch_bank(0x9624, 0x9624, 19);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_944C_b19(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_944C_b19");
-#endif
-    (void)nes_interp_dispatch_bank(0x944C, 0x944C, 19);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -10212,6 +10112,76 @@ void func_9302_b19(void) {
 #endif
 }
 
+void func_944C_b19(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_944C_b19");
+#endif
+    (void)nes_interp_dispatch_bank(0x944C, 0x944C, 19);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A000_b19(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A000_b19");
+#endif
+    (void)nes_interp_dispatch_bank(0xA000, 0xA000, 19);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A38C_b19(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A38C_b19");
+#endif
+    (void)nes_interp_dispatch_bank(0xA38C, 0xA38C, 19);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A19D_b19(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A19D_b19");
+#endif
+    (void)nes_interp_dispatch_bank(0xA19D, 0xA19D, 19);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A196_b19(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A196_b19");
+#endif
+    (void)nes_interp_dispatch_bank(0xA196, 0xA196, 19);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A052_b19(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A052_b19");
+#endif
+    (void)nes_interp_dispatch_bank(0xA052, 0xA052, 19);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A017_b19(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A017_b19");
+#endif
+    (void)nes_interp_dispatch_bank(0xA017, 0xA017, 19);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
 void func_886F_b19(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_886F_b19");
@@ -10512,26 +10482,6 @@ void func_A371_b18(void) {
 #endif
 }
 
-void func_A912_b18(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_A912_b18");
-#endif
-    (void)nes_interp_dispatch_bank(0xA912, 0xA912, 18);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_ACD9_b18(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_ACD9_b18");
-#endif
-    (void)nes_interp_dispatch_bank(0xACD9, 0xACD9, 18);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
 void func_A4DB_b18(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_A4DB_b18");
@@ -10557,16 +10507,6 @@ void func_A54B_b18(void) {
     recomp_stack_push("func_A54B_b18");
 #endif
     (void)nes_interp_dispatch_bank(0xA54B, 0xA54B, 18);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_A553_b18(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_A553_b18");
-#endif
-    (void)nes_interp_dispatch_bank(0xA553, 0xA553, 18);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -10677,16 +10617,6 @@ void func_A4E0_b18(void) {
     recomp_stack_push("func_A4E0_b18");
 #endif
     (void)nes_interp_dispatch_bank(0xA4E0, 0xA4E0, 18);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_B30F_b18(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_B30F_b18");
-#endif
-    (void)nes_interp_dispatch_bank(0xB30F, 0xB30F, 18);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -11037,16 +10967,6 @@ void func_A901_b18(void) {
     recomp_stack_push("func_A901_b18");
 #endif
     (void)nes_interp_dispatch_bank(0xA901, 0xA901, 18);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_A930_b18(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_A930_b18");
-#endif
-    (void)nes_interp_dispatch_bank(0xA930, 0xA930, 18);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -14362,6 +14282,16 @@ void func_8520_b21(void) {
 #endif
 }
 
+void func_8523_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_8523_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x8523, 0x8523, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
 void func_AAC6_b21(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_AAC6_b21");
@@ -14377,16 +14307,6 @@ void func_80C4_b21(void) {
     recomp_stack_push("func_80C4_b21");
 #endif
     (void)nes_interp_dispatch_bank(0x80C4, 0x80C4, 21);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_A0C4_b21(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_A0C4_b21");
-#endif
-    (void)nes_interp_dispatch_bank(0xA0C4, 0xA0C4, 21);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -15532,16 +15452,6 @@ void func_8EBF_b19(void) {
 #endif
 }
 
-void func_9E50_b19(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_9E50_b19");
-#endif
-    (void)nes_interp_dispatch_bank(0x9E50, 0x9E50, 19);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
 void func_9DFD_b19(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_9DFD_b19");
@@ -15787,16 +15697,6 @@ void func_B624_b19(void) {
     recomp_stack_push("func_B624_b19");
 #endif
     (void)nes_interp_dispatch_bank(0xB624, 0xB624, 19);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_A7A9_b19(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_A7A9_b19");
-#endif
-    (void)nes_interp_dispatch_bank(0xA7A9, 0xA7A9, 19);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -16722,6 +16622,436 @@ void func_9441_b21(void) {
 #endif
 }
 
+void func_A000_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A000_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA000, 0xA000, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A422_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A422_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA422, 0xA422, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_97DA_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_97DA_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x97DA, 0x97DA, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9DE1_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9DE1_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9DE1, 0x9DE1, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A413_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A413_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA413, 0xA413, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A320_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A320_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA320, 0xA320, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A0C4_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A0C4_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA0C4, 0xA0C4, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9955_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9955_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9955, 0x9955, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9541_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9541_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9541, 0x9541, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_96E2_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_96E2_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x96E2, 0x96E2, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_991B_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_991B_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x991B, 0x991B, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9A19_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9A19_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9A19, 0x9A19, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9A0E_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9A0E_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9A0E, 0x9A0E, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_99F2_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_99F2_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x99F2, 0x99F2, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_979A_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_979A_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x979A, 0x979A, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A373_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A373_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA373, 0xA373, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A371_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A371_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA371, 0xA371, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A06F_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A06F_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA06F, 0xA06F, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9617_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9617_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9617, 0x9617, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A47D_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A47D_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA47D, 0xA47D, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A43D_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A43D_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA43D, 0xA43D, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9603_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9603_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9603, 0x9603, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9963_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9963_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9963, 0x9963, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9863_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9863_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9863, 0x9863, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_98C8_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_98C8_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x98C8, 0x98C8, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A256_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A256_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA256, 0xA256, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A25A_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A25A_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA25A, 0xA25A, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A25E_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A25E_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA25E, 0xA25E, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9793_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9793_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9793, 0x9793, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9797_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9797_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9797, 0x9797, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9A20_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9A20_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9A20, 0x9A20, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A203_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A203_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA203, 0xA203, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A06E_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A06E_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA06E, 0xA06E, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_951E_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_951E_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x951E, 0x951E, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9580_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9580_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9580, 0x9580, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9DBD_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9DBD_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9DBD, 0x9DBD, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9DB8_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9DB8_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9DB8, 0x9DB8, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_A460_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_A460_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0xA460, 0xA460, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_95DE_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_95DE_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x95DE, 0x95DE, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_956A_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_956A_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x956A, 0x956A, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9D4A_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9D4A_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9D4A, 0x9D4A, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9F2F_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9F2F_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9F2F, 0x9F2F, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
+void func_9CEC_b21(void) {
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_push("func_9CEC_b21");
+#endif
+    (void)nes_interp_dispatch_bank(0x9CEC, 0x9CEC, 21);
+#ifdef RECOMP_STACK_TRACKING
+    recomp_stack_pop();
+#endif
+}
+
 void func_B1A6_b21(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_B1A6_b21");
@@ -16837,16 +17167,6 @@ void func_AFE8_b21(void) {
     recomp_stack_push("func_AFE8_b21");
 #endif
     (void)nes_interp_dispatch_bank(0xAFE8, 0xAFE8, 21);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_A06F_b21(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_A06F_b21");
-#endif
-    (void)nes_interp_dispatch_bank(0xA06F, 0xA06F, 21);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -17792,16 +18112,6 @@ void func_B131_b21(void) {
 #endif
 }
 
-void func_9617_b21(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_9617_b21");
-#endif
-    (void)nes_interp_dispatch_bank(0x9617, 0x9617, 21);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
 void func_8A6A_b21(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_8A6A_b21");
@@ -18087,16 +18397,6 @@ void func_B4D3_b18(void) {
     recomp_stack_push("func_B4D3_b18");
 #endif
     (void)nes_interp_dispatch_bank(0xB4D3, 0xB4D3, 18);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_9603_b21(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_9603_b21");
-#endif
-    (void)nes_interp_dispatch_bank(0x9603, 0x9603, 21);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -28232,31 +28532,11 @@ void func_A196_b21(void) {
 #endif
 }
 
-void func_9F2F_b21(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_9F2F_b21");
-#endif
-    (void)nes_interp_dispatch_bank(0x9F2F, 0x9F2F, 21);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
 void func_9F50_b21(void) {
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_9F50_b21");
 #endif
     (void)nes_interp_dispatch_bank(0x9F50, 0x9F50, 21);
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_pop();
-#endif
-}
-
-void func_9CEC_b21(void) {
-#ifdef RECOMP_STACK_TRACKING
-    recomp_stack_push("func_9CEC_b21");
-#endif
-    (void)nes_interp_dispatch_bank(0x9CEC, 0x9CEC, 21);
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif

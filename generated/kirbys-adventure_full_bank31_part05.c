@@ -20236,4 +20236,3 @@ label_F51D:;
 label_F51F:;
     /* $F51F: 4C */ nes_instruction_boundary(0xF51F, 3); nes_cpu_instruction_boundary(0xF62E, 2); { uint16_t _swb = g_code_window_base; g_code_window_base = 0xE000; func_F62E(); g_code_window_base = _swb; } return;
 }
-

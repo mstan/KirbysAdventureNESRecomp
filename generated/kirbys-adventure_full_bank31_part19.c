@@ -1676,4 +1676,3 @@ void func_C046(void) {
     recomp_stack_pop();
 #endif
 }
-
