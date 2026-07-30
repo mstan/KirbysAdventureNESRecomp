@@ -36,7 +36,7 @@ target_include_directories(KirbysAdventureRecomp PRIVATE
 target_link_libraries(KirbysAdventureRecomp PRIVATE ${SDL2_LIBRARIES})
 
 if(WIN32)
-    target_link_libraries(KirbysAdventureRecomp PRIVATE ws2_32)
+    target_link_libraries(KirbysAdventureRecomp PRIVATE ws2_32 dbghelp)
     add_custom_command(TARGET KirbysAdventureRecomp POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${NESRECOMP_ROOT}/runner/external/SDL2/lib/x64/SDL2.dll"
