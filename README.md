@@ -65,9 +65,12 @@ nesrecomp\build_recomp\NESRecomp.exe "Kirby's Adventure # NES.NES" --game game.t
 
 ## Status
 
-Boot bring-up in progress against the nesrecomp Phase-1 multi-tier
-interpreter-fallback worktree. See the framework's `DEVELOPMENT.md` for the
-current MMC3 dispatch cascade state.
+The initial preview has passed full boot-to-attract regression coverage and
+interactive gameplay validation across the areas exercised so far. NESRecomp's
+native/interpreter handoffs remain available for uncommon paths, with persistent
+fallback telemetry to make newly discovered paths actionable. This is still a
+pre-1.0 recompilation; please report any remaining gameplay or rendering
+differences.
 
 ---
 

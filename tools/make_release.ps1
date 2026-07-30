@@ -2,14 +2,15 @@
 make_release.ps1 -- build the Windows release zip for KirbysAdventureNESRecomp.
 
 Ships ONE windows zip (never a bare exe -- the exe needs SDL2.dll and the
-launcher/ assets):
+launcher assets):
 
   KirbysAdventureRecomp-windows-x64.zip
-      KirbysAdventureRecomp.exe + SDL2.dll + keybinds.ini + launcher/ + launcher-deps/ + README.txt
+      KirbysAdventureRecomp.exe + SDL2.dll + assets/ + README.txt
 
-Builds build_release\ via build_all.bat (plain regen, oracle OFF, reverse-debug
-OFF) when present, then stages and zips. The zip lands in release\ (gitignored)
-and never contains debug.ini, config.ini, a ROM, saves, or logs.
+Builds build_release\ via build_all.bat when present, otherwise with a clean
+Release CMake/Ninja configuration, then stages and zips. The zip lands in
+release\ (gitignored) and never contains debug.ini, config.ini, a ROM, saves,
+or logs.
 
 Publish AFTER smoke-testing the zip from a scratch directory:
 
@@ -33,12 +34,24 @@ if (-not $SkipBuild) {
     & cmd /c $buildAll
     if ($LASTEXITCODE -ne 0) { throw "build_all.bat failed ($LASTEXITCODE)" }
   } else {
-    Write-Host "no build_all.bat; staging the existing build_release\ (pass -SkipBuild to silence)"
+    $ninja = (Get-Command ninja -ErrorAction Stop).Source
+    $cmake = Join-Path (Split-Path -Parent $ninja) 'cmake.exe'
+    if (-not (Test-Path $cmake)) {
+      $cmake = (Get-Command cmake -ErrorAction Stop).Source
+    }
+    & $cmake -S $root -B $bin -G Ninja -DCMAKE_BUILD_TYPE=Release
+    if ($LASTEXITCODE -ne 0) { throw "CMake configure failed ($LASTEXITCODE)" }
+    & $cmake --build $bin --parallel
+    if ($LASTEXITCODE -ne 0) { throw "CMake build failed ($LASTEXITCODE)" }
   }
 }
 
 $exe = Join-Path $bin 'KirbysAdventureRecomp.exe'
 if (-not (Test-Path $exe)) { throw "missing $exe -- build the game first (build_all.bat, or cmake --build build_release)" }
+$sdl = Join-Path $bin 'SDL2.dll'
+if (-not (Test-Path $sdl)) { throw "missing $sdl -- the release cannot run without SDL2" }
+$assets = Join-Path $bin 'assets'
+if (-not (Test-Path $assets)) { throw "missing $assets -- the launcher UI assets were not staged by the build" }
 
 $readme = @'
 Kirby's Adventure - Static Recompilation
@@ -50,9 +63,10 @@ ROM's 6502 code to C with the NESRecomp framework (github.com/mstan/nesrecomp).
 No ROM is included. On first launch, select your legally-obtained Kirby's Adventure
 ROM. The path is remembered for future launches.
 
-Controls: arrow keys = D-Pad, Z = A, X = B, Enter = Start, Right Shift = Select.
-F5 turbo, F6 save state, F7 load state, F11 / Alt+Enter fullscreen. Gamepads are
-supported; bindings are configurable in keybinds.ini.
+Controls: arrow keys = D-Pad, Z = A, X = B, Enter = Start, \ = Select.
+Hold Tab for turbo. F1-F12 load save-state slots 1-12; Shift+F1-F12 save to
+those slots. F11 / Alt+Enter toggles fullscreen. Gamepads are supported;
+bindings are configurable in keybinds.ini, which is generated on first launch.
 '@
 
 $stage = Join-Path $out 'stage'
@@ -60,14 +74,12 @@ if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
 New-Item -ItemType Directory -Force $stage | Out-Null
 
 Copy-Item $exe $stage
-foreach ($extra in 'SDL2.dll', 'keybinds.ini') {
+Copy-Item $sdl $stage
+foreach ($extra in 'keybinds.ini') {
   $p = Join-Path $bin $extra
   if (Test-Path $p) { Copy-Item $p $stage }
 }
-foreach ($dir in 'launcher') {
-  $p = Join-Path $bin $dir
-  if (Test-Path $p) { Copy-Item -Recurse $p (Join-Path $stage $dir) }
-}
+Copy-Item -Recurse $assets (Join-Path $stage 'assets')
 
 $readme | Out-File -Encoding ascii (Join-Path $stage 'README.txt')
 
@@ -82,4 +94,6 @@ $zip = Join-Path $out 'KirbysAdventureRecomp-windows-x64.zip'
 if (Test-Path $zip) { Remove-Item $zip }
 Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip
 Remove-Item -Recurse -Force $stage
+$hash = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
 Write-Host "staged $zip"
+Write-Host "sha256 $hash"
