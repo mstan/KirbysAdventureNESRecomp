@@ -56,6 +56,7 @@ recomp_target_launcher_ui(KirbysAdventureRecomp BOXART ${CMAKE_SOURCE_DIR}/boxar
 target_compile_definitions(KirbysAdventureRecomp PRIVATE NESRECOMP_GAME_BATTERY)
 target_compile_definitions(KirbysAdventureRecomp PRIVATE
     NESRECOMP_SPLIT_PARTS_EXTERNAL
+    NESRECOMP_VISIBLE_FRAME_START_DEFAULT=1
     $<$<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>:RECOMP_STACK_TRACKING>
 )
 
