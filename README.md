@@ -72,6 +72,11 @@ fallback telemetry to make newly discovered paths actionable. This is still a
 pre-1.0 recompilation; please report any remaining gameplay or rendering
 differences.
 
+## License
+
+PolyForm Noncommercial 1.0.0 — see [`LICENSE`](LICENSE). Third-party
+components retain their own licenses.
+
 ---
 
 <p align="center">
