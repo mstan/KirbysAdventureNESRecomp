@@ -1,5 +1,6 @@
 # --- Build output ---
 build/
+tools/__pycache__/
 build_debug/
 build_release/
 release/

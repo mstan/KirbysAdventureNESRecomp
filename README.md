@@ -20,6 +20,14 @@ shared recompiler/runner framework and launcher are consumed from the pinned
 > workspace are all `.gitignore`d. Drop your legally-obtained
 > `Kirby's Adventure # NES.NES` into the project root before building.
 
+## Experimental widescreen
+
+An opt-in **Widescreen (Experimental)** mod uses a custom room renderer with
+adaptive Fit, 16:9, 21:9, and 32:9 options. Choose original 4:3 enemy spawning
+or early loading and movement across the wide view. Stock play retains the
+original renderer. This is an initial prototype; native actor limits and
+broader level validation remain. See [WIDESCREEN.md](WIDESCREEN.md).
+
 ## Repository contents
 
 | Path | Tracked | Purpose |

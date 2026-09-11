@@ -1,16 +1,16 @@
 /*
  * extras.c — Kirby's Adventure game-specific runner hooks
- * Implements game_extras.h (minimal stub, modeled on DrMarioNesRecomp/extras.c).
+ * Implements game_extras.h and wires the optional custom widescreen renderer.
  *
  * Kirby is brought up against the Phase-1 multi-tier interpreter fallback: the
  * AOT recompiler covers what it can statically resolve, and everything it misses
- * is executed by nes_interp_dispatch() instead of freezing. There is no
- * game-specific logic here yet — these are the 14 hooks the runner links against.
+ * is executed by nes_interp_dispatch() instead of freezing.
  */
 #include "game_extras.h"
 #include "nes_runtime.h"
 #include "debug_server.h"
 #include "ppu_dot.h"
+#include "kirby_widescreen.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -34,18 +34,18 @@ void game_on_init(void) {
      * updates from leaking into the visible gameplay strip. */
     ppu_dot_set_pre_nmi_render_enabled(0);
     debug_server_init(4370);
+    kirby_widescreen_init();
 }
 
 void game_on_frame(uint64_t frame_count) { (void)frame_count; }
 
-void game_post_nmi(uint64_t frame_count) { (void)frame_count; }
+void game_post_nmi(uint64_t frame_count) { (void)frame_count; kirby_widescreen_post_nmi(); }
 
 int game_handle_arg(const char *key, const char *val) {
-    (void)key; (void)val;
-    return 0;
+    return kirby_widescreen_arg(key,val);
 }
 
-const char *game_arg_usage(void) { return NULL; }
+const char *game_arg_usage(void) { return "  --widescreen fit|16:9|21:9|32:9|off  Experimental custom renderer\n"; }
 
 void game_run_nmi(void) {
     if (g_ppuctrl & 0x80)
@@ -136,8 +136,8 @@ uint8_t game_ram_read_hook(uint16_t pc, uint16_t addr, uint8_t val) {
 void game_fill_frame_record(void *record) { (void)record; }
 
 int game_handle_debug_cmd(const char *cmd, int id, const char *json) {
-    (void)cmd; (void)id; (void)json;
-    return 0;
+    (void)json;
+    return kirby_widescreen_debug(cmd,id);
 }
 
 void game_post_render(uint32_t *framebuf) { (void)framebuf; }
