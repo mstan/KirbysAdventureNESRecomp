@@ -44,8 +44,10 @@ enabled = true
 aspect = "21-9"
 enemy_activation = "classic"
 '''
-for name,state,extra,width in [('mods-default','',[],256),('mods-selected',preset,[],560),
-                               ('mods-override',preset,['--widescreen','off'],256)]:
+for name,state,extra,width,speed in [
+        ('mods-default','',[],256,0),('mods-selected',preset,[],560,1),
+        ('mods-original-speed',preset+'game_speed = "original"\n',[],560,0),
+        ('mods-override',preset,['--widescreen','off'],256,0)]:
     p=Probe(args.exe,args.rom,out/name,extra,preset=state)
     try:
         p.cmd('load_state',path=Path(args.state).resolve().as_posix())
@@ -53,6 +55,8 @@ for name,state,extra,width in [('mods-default','',[],256),('mods-selected',prese
         p.capture('selected')
         stats=p.cmd('kirby_ws_state')
         assert stats['width']==width,stats
+        actors=p.cmd('kirby_ws_actors')
+        assert actors['full_speed']==speed,actors
         p.cmd('quit');assert p.proc.wait(timeout=10)==0
         print('PASS',name,width,flush=True)
     finally:p.close()
