@@ -4,7 +4,8 @@ Kirby's Adventure (USA, ROM payload CRC32 `D7794AFC`) has an opt-in custom
 renderer. Enable **Widescreen (Experimental)** in Mods, then choose **Fit
 window**, **16:9**, **21:9**, or **32:9**. Stock play keeps the original renderer.
 
-The status panel remains centered. The playfield uses the room's actual tile
+The status panel remains centered, with its native border color extended
+across the bottom wings. The playfield uses the room's actual tile
 map across the entire width, including tiles the original nametable has not
 streamed yet. Complete sprites are captured before the game's horizontal OAM
 clipping. This also avoids cutting a character into pieces at the old boundary.
@@ -29,11 +30,20 @@ kept returning with early loading and stayed gone with original 4:3 spawning.
 This behavior is currently retained and tracked in `beads-2dw.7.3`. Select
 **Preserve original 4:3 spawning** to avoid these extra respawns.
 
+**Game speed** defaults to **Full speed under enemy load (experimental)**
+within the widescreen mod. The original actor update and sprite assembly run
+as host work, so extra visible enemies do not consume the simulated NES CPU's
+frame budget. The normal frame wait, input polling, NMI and music remain
+clocked. **Original NES slowdown** retains the original timing budget while
+keeping extended spawning enabled. This option does not change spawn records,
+enemy behavior scripts, or the number of available actor slots.
+
 This is an initial prototype, not a completed game-wide compatibility pass.
 The original 18 actor slots remain, and ordinary room enemies share slots
 9–15. Crowded views can therefore exhaust the native pool. Captured sprite
-packets allow up to 512 sprite tiles; this does not remove the guest CPU's
-simulation budget. Bosses, minigames, alternate level modes, and a full-game
+packets allow up to 512 sprite tiles. Full-speed mode accelerates the ordinary
+field actor pass; other game routines retain their original timing. Bosses,
+minigames, alternate level modes, and a full-game
 route still need validation. Alternate field modes currently use the centered
 stock frame. Only the current room's authored map is rendered.
 
@@ -46,6 +56,7 @@ Experimental save-state formats can change between versions.
 ```powershell
 .\KirbysAdventureRecomp.exe "Kirby's Adventure # NES.NES" --widescreen 32:9
 .\KirbysAdventureRecomp.exe "Kirby's Adventure # NES.NES" --widescreen fit --widescreen-enemies classic
+.\KirbysAdventureRecomp.exe "Kirby's Adventure # NES.NES" --widescreen 32:9 --widescreen-speed original
 ```
 
 `--widescreen off` overrides an enabled saved mod selection. The diagnostic
@@ -66,6 +77,10 @@ for the current OAM write page; NMI's `$C3A2` table selects the opposite page
 for presentation. `$D9BB` retains actors within the wider horizontal margin
 while preserving vertical lifetime checks. Optional `$E6F3` observation calls
 the original `$E945` column loader with scratch/CPU/mapper/timing preserved.
+The optional `$CCE5` wrapper runs exactly one original actor pass with the
+engine's existing `runtime_begin_unclocked` / `runtime_end_unclocked` API.
+The game's `$C067` wait still paces the outer loop to video frames. The wrapped
+original consumes the guest return address; the hook does not pop it again.
 No engine source changes are required.
 
 Validation uses isolated executables, saves, and TCP captures:
@@ -76,6 +91,8 @@ Validation uses isolated executables, saves, and TCP captures:
 - `tools/widescreen_checks.py`: fixed aspects, both activation policies,
   save/restore determinism, and actual Mods state selection.
 - `tools/widescreen_fit.py`: live resizing of the probe's own SDL window.
+- `tools/widescreen_cadence.py`: actor updates per video frame from a crowded
+  save, with extended spawning enabled in both timing modes.
 
 These tools require a TRACE-enabled build; player builds should use TRACE OFF.
 `kirby_ws_state` and `kirby_ws_actors` expose bounded renderer diagnostics over
@@ -92,3 +109,13 @@ All six fixed-aspect/activation save-replay cases, all three Mods-selection
 cases, and five live Fit resize steps passed. The TRACE-OFF player build also
 loaded the test state and captured the hub successfully. These checks cover
 the hub and first stage, not the full game.
+
+HUD and timing follow-up (2026-09-11, `beads-2dw.7.4`): the owner's crowded
+F1 scene completed 937 actor updates in 1,200 video frames with original
+timing, and 1,200/1,200 with full-speed mode. Extended spawning remained on
+in both cases. The original-speed option matched 1,204 full-machine hashes
+from the prior build; only the HUD wings changed visually. Stock-off parity
+again matched all 4,552 baseline hashes and nine screenshot/memory captures.
+All six fixed-aspect/activation save-replay cases and four Mods-selection
+cases passed, including the new original-speed option. This is evidence for
+the tested scenes, not a guarantee for every boss or alternate game mode.
