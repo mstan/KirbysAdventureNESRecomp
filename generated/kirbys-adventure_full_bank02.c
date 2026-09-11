@@ -28168,7 +28168,7 @@ label_BABC:;
     /* $BABC: 7B */ nes_instruction_boundary(0xBABC, 7); { uint16_t a=(0x4879 + g_cpu.Y) & 0xFFFF; uint8_t v=nes_read(a); uint8_t c=g_cpu.C; g_cpu.C=v&1; v=((v>>1)|(c<<7))&0xFF; nes_write(a,v); uint16_t r=g_cpu.A+v+g_cpu.C; FLAG_NZC_ADD(r,g_cpu.A,v); g_cpu.A=r&0xFF; }
 label_BABF:;
     /* $BABF: 60 */ nes_instruction_boundary(0xBABF, 6); { g_cpu.S++; uint8_t _lo=g_ram[0x100+g_cpu.S]; g_cpu.S++; uint8_t _hi=g_ram[0x100+g_cpu.S]; call_by_address_tail(((uint16_t)_hi<<8|_lo)+1, -1); }
-
+    
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -28257,7 +28257,7 @@ label_BAFF:;
     /* $BAFF: 7B */ nes_instruction_boundary(0xBAFF, 7); { uint16_t a=(0x4807 + g_cpu.Y) & 0xFFFF; uint8_t v=nes_read(a); uint8_t c=g_cpu.C; g_cpu.C=v&1; v=((v>>1)|(c<<7))&0xFF; nes_write(a,v); uint16_t r=g_cpu.A+v+g_cpu.C; FLAG_NZC_ADD(r,g_cpu.A,v); g_cpu.A=r&0xFF; }
 label_BB02:;
     /* $BB02: 60 */ nes_instruction_boundary(0xBB02, 6); { g_cpu.S++; uint8_t _lo=g_ram[0x100+g_cpu.S]; g_cpu.S++; uint8_t _hi=g_ram[0x100+g_cpu.S]; call_by_address_tail(((uint16_t)_hi<<8|_lo)+1, -1); }
-
+    
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -28322,7 +28322,7 @@ label_BB2A:;
     /* $BB2A: 48 */ nes_instruction_boundary(0xBB2A, 3); g_ram[0x100 + g_cpu.S] = g_cpu.A; g_cpu.S--;
 label_BB2B:;
     /* $BB2B: 60 */ nes_instruction_boundary(0xBB2B, 6); { g_cpu.S++; uint8_t _lo=g_ram[0x100+g_cpu.S]; g_cpu.S++; uint8_t _hi=g_ram[0x100+g_cpu.S]; call_by_address_tail(((uint16_t)_hi<<8|_lo)+1, -1); }
-
+    
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -28393,7 +28393,7 @@ label_BB57:;
     /* $BB57: 48 */ nes_instruction_boundary(0xBB57, 3); g_ram[0x100 + g_cpu.S] = g_cpu.A; g_cpu.S--;
 label_BB58:;
     /* $BB58: 60 */ nes_instruction_boundary(0xBB58, 6); { g_cpu.S++; uint8_t _lo=g_ram[0x100+g_cpu.S]; g_cpu.S++; uint8_t _hi=g_ram[0x100+g_cpu.S]; call_by_address_tail(((uint16_t)_hi<<8|_lo)+1, -1); }
-
+    
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -28513,7 +28513,7 @@ label_BBA9:;
     /* $BBA9: 06 */ nes_instruction_boundary(0xBBA9, 5); { uint16_t a=0x48; uint8_t v=nes_read(a); g_cpu.C=(v>>7)&1; v=(v<<1)&0xFF; nes_write(a,v); FLAG_NZ(v); }
 label_BBAB:;
     /* $BBAB: 60 */ nes_instruction_boundary(0xBBAB, 6); { g_cpu.S++; uint8_t _lo=g_ram[0x100+g_cpu.S]; g_cpu.S++; uint8_t _hi=g_ram[0x100+g_cpu.S]; call_by_address_tail(((uint16_t)_hi<<8|_lo)+1, -1); }
-
+    
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -30473,3 +30473,4 @@ label_93A5:;
 label_93A8:;
     /* $93A8: 00 */ nes_instruction_boundary(0x93A8, 7); nes_brk_executed(0x93A8); return;
 }
+

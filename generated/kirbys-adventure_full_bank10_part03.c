@@ -30392,3 +30392,4 @@ label_B273:;
 label_B276:;
     /* $B276: 4C */ nes_instruction_boundary(0xB276, 3); nes_cpu_instruction_boundary(0x805B, 2); call_by_address_tail(0x805B, 10); return;
 }
+

@@ -26498,3 +26498,4 @@ label_89D2:;
 label_89D5:;
     /* $89D5: 4C */ nes_instruction_boundary(0x89D5, 3); nes_cpu_instruction_boundary(0x805B, 2); call_by_address_tail(0x805B, 10); return;
 }
+

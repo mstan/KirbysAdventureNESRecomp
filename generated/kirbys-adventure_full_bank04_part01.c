@@ -2352,7 +2352,7 @@ label_AA73:;
     /* $AA73: 48 */ nes_instruction_boundary(0xAA73, 3); g_ram[0x100 + g_cpu.S] = g_cpu.A; g_cpu.S--;
 label_AA74:;
     /* $AA74: 60 */ nes_instruction_boundary(0xAA74, 6); { g_cpu.S++; uint8_t _lo=g_ram[0x100+g_cpu.S]; g_cpu.S++; uint8_t _hi=g_ram[0x100+g_cpu.S]; call_by_address_tail(((uint16_t)_hi<<8|_lo)+1, -1); }
-
+    
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -9293,3 +9293,4 @@ label_9402:;
 #endif
     return;
 }
+

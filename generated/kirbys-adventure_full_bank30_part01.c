@@ -33281,3 +33281,4 @@ label_B77D:;
 label_B77F:;
     /* $B77F: 00 */ nes_instruction_boundary(0xB77F, 7); nes_brk_executed(0xB77F); return;
 }
+

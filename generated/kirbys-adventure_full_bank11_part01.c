@@ -28353,3 +28353,4 @@ label_A1E6:;
 label_A1E9:;
     /* $A1E9: 4C */ nes_instruction_boundary(0xA1E9, 3); nes_cpu_instruction_boundary(0x805B, 2); call_by_address_tail(0x805B, 11); return;
 }
+

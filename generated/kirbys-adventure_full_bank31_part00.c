@@ -6527,7 +6527,7 @@ label_F410:;
     /* $F410: F4 */ nes_instruction_boundary(0xF410, 4); (void)nes_read((0x48 + g_cpu.X) & 0xFF); /* NOP* (unofficial DOP/TOP read, result discarded) */
 label_F412:;
     /* $F412: 60 */ nes_instruction_boundary(0xF412, 6); { g_cpu.S++; uint8_t _lo=g_ram[0x100+g_cpu.S]; g_cpu.S++; uint8_t _hi=g_ram[0x100+g_cpu.S]; call_by_address_tail(((uint16_t)_hi<<8|_lo)+1, -1); }
-
+    
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -9664,6 +9664,7 @@ label_DB3F:;
 }
 
 void func_DA89(void) {
+    if (nes_mod_function_entry(0xDA89u)) return;  /* trusted opt-in game-mod hook */
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_DA89");
 #endif
@@ -16906,7 +16907,7 @@ label_F4F1:;
     /* $F4F1: 48 */ nes_instruction_boundary(0xF4F1, 3); g_ram[0x100 + g_cpu.S] = g_cpu.A; g_cpu.S--;
 label_F4F2:;
     /* $F4F2: 60 */ nes_instruction_boundary(0xF4F2, 6); { g_cpu.S++; uint8_t _lo=g_ram[0x100+g_cpu.S]; g_cpu.S++; uint8_t _hi=g_ram[0x100+g_cpu.S]; call_by_address_tail(((uint16_t)_hi<<8|_lo)+1, -1); }
-
+    
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -17096,6 +17097,7 @@ label_F304:;
 }
 
 void func_DDA3(void) {
+    if (nes_mod_function_entry(0xDDA3u)) return;  /* trusted opt-in game-mod hook */
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_DDA3");
 #endif
@@ -23119,6 +23121,7 @@ label_DDA2:;
 }
 
 void func_DCEC(void) {
+    if (nes_mod_function_entry(0xDCECu)) return;  /* trusted opt-in game-mod hook */
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_DCEC");
 #endif
@@ -27471,7 +27474,7 @@ label_F411:;
     /* $F411: 48 */ nes_instruction_boundary(0xF411, 3); g_ram[0x100 + g_cpu.S] = g_cpu.A; g_cpu.S--;
 label_F412:;
     /* $F412: 60 */ nes_instruction_boundary(0xF412, 6); { g_cpu.S++; uint8_t _lo=g_ram[0x100+g_cpu.S]; g_cpu.S++; uint8_t _hi=g_ram[0x100+g_cpu.S]; call_by_address_tail(((uint16_t)_hi<<8|_lo)+1, -1); }
-
+    
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_pop();
 #endif
@@ -31465,3 +31468,4 @@ void func_CD48(void) {
     recomp_stack_pop();
 #endif
 }
+

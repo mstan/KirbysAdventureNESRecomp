@@ -5,7 +5,7 @@ Ships ONE windows zip (never a bare exe -- the exe needs SDL2.dll and the
 launcher assets):
 
   KirbysAdventureRecomp-windows-x64.zip
-      KirbysAdventureRecomp.exe + SDL2.dll + assets/ + README.txt
+      KirbysAdventureRecomp.exe + SDL2.dll + assets/ + mods/ + README.txt + WIDESCREEN.md
 
 Builds build_release\ via build_all.bat when present, otherwise with a clean
 Release CMake/Ninja configuration, then stages and zips. The zip lands in
@@ -52,6 +52,10 @@ $sdl = Join-Path $bin 'SDL2.dll'
 if (-not (Test-Path $sdl)) { throw "missing $sdl -- the release cannot run without SDL2" }
 $assets = Join-Path $bin 'assets'
 if (-not (Test-Path $assets)) { throw "missing $assets -- the launcher UI assets were not staged by the build" }
+$mods = Join-Path $root 'mods/preloaded'
+if (-not (Test-Path -LiteralPath (Join-Path $mods 'packages/kirbys-adventure.enhancement.widescreen/1.0.0/manifest.toml'))) {
+  throw 'missing the experimental widescreen mod manifest'
+}
 
 $readme = @'
 Kirby's Adventure - Static Recompilation
@@ -67,6 +71,11 @@ Controls: arrow keys = D-Pad, Z = A, X = B, Enter = Start, \ = Select.
 Hold Tab for turbo. F1-F12 load save-state slots 1-12; Shift+F1-F12 save to
 those slots. F11 / Alt+Enter toggles fullscreen. Gamepads are supported;
 bindings are configurable in keybinds.ini, which is generated on first launch.
+
+Widescreen is optional and experimental. Enable Widescreen (Experimental) in
+Mods and choose Fit, 16:9, 21:9, or 32:9. Enemy activation can preserve the
+original 4:3 spawning or load and move enemies throughout the wide view.
+See WIDESCREEN.md for current limitations. Widescreen defaults to disabled.
 '@
 
 $stage = Join-Path $out 'stage'
@@ -80,6 +89,9 @@ foreach ($extra in 'keybinds.ini') {
   if (Test-Path $p) { Copy-Item $p $stage }
 }
 Copy-Item -Recurse $assets (Join-Path $stage 'assets')
+# Ship the source package, never a player's mods/state.toml selection.
+Copy-Item -LiteralPath $mods -Recurse -Destination (Join-Path $stage 'mods')
+Copy-Item -LiteralPath (Join-Path $root 'WIDESCREEN.md') -Destination $stage
 
 $readme | Out-File -Encoding ascii (Join-Path $stage 'README.txt')
 

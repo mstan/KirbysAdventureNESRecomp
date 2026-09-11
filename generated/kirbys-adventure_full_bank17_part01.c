@@ -27107,3 +27107,4 @@ label_B3E4:;
 label_B3E6:;
     /* $B3E6: 00 */ nes_instruction_boundary(0xB3E6, 7); nes_brk_executed(0xB3E6); return;
 }
+

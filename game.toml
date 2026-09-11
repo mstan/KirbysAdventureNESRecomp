@@ -297,3 +297,24 @@ bank31 = [ 0xCB4C, 0xCAF0, 0xCED3, 0xCF05, 0xCF2E, 0xCF40, 0xCF5F, 0xCFD2,
            0xD786, 0xD864, 0xF279, 0xF291, 0xF29C, 0xF36C, 0xF374,
            0xF384, 0xF444, 0xF456, 0xF4BE, 0xF4C6, 0xF52B, 0xF59F, 0xFB86,
            0x8C05 ]
+
+# Default-off custom renderer: observe complete metasprites before OAM clips
+# them, retain actors inside the wider view, and optionally scan wider columns.
+[[mod_function_hook]]
+addr = 0xDE03
+[[mod_function_hook]]
+addr = 0xDA89
+[[mod_function_hook]]
+addr = 0xDB40
+[[mod_function_hook]]
+addr = 0xD9BB
+[[mod_function_hook]]
+addr = 0xE6F3
+[[mod_function_hook]]
+addr = 0xDC29
+[[mod_function_hook]]
+addr = 0xDCEC
+[[mod_function_hook]]
+addr = 0xDDA3
+[[mod_function_hook]]
+addr = 0xDDD9

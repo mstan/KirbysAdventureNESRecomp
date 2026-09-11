@@ -24238,3 +24238,4 @@ label_A87B:;
 label_A87E:;
     /* $A87E: 4C */ nes_instruction_boundary(0xA87E, 3); nes_cpu_instruction_boundary(0x87BA, 2); call_by_address_tail(0x87BA, 16); return;
 }
+

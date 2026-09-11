@@ -1,0 +1,174 @@
+#include "kirby_widescreen.h"
+#include "kirby_ws_actors.h"
+#include "nes_runtime.h"
+#include "nes_video.h"
+#include "debug_server.h"
+#include <stdio.h>
+#include <string.h>
+
+/* USA D7794AFC: the original room loader expands 256x192 screen cells into
+ * SRAM. $67F6 maps world cells to sixteen 16x12 metatile pages ($68C8 onward).
+ * $7A00..$7DFF hold TL,TR,BL,BR tile definitions, $7E00 their palettes.
+ * Fixed-bank $EF90/$F6FB and bank $12:$8000 are the original consumers. */
+static int s_enabled, s_ready;
+static int s_enemies=2; /* 0 renderer diagnostic, 1 original spawning, 2 early */
+static NesAspectMode s_aspect = NES_ASPECT_FIT;
+static uint8_t s_chr[8192], s_pal[32], s_ctrl;
+static uint8_t s_oam[256];
+static uint8_t s_sprite_mask[256*175];
+static uint8_t s_opaque[NES_MAX_RENDER_WIDTH*240];
+static int s_cx, s_cy, s_snapshot_valid;
+static uint64_t s_wide_frames, s_native_frames;
+static unsigned s_samples, s_pixel_errors;
+static int s_error_x0,s_error_y0,s_error_x1,s_error_y1;
+
+static int ram16(int a) { return g_ram[a] | (g_ram[a+1]<<8); }
+static int sr(int a) { return g_sram[a-0x6000]; }
+static int gameplay(void) {
+    /* Basic room-data validity; the compositor also requires the field's
+     * status-panel IRQ, since room data can survive a return to a menu. */
+    return g_ram[0x51e]==1 && sr(0x6600)==1 && !memcmp(g_ram+0x517,"KIRBY",5) && sr(0x67ee)>0 && sr(0x67ef)>0 &&
+           sr(0x67ee)*sr(0x67ef)<=128 && sr(0x67ed)==sr(0x67ee)*sr(0x67ef);
+}
+static int terrain(int wx, int wy, uint8_t *tile, uint8_t *palette) {
+    int columns=sr(0x67ee), rows=sr(0x67ef);
+    if (wx<0 || wy<0 || wx>=columns*256 || wy>=rows*192) return 0;
+    int cell=(wy/192)*columns+wx/256;
+    if (g_ram[0x51e]>=2) cell+=columns;
+    if (cell>=128) return 0;
+    int page=sr(0x67f6+cell);
+    if (page>=16) return 0;
+    int addr=0x68c8+page*192+(wy%192)/16*16+(wx%256)/16;
+    int metatile=sr(addr);
+    *tile=(uint8_t)sr(0x7a00+(((wy/8)&1)*2+((wx/8)&1))*256+metatile);
+    *palette=(uint8_t)(sr(0x7e00+metatile)&3);
+    return 1;
+}
+static uint32_t pixel(int wx, int wy, uint8_t *opaque) {
+    uint8_t tile,pal;
+    int c=0;
+    if (terrain(wx,wy,&tile,&pal)) {
+        int off=((s_ctrl&16)?4096:0)+tile*16+(wy&7), bit=7-(wx&7);
+        c=((s_chr[off]>>bit)&1)|(((s_chr[off+8]>>bit)&1)<<1);
+        if (c) c+=pal*4;
+    }
+    *opaque=(uint8_t)(c!=0);
+    return g_nes_palette[s_pal[c]&63];
+}
+static int render(uint32_t *out, int width, int height, int x0,
+                  const uint32_t *native, void *user) {
+    (void)user;
+    if (!s_enabled || !s_snapshot_valid || !gameplay() || !(g_ppumask&8)) {
+        s_native_frames++; return 0;
+    }
+    memset(s_sprite_mask,0,sizeof s_sprite_mask);
+    for (int i=0;i<64;i++) {
+        int ox=s_oam[i*4+3], oy=s_oam[i*4]+1;
+        for (int y=oy;y<oy+((s_ctrl&32)?16:8) && y<175;y++)
+            for (int x=ox;x<ox+8 && x<256;x++) s_sprite_mask[y*256+x]=1;
+    }
+    s_samples=s_pixel_errors=0;
+    s_error_x0=256; s_error_y0=240; s_error_x1=s_error_y1=-1;
+    /* Kirby changes to the status panel with an MMC3 IRQ after row 174.
+     * Keep that panel centered. Paint the room across the whole playfield:
+     * the native nametable recycles its left column before it scrolls away. */
+    for (int y=0;y<height;y++) {
+        for (int x=0;x<width;x++) {
+            s_opaque[y*width+x]=0;
+            uint32_t color=y<175 ? pixel(s_cx+x-x0,s_cy+y,&s_opaque[y*width+x]) : 0xff000000u;
+            out[y*width+x]=color;
+            int nx=x-x0;
+            if (y>=8 && y<168 && nx>=16 && nx<248 && !s_sprite_mask[y*256+nx]) {
+                s_samples++;
+                if (native[y*256+nx]!=color) {
+                    s_pixel_errors++;
+                    if (nx<s_error_x0) s_error_x0=nx;
+                    if (nx>s_error_x1) s_error_x1=nx;
+                    if (y<s_error_y0) s_error_y0=y;
+                    if (y>s_error_y1) s_error_y1=y;
+                }
+            }
+        }
+        if (y>=175 || s_enemies==0) {
+            memcpy(out+y*width+x0,native+y*256,256*sizeof(uint32_t));
+            for (int x=0;x<256;x++) s_opaque[y*width+x0+x]=(uint8_t)ppu_renderer_background_opaque(x,y);
+        }
+    }
+    kirby_ws_actors_draw(out,width,x0,s_cx,s_cy,s_chr,s_pal,s_opaque);
+    s_wide_frames++;
+    return 1;
+}
+static void apply(void) {
+    if (!s_ready) return;
+    if (s_enabled) {
+        if (!ppu_renderer_set_custom_render(render,NULL)) s_enabled=0;
+    } else ppu_renderer_set_custom_render(NULL,NULL);
+    nes_video_set_aspect_mode(s_enabled?s_aspect:NES_ASPECT_STOCK);
+    kirby_ws_actors_configure(s_enabled && s_enemies!=0,s_enemies==2);
+}
+void kirby_widescreen_enable(int enabled) {
+    s_enabled=enabled!=0;
+    if (!s_enabled) { s_aspect=NES_ASPECT_FIT; s_enemies=2; }
+    apply();
+}
+void kirby_widescreen_configure(const char *aspect) {
+    NesAspectMode mode;
+    if (nes_video_aspect_from_name(aspect,&mode) && mode!=NES_ASPECT_STOCK) s_aspect=mode;
+    apply();
+}
+void kirby_widescreen_enemies(const char *mode) {
+    s_enemies=mode && !strcmp(mode,"native")?0:mode && !strcmp(mode,"classic")?1:2;
+    apply();
+}
+void kirby_widescreen_init(void) { s_ready=1; apply(); }
+void kirby_widescreen_post_nmi(void) {
+    s_snapshot_valid=0;
+    if (!s_enabled || !gameplay()) { kirby_ws_actors_post_nmi(0,0); return; }
+    uint8_t sx=g_ppuscroll_x, sy=g_ppuscroll_y;
+    s_ctrl=g_ppuctrl;
+    runtime_get_visible_frame_start(&s_ctrl,&sx,&sy,NULL,NULL);
+    int cx=ram16(0xdd), cy=ram16(0xe0);
+    s_cx=cx+((sx-cx+128)&255)-128;
+    /* $C3DD uploads $EA, the camera remainder from $ECF1 (division by 192).
+     * The status panel occupies the rest of the physical nametable. */
+    int dy=(sy-cy)%192;
+    if (dy>96) dy-=192;
+    if (dy< -96) dy+=192;
+    s_cy=cy+dy;
+    memcpy(s_chr,g_chr_ram,sizeof s_chr);
+    memcpy(s_pal,g_ppu_pal,sizeof s_pal);
+    memcpy(s_oam,g_ppu_oam,sizeof s_oam);
+    s_snapshot_valid=1;
+    kirby_ws_actors_post_nmi(s_cx,s_cy);
+}
+int kirby_widescreen_arg(const char *key, const char *value) {
+    if (!strcmp(key,"--widescreen-enemies") && value) {
+        if (strcmp(value,"native") && strcmp(value,"classic") && strcmp(value,"viewport"))
+            fprintf(stderr,"[Widescreen] expected classic or viewport (native for renderer diagnostics)\n");
+        else kirby_widescreen_enemies(value);
+        return 1;
+    }
+    if (strcmp(key,"--widescreen") || !value) return 0;
+    if (!strcmp(value,"off")) kirby_widescreen_enable(0);
+    else {
+        NesAspectMode mode;
+        if (!nes_video_aspect_from_name(value,&mode) || mode==NES_ASPECT_STOCK) {
+            fprintf(stderr,"[Widescreen] expected fit,16:9,21:9,32:9,off\n");
+            kirby_widescreen_enable(0);
+        } else { kirby_widescreen_configure(value); kirby_widescreen_enable(1); }
+    }
+    return 1;
+}
+int kirby_widescreen_debug(const char *cmd, int id) {
+    if (kirby_ws_actors_debug(cmd,id)) return 1;
+    if (strcmp(cmd,"kirby_ws_state")) return 0;
+    /* Counters come from one completed render. TCP pauses before rendering
+     * the next frame, so comparing live PPU state here would mix two frames. */
+    debug_server_send_fmt("{\"id\":%d,\"enabled\":%d,\"width\":%d,\"camera\":[%d,%d],"
+        "\"room\":[%d,%d],\"room_screens\":[%d,%d],\"wide_frames\":%llu,"
+        "\"native_frames\":%llu,\"samples\":%u,\"pixel_errors\":%u,\"error_bounds\":[%d,%d,%d,%d]}",
+        id,s_enabled,g_render_width,s_cx,s_cy,g_ram[0x55f],g_ram[0x55e],
+        sr(0x67ee),sr(0x67ef),(unsigned long long)s_wide_frames,
+        (unsigned long long)s_native_frames,s_samples,s_pixel_errors,s_error_x0,s_error_y0,s_error_x1,s_error_y1);
+    return 1;
+}
