@@ -26,6 +26,7 @@ static struct {
     uint64_t captured, extended, spawn_scans;
 } s;
 static int s_enabled, s_early=1, s_frame_ready, s_busy;
+static int s_full_speed, s_update_busy;
 extern uint16_t g_rts_target;
 extern int g_recomp_stack_top;
 
@@ -37,6 +38,24 @@ static uint8_t peek(uint16_t a) {
     return mapper_peek_prg(a);
 }
 static int field(void) { return g_ram[0x51e]==1 && sr(0x6600)==1 && sr(0x67ed)>0 && sr(0x67ed)<=128; }
+static int update_actors(uint16_t addr) {
+    if (!s_full_speed || s_update_busy || !field()) return 0;
+    /* $CCE5 walks the existing actor/script lists once and emits their OAM.
+     * Execute that bounded pass as host work. Keep the original game loop's
+     * $C067 wait, NMI, music and input cadence clocked. The inner original
+     * routine consumes the caller's guest RTS; the outer hook must not pop it
+     * again. Recursion guard permits that inner call through the same entry. */
+    s_update_busy=1;
+    runtime_begin_unclocked();
+    call_by_address(addr);
+    runtime_end_unclocked();
+    s_update_busy=0;
+    return 1;
+}
+void kirby_ws_actors_full_speed(int enabled) {
+    s_full_speed=enabled!=0;
+    nes_mod_set_function_hook_enabled("kirby.wide.full-speed",s_full_speed);
+}
 static void rts(void) {
     uint8_t lo=g_ram[0x100+(uint8_t)++g_cpu.S];
     uint8_t hi=g_ram[0x100+(uint8_t)++g_cpu.S];
@@ -206,9 +225,9 @@ int kirby_ws_actors_debug(const char *cmd,int id) {
     if (strcmp(cmd,"kirby_ws_actors")) return 0;
     int live=0;
     for (int i=0;i<18;i++) if (sr(0x6128+i)<128) live++;
-    debug_server_send_fmt("{\"id\":%d,\"early\":%d,\"active_native_slots\":%d,"
+    debug_server_send_fmt("{\"id\":%d,\"early\":%d,\"full_speed\":%d,\"active_native_slots\":%d,"
         "\"sprites\":%u,\"captured\":%llu,\"extended\":%llu,\"spawn_scans\":%llu}",
-        id,s_early,live,s.front.count,(unsigned long long)s.captured,
+        id,s_early,s_full_speed,live,s.front.count,(unsigned long long)s.captured,
         (unsigned long long)s.extended,(unsigned long long)s.spawn_scans);
     return 1;
 }
@@ -240,6 +259,7 @@ NES_MOD_CONSTRUCTOR(register_kirby_actors) {
         !nes_mod_register_function_entry_plugin("kirby.wide.sprite-bank",0xddd9,capture) ||
         !nes_mod_register_function_entry_plugin("kirby.wide.retain",0xd9bb,retain) ||
         !nes_mod_register_function_entry_plugin("kirby.wide.preload",0xe6f3,preload) ||
+        !nes_mod_register_function_entry_plugin("kirby.wide.full-speed",0xcce5,update_actors) ||
         !nes_mod_register_savestate_hook("kirby.wide.actors",save,load))
         fprintf(stderr,"[Widescreen] Failed to register Kirby actor hooks\n");
 }

@@ -24,8 +24,10 @@ shared recompiler/runner framework and launcher are consumed from the pinned
 
 An opt-in **Widescreen (Experimental)** mod uses a custom room renderer with
 adaptive Fit, 16:9, 21:9, and 32:9 options. Choose original 4:3 enemy spawning
-or early loading and movement across the wide view. Stock play retains the
-original renderer. This is an initial prototype; native actor limits and
+or early loading and movement across the wide view. Full-speed mode removes
+the actor update's NES timing limit, and the native HUD backdrop fills the
+bottom wings. Stock play retains the original renderer. This is an initial
+prototype; native actor limits and
 broader level validation remain. See [WIDESCREEN.md](WIDESCREEN.md).
 
 ## Repository contents

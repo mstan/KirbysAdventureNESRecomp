@@ -318,3 +318,5 @@ addr = 0xDCEC
 addr = 0xDDA3
 [[mod_function_hook]]
 addr = 0xDDD9
+[[mod_function_hook]]
+addr = 0xCCE5
