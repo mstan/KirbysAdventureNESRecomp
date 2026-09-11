@@ -31120,6 +31120,7 @@ label_CD75:;
 }
 
 void func_CCE5(void) {
+    if (nes_mod_function_entry(0xCCE5u)) return;  /* trusted opt-in game-mod hook */
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_CCE5");
 #endif

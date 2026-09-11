@@ -12,6 +12,7 @@
  * Fixed-bank $EF90/$F6FB and bank $12:$8000 are the original consumers. */
 static int s_enabled, s_ready;
 static int s_enemies=2; /* 0 renderer diagnostic, 1 original spawning, 2 early */
+static int s_full_speed=1;
 static NesAspectMode s_aspect = NES_ASPECT_FIT;
 static uint8_t s_chr[8192], s_pal[32], s_ctrl;
 static uint8_t s_oam[256];
@@ -75,7 +76,10 @@ static int render(uint32_t *out, int width, int height, int x0,
     for (int y=0;y<height;y++) {
         for (int x=0;x<width;x++) {
             s_opaque[y*width+x]=0;
-            uint32_t color=y<175 ? pixel(s_cx+x-x0,s_cy+y,&s_opaque[y*width+x]) : 0xff000000u;
+            /* The game's clipped left border supplies the actual HUD backdrop,
+             * including palette changes during transitions. Extend it into
+             * both wings while keeping the status panel itself untouched. */
+            uint32_t color=y<175 ? pixel(s_cx+x-x0,s_cy+y,&s_opaque[y*width+x]) : native[y*256];
             out[y*width+x]=color;
             int nx=x-x0;
             if (y>=8 && y<168 && nx>=16 && nx<248 && !s_sprite_mask[y*256+nx]) {
@@ -105,10 +109,11 @@ static void apply(void) {
     } else ppu_renderer_set_custom_render(NULL,NULL);
     nes_video_set_aspect_mode(s_enabled?s_aspect:NES_ASPECT_STOCK);
     kirby_ws_actors_configure(s_enabled && s_enemies!=0,s_enemies==2);
+    kirby_ws_actors_full_speed(s_enabled && s_enemies!=0 && s_full_speed);
 }
 void kirby_widescreen_enable(int enabled) {
     s_enabled=enabled!=0;
-    if (!s_enabled) { s_aspect=NES_ASPECT_FIT; s_enemies=2; }
+    if (!s_enabled) { s_aspect=NES_ASPECT_FIT; s_enemies=2; s_full_speed=1; }
     apply();
 }
 void kirby_widescreen_configure(const char *aspect) {
@@ -118,6 +123,10 @@ void kirby_widescreen_configure(const char *aspect) {
 }
 void kirby_widescreen_enemies(const char *mode) {
     s_enemies=mode && !strcmp(mode,"native")?0:mode && !strcmp(mode,"classic")?1:2;
+    apply();
+}
+void kirby_widescreen_speed(const char *mode) {
+    s_full_speed=mode && !strcmp(mode,"original")?0:1;
     apply();
 }
 void kirby_widescreen_init(void) { s_ready=1; apply(); }
@@ -142,6 +151,12 @@ void kirby_widescreen_post_nmi(void) {
     kirby_ws_actors_post_nmi(s_cx,s_cy);
 }
 int kirby_widescreen_arg(const char *key, const char *value) {
+    if (!strcmp(key,"--widescreen-speed") && value) {
+        if (strcmp(value,"original") && strcmp(value,"full"))
+            fprintf(stderr,"[Widescreen] expected full or original speed\n");
+        else kirby_widescreen_speed(value);
+        return 1;
+    }
     if (!strcmp(key,"--widescreen-enemies") && value) {
         if (strcmp(value,"native") && strcmp(value,"classic") && strcmp(value,"viewport"))
             fprintf(stderr,"[Widescreen] expected classic or viewport (native for renderer diagnostics)\n");

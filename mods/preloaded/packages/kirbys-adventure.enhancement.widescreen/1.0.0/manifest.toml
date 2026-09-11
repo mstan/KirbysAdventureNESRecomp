@@ -55,3 +55,16 @@ label = "Load and move throughout the wide view"
 [[option.choice]]
 value = "classic"
 label = "Preserve original 4:3 spawning"
+
+[[option]]
+feature = "widescreen"
+id = "game_speed"
+label = "Game speed"
+type = "choice"
+default = "full"
+[[option.choice]]
+value = "full"
+label = "Full speed under enemy load (experimental)"
+[[option.choice]]
+value = "original"
+label = "Original NES slowdown"
