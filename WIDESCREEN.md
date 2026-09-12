@@ -32,9 +32,12 @@ This behavior is currently retained and tracked in `beads-2dw.7.3`. Select
 
 **Game speed** defaults to **Full speed under enemy load (experimental)**
 within the widescreen mod. The original actor update and sprite assembly run
-as host work, so extra visible enemies do not consume the simulated NES CPU's
-frame budget. The normal frame wait, input polling, NMI and music remain
-clocked. **Original NES slowdown** retains the original timing budget while
+as host work in the ordinary field loop, so extra visible enemies do not
+consume the simulated NES CPU's frame budget. Intro and transition actor
+passes stay clocked. If a field script explicitly waits for a frame, the
+remainder of that pass also returns to normal clocked execution. The normal
+frame wait, input polling, NMI and music remain clocked.
+**Original NES slowdown** retains the original timing budget while
 keeping extended spawning enabled. This option does not change spawn records,
 enemy behavior scripts, or the number of available actor slots.
 
@@ -77,16 +80,21 @@ for the current OAM write page; NMI's `$C3A2` table selects the opposite page
 for presentation. `$D9BB` retains actors within the wider horizontal margin
 while preserving vertical lifetime checks. Optional `$E6F3` observation calls
 the original `$E945` column loader with scratch/CPU/mapper/timing preserved.
-The optional `$CCE5` wrapper runs exactly one original actor pass with the
-engine's existing `runtime_begin_unclocked` / `runtime_end_unclocked` API.
-The game's `$C067` wait still paces the outer loop to video frames. The wrapped
-original consumes the guest return address; the hook does not pop it again.
+The optional `$CCE5` wrapper accelerates only the normal `$E49F` field-loop
+call (guest return operand `$E4A1`), using the engine's existing
+`runtime_begin_unclocked` / `runtime_end_unclocked` API. Other call sites share
+that actor routine with intro scripts that can wait for NMI. A `$C067` observer
+also ends unclocked execution for any accelerated script that explicitly waits
+for a frame. The wrapped original consumes the guest return address; the hook
+does not pop it again. Successful state loads clear transient wrapper guards.
 No engine source changes are required.
 
 Validation uses isolated executables, saves, and TCP captures:
 
 - `tools/widescreen_probe.py`: fresh boot, file selection, hub, first stage,
   scrolling, screenshots, RAM/SRAM/PPU captures, and full-machine hashes.
+  `--battery <path>` tests startup with an isolated copy of an existing SRAM
+  save; use this in addition to loading an in-game save state.
 - `tools/compare_widescreen.py`: stock parity and diagnostic-renderer parity.
 - `tools/widescreen_checks.py`: fixed aspects, both activation policies,
   save/restore determinism, and actual Mods state selection.
@@ -119,3 +127,11 @@ again matched all 4,552 baseline hashes and nine screenshot/memory captures.
 All six fixed-aspect/activation save-replay cases and four Mods-selection
 cases passed, including the new original-speed option. This is evidence for
 the tested scenes, not a guarantee for every boss or alternate game mode.
+
+Startup regression (`beads-2dw.7.5`): accelerating intro actor passes could
+freeze the game inside a frame wait. The wrapper now checks the ordinary
+field call site, and an explicit script frame wait restores clocked execution.
+The corrected build completes the 4,550-frame startup/hub/first-stage route
+with both fresh SRAM and a copy of an existing battery save. The TRACE-OFF
+player build also passes that cold-start route. F1 retains 1,200/1,200 updates,
+and stock-off retains all 4,552 baseline hashes and nine matching captures.

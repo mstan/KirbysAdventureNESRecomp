@@ -17190,6 +17190,7 @@ label_DE42:;
 }
 
 void func_C067(void) {
+    if (nes_mod_function_entry(0xC067u)) return;  /* trusted opt-in game-mod hook */
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_C067");
 #endif
