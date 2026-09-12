@@ -10,12 +10,15 @@ import time
 
 
 class Probe:
-    def __init__(self, exe, rom, out, extra=(), port=5397, window=False, preset=None):
+    def __init__(self, exe, rom, out, extra=(), port=5397, window=False, preset=None, battery=None):
         self.out = Path(out).resolve()
         self.out.mkdir(parents=True, exist_ok=False)
         exe = Path(exe).resolve()
         for name in (exe.name, 'SDL2.dll'):
             shutil.copy2(exe.parent / name, self.out / name)
+        if battery is not None:
+            (self.out / 'saves').mkdir()
+            shutil.copy2(battery, self.out / 'saves/kirbys_adventure.srm')
         if preset is not None:
             shutil.copytree(exe.parent/'mods',self.out/'mods')
             (self.out/'mods/state.toml').write_text(preset)
@@ -120,9 +123,10 @@ def main():
     for name in ('exe', 'rom', 'out'):
         ap.add_argument('--' + name, required=True)
     ap.add_argument('--load')
+    ap.add_argument('--battery', help='Copy an existing battery save into the isolated probe')
     ap.add_argument('--extra', nargs=argparse.REMAINDER, default=[])
     args = ap.parse_args()
-    p = Probe(args.exe, args.rom, args.out, args.extra)
+    p = Probe(args.exe, args.rom, args.out, args.extra, battery=args.battery)
     try:
         if args.load:
             p.cmd('load_state', path=Path(args.load).resolve().as_posix())
