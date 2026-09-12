@@ -4,7 +4,7 @@
 
 static void reset(void) { kirby_widescreen_enable(0); }
 static void activate(void) {
-    char aspect[32]="fit",enemies[32]="viewport",speed[32]="full";
+    char aspect[32]="fit",enemies[32]="viewport",speed[32]="full",camera[32]="edges";
     nes_mod_option_value("kirbys-adventure.enhancement.widescreen","widescreen",
                          "aspect",aspect,sizeof aspect);
     kirby_widescreen_configure(aspect);
@@ -14,6 +14,9 @@ static void activate(void) {
     nes_mod_option_value("kirbys-adventure.enhancement.widescreen","widescreen",
                          "game_speed",speed,sizeof speed);
     kirby_widescreen_speed(speed);
+    nes_mod_option_value("kirbys-adventure.enhancement.widescreen","widescreen",
+                         "camera",camera,sizeof camera);
+    kirby_widescreen_camera(camera);
     kirby_widescreen_enable(1);
 }
 NES_MOD_CONSTRUCTOR(register_kirby_widescreen) {

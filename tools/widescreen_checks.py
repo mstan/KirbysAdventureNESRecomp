@@ -47,6 +47,7 @@ enemy_activation = "classic"
 for name,state,extra,width,speed in [
         ('mods-default','',[],256,0),('mods-selected',preset,[],560,1),
         ('mods-original-speed',preset+'game_speed = "original"\n',[],560,0),
+        ('mods-centered-camera',preset+'camera = "centered"\n',[],560,1),
         ('mods-override',preset,['--widescreen','off'],256,0)]:
     p=Probe(args.exe,args.rom,out/name,extra,preset=state)
     try:
@@ -55,6 +56,8 @@ for name,state,extra,width,speed in [
         p.capture('selected')
         stats=p.cmd('kirby_ws_state')
         assert stats['width']==width,stats
+        if width>256:
+            assert stats['room_edges']==(name!='mods-centered-camera'),stats
         actors=p.cmd('kirby_ws_actors')
         assert actors['full_speed']==speed,actors
         p.cmd('quit');assert p.proc.wait(timeout=10)==0
