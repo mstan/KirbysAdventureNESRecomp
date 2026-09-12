@@ -14566,6 +14566,7 @@ label_A35C:;
 }
 
 void func_8342_b28(void) {
+    if (nes_mod_function_entry(0x8342u)) return;  /* trusted opt-in game-mod hook */
 #ifdef RECOMP_STACK_TRACKING
     recomp_stack_push("func_8342_b28");
 #endif

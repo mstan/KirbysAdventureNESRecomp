@@ -9,6 +9,9 @@ across the bottom wings. The playfield uses the room's actual tile
 map across the entire width, including tiles the original nametable has not
 streamed yet. Complete sprites are captured before the game's horizontal OAM
 clipping. This also avoids cutting a character into pieces at the old boundary.
+Door stars use their original animation throughout the visible room, including
+doors outside the native screen. This visual extension applies with either
+enemy activation choice and does not change when a door can be entered.
 
 Enemy activation has two choices:
 
@@ -80,6 +83,13 @@ for the current OAM write page; NMI's `$C3A2` table selects the opposite page
 for presentation. `$D9BB` retains actors within the wider horizontal margin
 while preserving vertical lifetime checks. Optional `$E6F3` observation calls
 the original `$E945` column loader with scratch/CPU/mapper/timing preserved.
+The doorway check at 8 KB bank `$38:$A342` (canonical `$8342`, PRG bank 28)
+also supplies star metasprites for type `$10` doors outside the original
+horizontal interval. It checks the current metatile and reads the original
+`$A79C` animation table; the observer only appends host sprite packets. The
+original doorway routine continues unchanged, including tile updates and
+interaction. Once the door enters the native interval, ordinary metasprite
+capture supplies its stars.
 The optional `$CCE5` wrapper accelerates only the normal `$E49F` field-loop
 call (guest return operand `$E4A1`), using the engine's existing
 `runtime_begin_unclocked` / `runtime_end_unclocked` API. Other call sites share
@@ -135,3 +145,11 @@ The corrected build completes the 4,550-frame startup/hub/first-stage route
 with both fresh SRAM and a copy of an existing battery save. The TRACE-OFF
 player build also passes that cold-start route. F1 retains 1,200/1,200 updates,
 and stock-off retains all 4,552 baseline hashes and nine matching captures.
+
+Door-star follow-up (`beads-2dw.7.6`): the F1 door at room `$002D`, world
+`(960,64)`, now shows stars from camera `(647,8)`. Its top-star pixels match
+the native door across all 16 animation ticks. The 180-frame approach replay
+retains all 184 recorded machine hashes and seven memory captures; pictures
+match the previous build after native door rendering takes over. Stock-off
+again matches 4,552 hashes and nine captures. Six aspect/activation save-replay
+cases, four Mods cases, and the TRACE-OFF F1 screenshot smoke pass.
