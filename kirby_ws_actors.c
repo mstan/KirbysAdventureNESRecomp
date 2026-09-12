@@ -26,7 +26,7 @@ static struct {
     uint64_t captured, extended, spawn_scans;
 } s;
 static int s_enabled, s_early=1, s_frame_ready, s_busy;
-static int s_full_speed, s_update_busy;
+static int s_full_speed, s_update_busy, s_update_unclocked;
 extern uint16_t g_rts_target;
 extern int g_recomp_stack_top;
 
@@ -40,21 +40,42 @@ static uint8_t peek(uint16_t a) {
 static int field(void) { return g_ram[0x51e]==1 && sr(0x6600)==1 && sr(0x67ed)>0 && sr(0x67ed)<=128; }
 static int update_actors(uint16_t addr) {
     if (!s_full_speed || s_update_busy || !field()) return 0;
+    uint8_t sp=(uint8_t)(g_cpu.S+1);
+    uint16_t caller=(uint16_t)(g_ram[0x100+sp] |
+                              (g_ram[0x100+(uint8_t)(sp+1)]<<8));
+    /* Only $E49F is the ordinary field-loop call. Intro/transition calls
+     * ($E5A8/$E5F9) also use $CCE5, with scripts that can wait for NMI even
+     * while the room-data predicate is true. Those passes must stay clocked. */
+    if (caller!=0xe4a1) return 0;
     /* $CCE5 walks the existing actor/script lists once and emits their OAM.
-     * Execute that bounded pass as host work. Keep the original game loop's
+     * Execute that pass as host work unless a script requests a frame wait.
+     * Keep the original game loop's
      * $C067 wait, NMI, music and input cadence clocked. The inner original
      * routine consumes the caller's guest RTS; the outer hook must not pop it
      * again. Recursion guard permits that inner call through the same entry. */
-    s_update_busy=1;
+    s_update_busy=s_update_unclocked=1;
     runtime_begin_unclocked();
     call_by_address(addr);
-    runtime_end_unclocked();
-    s_update_busy=0;
+    if (s_update_unclocked) runtime_end_unclocked();
+    s_update_busy=s_update_unclocked=0;
     return 1;
+}
+static int clock_frame_wait(uint16_t addr) {
+    (void)addr;
+    /* A field script may itself request an explicit $C067 frame wait. Give
+     * the remainder of that pass normal time, so its NMI can actually arrive.
+     * Do not re-enter unclocked mode after the wait: a load there may unwind
+     * the native wrapper stack, and snapshots must have balanced clocks. */
+    if (s_update_busy && s_update_unclocked) {
+        runtime_end_unclocked();
+        s_update_unclocked=0;
+    }
+    return 0;
 }
 void kirby_ws_actors_full_speed(int enabled) {
     s_full_speed=enabled!=0;
     nes_mod_set_function_hook_enabled("kirby.wide.full-speed",s_full_speed);
+    nes_mod_set_function_hook_enabled("kirby.wide.frame-wait",s_full_speed);
 }
 static void rts(void) {
     uint8_t lo=g_ram[0x100+(uint8_t)++g_cpu.S];
@@ -236,7 +257,9 @@ static int save(uint8_t *data,int cap) {
     s.version=2; memcpy(data,&s,sizeof s); return sizeof s;
 }
 static int load(const uint8_t *data,int len) {
-    if (!len) { memset(&s,0,sizeof s); s.version=2; s_frame_ready=0; kirby_widescreen_post_nmi(); return 1; }
+    /* Frame callbacks never execute during an unclocked pass. A successful
+     * load from a clocked script wait discards the old native wrapper stack. */
+    if (!len) { memset(&s,0,sizeof s); s.version=2; s_frame_ready=0; s_update_busy=s_update_unclocked=0; kirby_widescreen_post_nmi(); return 1; }
     uint32_t version;
     if (len!=sizeof s) return 0;
     memcpy(&version,data,sizeof version);
@@ -246,6 +269,7 @@ static int load(const uint8_t *data,int len) {
         memset(&s,0,sizeof s); s.version=2; s_frame_ready=0; return 0;
     }
     s_frame_ready=0;
+    s_update_busy=s_update_unclocked=0;
     kirby_widescreen_post_nmi();
     return 1;
 }
@@ -260,6 +284,7 @@ NES_MOD_CONSTRUCTOR(register_kirby_actors) {
         !nes_mod_register_function_entry_plugin("kirby.wide.retain",0xd9bb,retain) ||
         !nes_mod_register_function_entry_plugin("kirby.wide.preload",0xe6f3,preload) ||
         !nes_mod_register_function_entry_plugin("kirby.wide.full-speed",0xcce5,update_actors) ||
+        !nes_mod_register_function_entry_plugin("kirby.wide.frame-wait",0xc067,clock_frame_wait) ||
         !nes_mod_register_savestate_hook("kirby.wide.actors",save,load))
         fprintf(stderr,"[Widescreen] Failed to register Kirby actor hooks\n");
 }
