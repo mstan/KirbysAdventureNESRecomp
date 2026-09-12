@@ -133,9 +133,9 @@ static int door_stars(uint16_t addr) {
      * the original door pass still owns eligibility, interaction and OAM. */
     if (!field() || g_ram[0x49]!=0x38 || g_ram[0]!=0x10) return 0;
     int x=word(0x6a)-word(0xdd),y=word(0x6c)-word(0xe0);
-    int margin=(g_render_width-256)/2;
-    if (margin<=0 || (x>=-128 && x<256) || x< -margin-32 ||
-        x>=256+margin+32 || y<0 || y>=256) return 0;
+    int left=kirby_widescreen_view_left(word(0xdd),g_render_width)-word(0xdd);
+    if (g_render_width<=256 || (x>=-128 && x<256) || x<left-32 ||
+        x>=left+g_render_width+32 || y<0 || y>=256) return 0;
     /* Mirror $A350/$A342's current metatile check, including doors whose
      * tile has changed. Do not infer availability just from the room record. */
     int cell=g_ram[1],xy=g_ram[2];
@@ -167,10 +167,10 @@ static int retain(uint16_t addr) {
     if (i>=18) return 0;
     int x=(sr(0x6074+i)|(sr(0x6086+i)<<8))-word(0xdd);
     int y=(sr(0x6098+i)|(sr(0x60aa+i)<<8))-word(0xe0);
-    int margin=(g_render_width-256)/2;
+    int left=kirby_widescreen_view_left(word(0xdd),g_render_width)-word(0xdd);
     /* Inside the original [-16,272) interval, execute the original routine,
      * including its register/flag effects. Keep its vertical lifetime. */
-    if (margin<=0 || (x>=-16 && x<272) || x< -margin-16 || x>=272+margin || y< -16 || y>=208)
+    if (g_render_width<=256 || (x>=-16 && x<272) || x<left-16 || x>=left+g_render_width+16 || y< -16 || y>=208)
         return 0;
     g_ram[0x6a]=(uint8_t)x; g_ram[0x6b]=(uint8_t)(x>>8);
     g_ram[0x6c]=(uint8_t)y; g_ram[0x6d]=(uint8_t)(y>>8);
@@ -196,8 +196,9 @@ static int preload(uint16_t addr) {
     memcpy(zp,g_ram,sizeof zp); memcpy(stack,g_ram+0x100,sizeof stack);
     memcpy(args,g_sram+0x23,sizeof args);
     s_busy=1; runtime_begin_unclocked();
-    int cx=word(0xdd),cy=word(0xe0),margin=(g_render_width-256)/2;
-    int left=cx-margin-16,right=cx+256+margin+16;
+    int cx=word(0xdd),cy=word(0xe0);
+    int left=kirby_widescreen_view_left(cx,g_render_width)-16;
+    int right=left+g_render_width+32;
     if (left<0) left=0;
     if (right>sr(0x67ee)*256) right=sr(0x67ee)*256;
     for (int x=left&~15;x<right;x+=16) {

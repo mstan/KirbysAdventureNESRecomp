@@ -68,3 +68,16 @@ label = "Full speed under enemy load (experimental)"
 [[option.choice]]
 value = "original"
 label = "Original NES slowdown"
+
+[[option]]
+feature = "widescreen"
+id = "camera"
+label = "Camera"
+type = "choice"
+default = "edges"
+[[option.choice]]
+value = "edges"
+label = "Stay inside room edges"
+[[option.choice]]
+value = "centered"
+label = "Centered on original camera"

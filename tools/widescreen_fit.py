@@ -41,6 +41,11 @@ try:
             if json.loads(p.stream.readline()).get('event')=='run_to_done':break
         stats=p.cmd('kirby_ws_state')
         assert stats['width']==expected,stats
+        if expected>256 and stats.get('room_edges'):
+            room_width=stats['room_screens'][0]*256
+            left=(room_width-expected)//2 if room_width<=expected else max(0,min(
+                stats['camera'][0]-(expected-256)//2,room_width-expected))
+            assert stats['view_left']==left,stats
         p.capture(f'fit_{expected}_{width}')
         print('PASS Fit',width,height,expected,flush=True)
     p.cmd('quit');assert p.proc.wait(timeout=10)==0
