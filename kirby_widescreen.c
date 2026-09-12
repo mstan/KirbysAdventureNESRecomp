@@ -13,12 +13,14 @@
 static int s_enabled, s_ready;
 static int s_enemies=2; /* 0 renderer diagnostic, 1 original spawning, 2 early */
 static int s_full_speed=1;
+static int s_room_edges=1;
 static NesAspectMode s_aspect = NES_ASPECT_FIT;
 static uint8_t s_chr[8192], s_pal[32], s_ctrl;
 static uint8_t s_oam[256];
 static uint8_t s_sprite_mask[256*175];
 static uint8_t s_opaque[NES_MAX_RENDER_WIDTH*240];
 static int s_cx, s_cy, s_snapshot_valid;
+static int s_view_left;
 static uint64_t s_wide_frames, s_native_frames;
 static unsigned s_samples, s_pixel_errors;
 static int s_error_x0,s_error_y0,s_error_x1,s_error_y1;
@@ -30,6 +32,17 @@ static int gameplay(void) {
      * status-panel IRQ, since room data can survive a return to a menu. */
     return g_ram[0x51e]==1 && sr(0x6600)==1 && !memcmp(g_ram+0x517,"KIRBY",5) && sr(0x67ee)>0 && sr(0x67ef)>0 &&
            sr(0x67ee)*sr(0x67ef)<=128 && sr(0x67ed)==sr(0x67ee)*sr(0x67ef);
+}
+int kirby_widescreen_view_left(int native_cx, int width) {
+    int left=native_cx-(width-256)/2;
+    if (!s_enabled || !s_room_edges || s_enemies==0 || width<=256 || !gameplay()) return left;
+    int room_width=sr(0x67ee)*256;
+    /* Center a room that cannot fill the viewport, including fixed 256px
+     * rooms. Larger rooms stop at either edge without moving the guest camera. */
+    if (room_width<=width) return (room_width-width)/2;
+    if (left<0) return 0;
+    if (left>room_width-width) return room_width-width;
+    return left;
 }
 static int terrain(int wx, int wy, uint8_t *tile, uint8_t *palette) {
     int columns=sr(0x67ee), rows=sr(0x67ef);
@@ -70,6 +83,7 @@ static int render(uint32_t *out, int width, int height, int x0,
     }
     s_samples=s_pixel_errors=0;
     s_error_x0=256; s_error_y0=240; s_error_x1=s_error_y1=-1;
+    s_view_left=kirby_widescreen_view_left(s_cx,width);
     /* Kirby changes to the status panel with an MMC3 IRQ after row 174.
      * Keep that panel centered. Paint the room across the whole playfield:
      * the native nametable recycles its left column before it scrolls away. */
@@ -79,9 +93,9 @@ static int render(uint32_t *out, int width, int height, int x0,
             /* The game's clipped left border supplies the actual HUD backdrop,
              * including palette changes during transitions. Extend it into
              * both wings while keeping the status panel itself untouched. */
-            uint32_t color=y<175 ? pixel(s_cx+x-x0,s_cy+y,&s_opaque[y*width+x]) : native[y*256];
+            uint32_t color=y<175 ? pixel(s_view_left+x,s_cy+y,&s_opaque[y*width+x]) : native[y*256];
             out[y*width+x]=color;
-            int nx=x-x0;
+            int nx=s_view_left+x-s_cx;
             if (y>=8 && y<168 && nx>=16 && nx<248 && !s_sprite_mask[y*256+nx]) {
                 s_samples++;
                 if (native[y*256+nx]!=color) {
@@ -98,7 +112,7 @@ static int render(uint32_t *out, int width, int height, int x0,
             for (int x=0;x<256;x++) s_opaque[y*width+x0+x]=(uint8_t)ppu_renderer_background_opaque(x,y);
         }
     }
-    kirby_ws_actors_draw(out,width,x0,s_cx,s_cy,s_chr,s_pal,s_opaque);
+    kirby_ws_actors_draw(out,width,0,s_view_left,s_cy,s_chr,s_pal,s_opaque);
     s_wide_frames++;
     return 1;
 }
@@ -113,7 +127,7 @@ static void apply(void) {
 }
 void kirby_widescreen_enable(int enabled) {
     s_enabled=enabled!=0;
-    if (!s_enabled) { s_aspect=NES_ASPECT_FIT; s_enemies=2; s_full_speed=1; }
+    if (!s_enabled) { s_aspect=NES_ASPECT_FIT; s_enemies=2; s_full_speed=1; s_room_edges=1; }
     apply();
 }
 void kirby_widescreen_configure(const char *aspect) {
@@ -128,6 +142,9 @@ void kirby_widescreen_enemies(const char *mode) {
 void kirby_widescreen_speed(const char *mode) {
     s_full_speed=mode && !strcmp(mode,"original")?0:1;
     apply();
+}
+void kirby_widescreen_camera(const char *mode) {
+    s_room_edges=!mode || strcmp(mode,"centered");
 }
 void kirby_widescreen_init(void) { s_ready=1; apply(); }
 void kirby_widescreen_post_nmi(void) {
@@ -151,6 +168,12 @@ void kirby_widescreen_post_nmi(void) {
     kirby_ws_actors_post_nmi(s_cx,s_cy);
 }
 int kirby_widescreen_arg(const char *key, const char *value) {
+    if (!strcmp(key,"--widescreen-camera") && value) {
+        if (strcmp(value,"edges") && strcmp(value,"centered"))
+            fprintf(stderr,"[Widescreen] expected edges or centered camera\n");
+        else kirby_widescreen_camera(value);
+        return 1;
+    }
     if (!strcmp(key,"--widescreen-speed") && value) {
         if (strcmp(value,"original") && strcmp(value,"full"))
             fprintf(stderr,"[Widescreen] expected full or original speed\n");
@@ -180,9 +203,10 @@ int kirby_widescreen_debug(const char *cmd, int id) {
     /* Counters come from one completed render. TCP pauses before rendering
      * the next frame, so comparing live PPU state here would mix two frames. */
     debug_server_send_fmt("{\"id\":%d,\"enabled\":%d,\"width\":%d,\"camera\":[%d,%d],"
+        "\"room_edges\":%d,\"view_left\":%d,"
         "\"room\":[%d,%d],\"room_screens\":[%d,%d],\"wide_frames\":%llu,"
         "\"native_frames\":%llu,\"samples\":%u,\"pixel_errors\":%u,\"error_bounds\":[%d,%d,%d,%d]}",
-        id,s_enabled,g_render_width,s_cx,s_cy,g_ram[0x55f],g_ram[0x55e],
+        id,s_enabled,g_render_width,s_cx,s_cy,s_room_edges,s_view_left,g_ram[0x55f],g_ram[0x55e],
         sr(0x67ee),sr(0x67ef),(unsigned long long)s_wide_frames,
         (unsigned long long)s_native_frames,s_samples,s_pixel_errors,s_error_x0,s_error_y0,s_error_x1,s_error_y1);
     return 1;
