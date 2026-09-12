@@ -125,6 +125,41 @@ static int capture(uint16_t addr) {
     }
     return 0;
 }
+static int door_stars(uint16_t addr) {
+    (void)addr;
+    /* Observe 8KB bank $38:$A342 (canonical $8342 in PRG bank 28), before
+     * the separate doorway pass clips X to [-128,256). Type $10 uses the
+     * animated star metasprites at $A79C. This is a draw supplement only:
+     * the original door pass still owns eligibility, interaction and OAM. */
+    if (!field() || g_ram[0x49]!=0x38 || g_ram[0]!=0x10) return 0;
+    int x=word(0x6a)-word(0xdd),y=word(0x6c)-word(0xe0);
+    int margin=(g_render_width-256)/2;
+    if (margin<=0 || (x>=-128 && x<256) || x< -margin-32 ||
+        x>=256+margin+32 || y<0 || y>=256) return 0;
+    /* Mirror $A350/$A342's current metatile check, including doors whose
+     * tile has changed. Do not infer availability just from the room record. */
+    int cell=g_ram[1],xy=g_ram[2];
+    if (cell>=sr(0x67ed)) return 0;
+    uint16_t map=(uint16_t)(peek(0xed55+cell)|(peek(0xed65+cell)<<8));
+    uint8_t tile=peek(map+((xy>>4)|((xy&15)<<4)));
+    int kind=sr(0x7f00+tile);
+    if (kind!=0x28 && kind!=0x58) return 0;
+    int frame=sr(0x603d)&0x0e;
+    uint16_t ptr=(uint16_t)(peek(0xa79c+frame)|(peek(0xa79d+frame)<<8));
+    Packet *p=&s.page[sr(0x603d)&1];
+    unsigned count=peek(ptr++),slot=g_ram[0x69]/4;
+    for (unsigned i=0;i<count && p->count<MAX_SPRITES;i++) {
+        int dx=(int8_t)peek(ptr++),dy=(int8_t)peek(ptr++);
+        Sprite *sp=&p->sprite[p->count++];
+        sp->x=(int16_t)(word(0x6a)+dx);
+        sp->y=(int16_t)(word(0x6c)+dy+1);
+        sp->tile=peek(ptr++)^1; sp->attr=peek(ptr++);
+        sp->order=(slot&63)*512+p->count;
+        slot--;
+        s.captured++; s.extended++;
+    }
+    return 0;
+}
 static int retain(uint16_t addr) {
     (void)addr;
     if (!field()) return 0;
@@ -195,6 +230,7 @@ void kirby_ws_actors_configure(int enabled,int early) {
     nes_mod_set_function_hook_enabled("kirby.wide.sprite-back",enabled);
     nes_mod_set_function_hook_enabled("kirby.wide.kirby",enabled);
     nes_mod_set_function_hook_enabled("kirby.wide.sprite-bank",enabled);
+    nes_mod_set_function_hook_enabled("kirby.wide.door-stars",enabled);
     nes_mod_set_function_hook_enabled("kirby.wide.retain",enabled);
     nes_mod_set_function_hook_enabled("kirby.wide.preload",enabled);
     ppu_renderer_set_sprite_suppress(enabled?suppress:NULL,NULL);
@@ -281,6 +317,7 @@ NES_MOD_CONSTRUCTOR(register_kirby_actors) {
         !nes_mod_register_function_entry_plugin("kirby.wide.sprite-back",0xdcec,capture) ||
         !nes_mod_register_function_entry_plugin("kirby.wide.kirby",0xdda3,capture) ||
         !nes_mod_register_function_entry_plugin("kirby.wide.sprite-bank",0xddd9,capture) ||
+        !nes_mod_register_function_entry_plugin("kirby.wide.door-stars",0x8342,door_stars) ||
         !nes_mod_register_function_entry_plugin("kirby.wide.retain",0xd9bb,retain) ||
         !nes_mod_register_function_entry_plugin("kirby.wide.preload",0xe6f3,preload) ||
         !nes_mod_register_function_entry_plugin("kirby.wide.full-speed",0xcce5,update_actors) ||

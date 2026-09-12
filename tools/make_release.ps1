@@ -78,20 +78,28 @@ original 4:3 spawning or load and move enemies throughout the wide view.
 See WIDESCREEN.md for current limitations. Widescreen defaults to disabled.
 '@
 
-$stage = Join-Path $out 'stage'
-if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
+$stage = [IO.Path]::GetFullPath((Join-Path $out 'stage'))
+$releaseRoot = [IO.Path]::GetFullPath($out) + [IO.Path]::DirectorySeparatorChar
+if (-not $stage.StartsWith($releaseRoot, [StringComparison]::OrdinalIgnoreCase)) {
+  throw "staging path escaped the release directory: $stage"
+}
+if (Test-Path -LiteralPath $stage) {
+  if ((Get-Item -LiteralPath $stage).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+    throw "refusing to remove a linked staging directory: $stage"
+  }
+  Remove-Item -LiteralPath $stage -Recurse -Force
+}
 New-Item -ItemType Directory -Force $stage | Out-Null
 
 Copy-Item $exe $stage
 Copy-Item $sdl $stage
-foreach ($extra in 'keybinds.ini') {
-  $p = Join-Path $bin $extra
-  if (Test-Path $p) { Copy-Item $p $stage }
-}
+# Generate fresh default bindings on first launch; never ship player settings.
 Copy-Item -Recurse $assets (Join-Path $stage 'assets')
 # Ship the source package, never a player's mods/state.toml selection.
 Copy-Item -LiteralPath $mods -Recurse -Destination (Join-Path $stage 'mods')
 Copy-Item -LiteralPath (Join-Path $root 'WIDESCREEN.md') -Destination $stage
+Copy-Item -LiteralPath (Join-Path $root 'RELEASE_NOTES.md') -Destination $stage
+Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination $stage
 
 $readme | Out-File -Encoding ascii (Join-Path $stage 'README.txt')
 
@@ -105,7 +113,7 @@ Get-ChildItem $stage -Recurse -Include '*.nes','*.NES','*.srm','*.sav' -ErrorAct
 $zip = Join-Path $out 'KirbysAdventureRecomp-windows-x64.zip'
 if (Test-Path $zip) { Remove-Item $zip }
 Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip
-Remove-Item -Recurse -Force $stage
+Remove-Item -LiteralPath $stage -Recurse -Force
 $hash = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
 Write-Host "staged $zip"
 Write-Host "sha256 $hash"
