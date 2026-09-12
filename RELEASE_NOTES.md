@@ -1,21 +1,35 @@
-# Kirby's Adventure NESRecomp v0.0.1 - Initial Preview
+# Kirby's Adventure NESRecomp v0.0.2 - Experimental Widescreen
 
-This is the first packaged Windows preview of the native PC recompilation of
-*Kirby's Adventure* for NES.
+This Windows preview adds optional experimental widescreen to the native PC
+recompilation of *Kirby's Adventure* for NES (USA, ROM payload CRC32 `D7794AFC`).
 
 ## Highlights
 
-- Native Windows gameplay with the shared recomp-ui launcher for ROM selection,
-  display and audio settings, input configuration, and save management.
-- Keyboard and DualShock-compatible controller support.
-- Twelve save-state slots: `F1`-`F12` load and `Shift+F1`-`Shift+F12` save.
-- Correct NTSC frame pacing, with hold-to-turbo on `Tab`.
-- Battery-backed Kirby save data with wall-time-throttled persistence.
-- Hardened native/interpreter handoffs and persistent fallback telemetry for
-  uncommon execution paths.
-- Fixes found during extended gameplay testing, including pause transitions,
-  sprite and HUD ordering, warp-star and room transitions, miniboss encounters,
-  minigames, and incorrect credits routing.
+- **Widescreen (Experimental)** in the launcher's **Mods** section, disabled
+  by default. Choose adaptive Fit, 16:9, 21:9, or 32:9.
+- A custom renderer shows the room's authored terrain and complete sprites
+  across the wider view. Stock play keeps the original renderer.
+- Choose early enemy loading and movement throughout the viewport, or preserve
+  the original 4:3 spawning thresholds.
+- Full-speed mode reduces slowdown from crowded actor updates. Original NES
+  slowdown remains available as a separate option.
+- The native HUD border color fills the bottom wings, and door stars animate
+  before the door reaches the original screen boundary.
+- Includes the fix for a startup freeze in widescreen full-speed mode.
+
+## Experimental limitations
+
+Extended spawning can change difficulty and repeatedly respawn flyers while
+Kirby stands still. This behavior is retained in this release. The native
+actor pool is still limited; bosses, alternate modes, and the full game need
+broader widescreen validation. See the included `WIDESCREEN.md` for details.
+Save-state compatibility across experimental versions is not guaranteed.
+
+Validation includes 4,552 matching stock-play machine hashes and nine matching
+screen/memory captures, save/reload checks at all three fixed widescreen sizes,
+Mods selection checks, and a production-build F1 door-star check. The crowded
+F1 scene previously measured 1,200 actor updates per 1,200 video frames with
+full-speed mode enabled.
 
 ## Install
 

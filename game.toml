@@ -322,3 +322,7 @@ addr = 0xDDD9
 addr = 0xCCE5
 [[mod_function_hook]]
 addr = 0xC067
+[[mod_function_hook]]
+# 8KB bank $38:$A342 doorway eligibility, relocated from canonical $8342.
+addr = 0x8342
+bank = 28
