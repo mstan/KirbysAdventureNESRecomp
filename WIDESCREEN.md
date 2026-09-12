@@ -13,6 +13,13 @@ Door stars use their original animation throughout the visible room, including
 doors outside the native screen. This visual extension applies with either
 enemy activation choice and does not change when a door can be entered.
 
+**Camera > Stay inside room edges** stops the wider view at the left and
+right room boundaries, allowing Kirby to stand
+near the viewport edges. Rooms narrower than the viewport, including fixed
+4:3 rooms, stay centered with equal padding. The HUD remains centered. Choose
+**Centered on original camera** to restore the previous presentation.
+This experiment is not included in v0.0.2.
+
 Enemy activation has two choices:
 
 - **Load and move throughout the wide view:** call the original room loader
@@ -63,6 +70,8 @@ Experimental save-state formats can change between versions.
 .\KirbysAdventureRecomp.exe "Kirby's Adventure # NES.NES" --widescreen 32:9
 .\KirbysAdventureRecomp.exe "Kirby's Adventure # NES.NES" --widescreen fit --widescreen-enemies classic
 .\KirbysAdventureRecomp.exe "Kirby's Adventure # NES.NES" --widescreen 32:9 --widescreen-speed original
+.\KirbysAdventureRecomp.exe "Kirby's Adventure # NES.NES" --widescreen 32:9 --widescreen-camera edges
+.\KirbysAdventureRecomp.exe "Kirby's Adventure # NES.NES" --widescreen 32:9 --widescreen-camera centered
 ```
 
 `--widescreen off` overrides an enabled saved mod selection. The diagnostic
@@ -153,3 +162,12 @@ retains all 184 recorded machine hashes and seven memory captures; pictures
 match the previous build after native door rendering takes over. Stock-off
 again matches 4,552 hashes and nine captures. Six aspect/activation save-replay
 cases, four Mods cases, and the TRACE-OFF F1 screenshot smoke pass.
+
+Camera anchoring (`beads-2dw.7.8`): at 32:9, the 1,024px F1 room anchors
+its right edge at view origin 170; the 768px F2 room has equal 43px margins;
+the 512px hub has equal 171px margins. First-stage entry anchors at origin 0.
+These captures have no sampled native terrain differences. Centered mode
+matches the previous build's hashes, pictures and memory in all three saved
+scenes. Stock-off matches all 4,552 baseline hashes and nine captures. Six
+aspect/activation save-replay cases, five Mods cases, five live Fit resize
+steps, the cold-start route, and the TRACE-OFF F2 screenshot check pass.
