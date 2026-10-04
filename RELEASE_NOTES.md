@@ -1,56 +1,31 @@
-# Kirby's Adventure NESRecomp v0.0.2 - Experimental Widescreen
+# Kirby's Adventure USA/NTSC cycle preview (unreleased)
 
-This Windows preview adds optional experimental widescreen to the native PC
-recompilation of *Kirby's Adventure* for NES (USA, ROM payload CRC32 `D7794AFC`).
+The cycle CPU is now the default backend. The explicit legacy backend remains
+available. Supply your matching USA ROM, headerless PRG+CHR CRC32 `D7794AFC`.
+No ROM is included.
 
-## Highlights
+Widescreen (Experimental) remains disabled by default. Its cycle port
+preserves Fit, 16:9, 21:9, 32:9, room-edge camera placement, original or
+viewport enemy activation, extended metasprites, animated doorway stars and
+Full speed. The original actor capacity and stationary flyer respawns remain
+unchanged; see [WIDESCREEN.md](WIDESCREEN.md) for those limits.
 
-- **Widescreen (Experimental)** in the launcher's **Mods** section, disabled
-  by default. Choose adaptive Fit, 16:9, 21:9, or 32:9.
-- A custom renderer shows the room's authored terrain and complete sprites
-  across the wider view. Stock play keeps the original renderer.
-- Choose early enemy loading and movement throughout the viewport, or preserve
-  the original 4:3 spawning thresholds.
-- Full-speed mode reduces slowdown from crowded actor updates. Original NES
-  slowdown remains available as a separate option.
-- The native HUD border color fills the bottom wings, and door stars animate
-  before the door reaches the original screen boundary.
-- Includes the fix for a startup freeze in widescreen full-speed mode.
+Full speed adds CPU time while preserving audio rate and explicit frame waits.
+Original NES slowdown remains available. Raw battery saves remain compatible
+through the launcher SAVE import. Legacy binary save states use a different
+format; cycle states require matching mod selections.
 
-## Experimental limitations
+Six cold-start/gameplay configurations passed 4,550-frame native/interpreter
+comparisons, complete state replay and hidden-window restoration. A copied
+legacy battery save passed the enhanced cold-start route with no source save
+changes. These checks do not cover every stage, boss or minigame. See
+[CYCLE-MIGRATION.md](CYCLE-MIGRATION.md) for the validation record.
 
-Extended spawning can change difficulty and repeatedly respawn flyers while
-Kirby stands still. This behavior is retained in this release. The native
-actor pool is still limited; bosses, alternate modes, and the full game need
-broader widescreen validation. See the included `WIDESCREEN.md` for details.
-Save-state compatibility across experimental versions is not guaranteed.
+Arrow keys move, Z/X are A/B, Enter starts and Backslash selects. Escape opens
+settings, Tab fast-forwards, F8/F9 save/load cycle states, F11 toggles
+fullscreen and F12 takes a screenshot. Keyboard/gamepad bindings are available
+in the menu.
 
-Validation includes 4,552 matching stock-play machine hashes and nine matching
-screen/memory captures, save/reload checks at all three fixed widescreen sizes,
-Mods selection checks, and a production-build F1 door-star check. The crowded
-F1 scene previously measured 1,200 actor updates per 1,200 video frames with
-full-speed mode enabled.
-
-## Install
-
-Download `KirbysAdventureRecomp-windows-x64.zip`, extract it anywhere, and run
-`KirbysAdventureRecomp.exe`.
-
-No ROM is included. On first launch, select your legally obtained
-*Kirby's Adventure* NES ROM. The selected path is remembered for later launches.
-
-## Default controls
-
-- D-Pad: arrow keys
-- A / B: `Z` / `X`
-- Start / Select: `Enter` / `\`
-- Turbo: hold `Tab`
-- Load save-state slots 1-12: `F1`-`F12`
-- Save to slots 1-12: `Shift+F1`-`Shift+F12`
-- Fullscreen: `F11` or `Alt+Enter`
-
-Keyboard and gamepad bindings can be changed in the launcher or
-`keybinds.ini`.
-
-This remains a pre-1.0 preview. Please report any gameplay, audio, rendering,
-or save-state differences from original hardware.
+Local packaging includes the built launcher assets and widescreen package,
+with no ROMs, saves, settings or debug artifacts. The branch is unmerged and
+the preview unpublished while title playtesting and migration review continue.

@@ -41,3 +41,10 @@ debug.ini
 # project build without the ROM (the recompiler output is the deliverable).
 
 build_ui/
+
+# Cycle migration builds and validation artifacts
+build-cycle/
+build-legacy/
+cycle-evidence/
+__pycache__/
+release/

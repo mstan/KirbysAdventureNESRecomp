@@ -24,8 +24,8 @@ shared recompiler/runner framework and launcher are consumed from the pinned
 
 An opt-in **Widescreen (Experimental)** mod uses a custom room renderer with
 adaptive Fit, 16:9, 21:9, and 32:9 options. Choose original 4:3 enemy spawning
-or early loading and movement across the wide view. Full-speed mode removes
-the actor update's NES timing limit, and the native HUD backdrop fills the
+or early loading and movement across the wide view. Full-speed mode adds CPU
+time to reduce crowded-scene slowdown, and the native HUD backdrop fills the
 bottom wings. Stock play retains the original renderer. This is an initial
 prototype; native actor limits and
 broader level validation remain. See [WIDESCREEN.md](WIDESCREEN.md).
@@ -40,7 +40,9 @@ broader level validation remain. See [WIDESCREEN.md](WIDESCREEN.md).
 | `CMakeLists.txt` | ✅ | Build wiring against the framework submodule |
 | `nesrecomp/` | ✅ | Pinned nesrecomp submodule |
 | `recomp-ui/` | ✅ | Pinned shared pre-boot launcher submodule |
-| `setup.bat` / `setup.sh` | ✅ | Initialize both submodules and link `nestopia-core` |
+| `setup.bat` / `setup.sh` | ✅ | Initialize the pinned framework and launcher submodules |
+| `game-cycle.toml`, `cyc_seeds.txt` | ✅ | Verified cycle hook sites and native coverage seeds |
+| `cycle_bridge.c`, `cycle_extras.c` | ✅ | Cycle adapter, isolated loader and presentation/save hooks |
 | `generated/` | ✅ | Recompiler output (`*_full.c`, `*_dispatch.c`, `*_coverage.txt`) — committed for reproducibility |
 | `*_auto_entries.csv`, `*_finder_audit.csv` | ✅ | Function-finder audit output |
 | `Kirby's Adventure # NES.NES`, `banks/`, `ghidra/` | ❌ ignored | Copyrighted ROM data and RE workspace — supply locally |
@@ -53,27 +55,42 @@ broader level validation remain. See [WIDESCREEN.md](WIDESCREEN.md).
 setup.bat
 
 :: 2. Configure + build (Visual Studio 2022 toolchain)
-cmake -S . -B build_debug
-cmake --build build_debug
+cmake -S . -B build-cycle -G "Visual Studio 17 2022" -A x64 -DNESRECOMP_ROM="F:/ROMs/Kirby's Adventure.nes"
+cmake --build build-cycle --config Release
 
 :: 3. Run normally: opens the recomp-ui launcher
-build_debug\KirbysAdventureRecomp.exe
+build-cycle\Release\KirbysAdventureRecomp.exe
 
 :: Direct ROM arguments bypass the launcher for development/automation
-build_debug\KirbysAdventureRecomp.exe "Kirby's Adventure # NES.NES" --smoke 120
+build-cycle\Release\KirbysAdventureRecomp.exe "Kirby's Adventure # NES.NES" --frames 120 --no-save
 ```
+
+The default backend is now the cycle CPU, including interpreter fallback for
+code absent from native coverage. Widescreen, spawning, door stars, room-edge
+camera placement and full-speed gameplay have cycle ports. See
+[CYCLE-MIGRATION.md](CYCLE-MIGRATION.md) for checks and progress migration.
+Use `-DNESRECOMP_BACKEND=legacy` in a separate build directory to explicitly
+retain the earlier function-level backend and checked-in generated sources.
 
 The launcher provides ROM selection and verification, display/audio settings,
 Player 1 input configuration, SRAM import/clear, and the option to skip the
 launcher on later boots. Pass `--launcher` to force it open again.
 
-Regenerating after a `game.toml` change requires the recompiler binary:
+Cycle generation runs during the CMake build from the supplied USA ROM.
+The following command describes explicit legacy regeneration after a
+`game.toml` change:
 
 ```bat
 nesrecomp\build_recomp\NESRecomp.exe "Kirby's Adventure # NES.NES" --game game.toml
 ```
 
 ## Status
+
+`powershell -File tools/make_release.ps1` creates a local USA/NTSC cycle
+archive from the configured ROM, or use `-Rom` to specify its path.
+`-SkipBuild` packages an existing cycle Release build. The tool includes
+built launcher assets and mod packages, excludes ROMs and player data, and
+does not publish a release.
 
 The initial preview has passed full boot-to-attract regression coverage and
 interactive gameplay validation across the areas exercised so far. NESRecomp's

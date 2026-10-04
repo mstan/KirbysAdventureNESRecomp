@@ -41,12 +41,11 @@ This behavior is currently retained and tracked in `beads-2dw.7.3`. Select
 **Preserve original 4:3 spawning** to avoid these extra respawns.
 
 **Game speed** defaults to **Full speed under enemy load (experimental)**
-within the widescreen mod. The original actor update and sprite assembly run
-as host work in the ordinary field loop, so extra visible enemies do not
-consume the simulated NES CPU's frame budget. Intro and transition actor
-passes stay clocked. If a field script explicitly waits for a frame, the
-remainder of that pass also returns to normal clocked execution. The normal
-frame wait, input polling, NMI and music remain clocked.
+within the widescreen mod. Cycle builds add 256 blank scanlines of CPU time
+before NMI while preserving the normal audio rate. Original actor routines,
+sprite assembly and explicit frame waits still execute through the cycle CPU.
+The explicit legacy backend instead runs the ordinary field actor pass as
+host work; its intro/transition passes and explicit frame waits stay clocked.
 **Original NES slowdown** retains the original timing budget while
 keeping extended spawning enabled. This option does not change spawn records,
 enemy behavior scripts, or the number of available actor slots.
@@ -54,8 +53,8 @@ enemy behavior scripts, or the number of available actor slots.
 This is an initial prototype, not a completed game-wide compatibility pass.
 The original 18 actor slots remain, and ordinary room enemies share slots
 9–15. Crowded views can therefore exhaust the native pool. Captured sprite
-packets allow up to 512 sprite tiles. Full-speed mode accelerates the ordinary
-field actor pass; other game routines retain their original timing. Bosses,
+packets allow up to 512 sprite tiles. The cycle Full-speed option changes the
+CPU timing budget; the Original option retains console timing. Bosses,
 minigames, alternate level modes, and a full-game
 route still need validation. Alternate field modes currently use the centered
 stock frame. Only the current room's authored map is rendered.
@@ -63,6 +62,11 @@ stock frame. Only the current room's authored map is rendered.
 Save states include the alternating sprite packets. Settings belong to Mods;
 loading a state does not change the selected aspect or activation policy.
 Experimental save-state formats can change between versions.
+Cycle states also include the displayed packet, camera and playfield graphics
+mapping captured before the HUD IRQ. They require matching aspect, camera,
+activation and speed selections and refuse mismatches before changing the
+running machine. Existing raw battery saves remain compatible; legacy binary
+save states use a separate format.
 
 ## Command line
 
@@ -99,14 +103,17 @@ horizontal interval. It checks the current metatile and reads the original
 original doorway routine continues unchanged, including tile updates and
 interaction. Once the door enters the native interval, ordinary metasprite
 capture supplies its stars.
-The optional `$CCE5` wrapper accelerates only the normal `$E49F` field-loop
+In the explicit legacy backend, the optional `$CCE5` wrapper accelerates only the normal `$E49F` field-loop
 call (guest return operand `$E4A1`), using the engine's existing
 `runtime_begin_unclocked` / `runtime_end_unclocked` API. Other call sites share
 that actor routine with intro scripts that can wait for NMI. A `$C067` observer
 also ends unclocked execution for any accelerated script that explicitly waits
 for a frame. The wrapped original consumes the guest return address; the hook
 does not pop it again. Successful state loads clear transient wrapper guards.
-No engine source changes are required.
+The cycle backend instead leaves that routine clocked and adds blank-line CPU
+time. Its `$CCE5` observer measures ordinary field entries. The shared cycle
+runtime keeps DMA arbitration alternating while the audio clock is paused,
+allowing pending sample/sprite transfers to finish during that added time.
 
 Validation uses isolated executables, saves, and TCP captures:
 
