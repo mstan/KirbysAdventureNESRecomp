@@ -1,6 +1,10 @@
 #include "kirby_widescreen.h"
 #include "kirby_ws_actors.h"
+#ifdef KIRBY_CYCLE
+#include "cycle_bridge.h"
+#else
 #include "nes_runtime.h"
+#endif
 #include "nes_video.h"
 #include "debug_server.h"
 #include <stdio.h>
@@ -21,6 +25,13 @@ static uint8_t s_sprite_mask[256*175];
 static uint8_t s_opaque[NES_MAX_RENDER_WIDTH*240];
 static int s_cx, s_cy, s_snapshot_valid;
 static int s_view_left;
+#ifdef KIRBY_CYCLE
+static int s_display_cx,s_display_cy;
+void kirby_widescreen_cycle_latch(void) {
+    s_display_cx=g_ram[0xdd]|g_ram[0xde]<<8;
+    s_display_cy=g_ram[0xe0]|g_ram[0xe1]<<8;
+}
+#endif
 static uint64_t s_wide_frames, s_native_frames;
 static unsigned s_samples, s_pixel_errors;
 static int s_error_x0,s_error_y0,s_error_x1,s_error_y1;
@@ -150,10 +161,17 @@ void kirby_widescreen_init(void) { s_ready=1; apply(); }
 void kirby_widescreen_post_nmi(void) {
     s_snapshot_valid=0;
     if (!s_enabled || !gameplay()) { kirby_ws_actors_post_nmi(0,0); return; }
+#ifdef KIRBY_CYCLE
+    uint8_t sx=0,sy=0;
+#else
     uint8_t sx=g_ppuscroll_x, sy=g_ppuscroll_y;
+#endif
     s_ctrl=g_ppuctrl;
     runtime_get_visible_frame_start(&s_ctrl,&sx,&sy,NULL,NULL);
     int cx=ram16(0xdd), cy=ram16(0xe0);
+#ifdef KIRBY_CYCLE
+    cx=s_display_cx;cy=s_display_cy;
+#endif
     s_cx=cx+((sx-cx+128)&255)-128;
     /* $C3DD uploads $EA, the camera remainder from $ECF1 (division by 192).
      * The status panel occupies the rest of the physical nametable. */
@@ -167,6 +185,36 @@ void kirby_widescreen_post_nmi(void) {
     s_snapshot_valid=1;
     kirby_ws_actors_post_nmi(s_cx,s_cy);
 }
+#ifdef KIRBY_CYCLE
+typedef struct {
+    uint32_t version,options,valid;
+    int32_t cx,cy,display_cx,display_cy;
+    uint8_t chr[8192],pal[32],oam[256],ctrl;
+} RenderState;
+static uint32_t cycle_options(void) {
+    return (uint32_t)(s_enabled | s_room_edges<<1 | s_full_speed<<2 | s_enemies<<3 | s_aspect<<8);
+}
+int kirby_widescreen_cycle_save(uint8_t *buf,int cap) {
+    if(!s_enabled)return 0;if(cap<(int)sizeof(RenderState))return -1;
+    RenderState state={0};state.version=1;state.options=cycle_options();state.valid=(uint32_t)s_snapshot_valid;
+    state.cx=s_cx;state.cy=s_cy;state.display_cx=s_display_cx;state.display_cy=s_display_cy;
+    memcpy(state.chr,s_chr,sizeof s_chr);memcpy(state.pal,s_pal,sizeof s_pal);
+    memcpy(state.oam,s_oam,sizeof s_oam);state.ctrl=s_ctrl;memcpy(buf,&state,sizeof state);return sizeof state;
+}
+int kirby_widescreen_cycle_validate(const uint8_t *buf,int len) {
+    if(!len)return !s_enabled;if(len!=(int)sizeof(RenderState))return 0;
+    RenderState state;memcpy(&state,buf,sizeof state);
+    return state.version==1 && state.options==cycle_options() && state.valid<=1;
+}
+int kirby_widescreen_cycle_load(const uint8_t *buf,int len) {
+    if(!kirby_widescreen_cycle_validate(buf,len))return 0;
+    if(!len){s_snapshot_valid=0;return 1;}
+    RenderState state;memcpy(&state,buf,sizeof state);
+    s_cx=state.cx;s_cy=state.cy;s_display_cx=state.display_cx;s_display_cy=state.display_cy;
+    s_snapshot_valid=(int)state.valid;memcpy(s_chr,state.chr,sizeof s_chr);
+    memcpy(s_pal,state.pal,sizeof s_pal);memcpy(s_oam,state.oam,sizeof s_oam);s_ctrl=state.ctrl;return 1;
+}
+#endif
 int kirby_widescreen_arg(const char *key, const char *value) {
     if (!strcmp(key,"--widescreen-camera") && value) {
         if (strcmp(value,"edges") && strcmp(value,"centered"))

@@ -1,119 +1,113 @@
-<#
-make_release.ps1 -- build the Windows release zip for KirbysAdventureNESRecomp.
-
-Ships ONE windows zip (never a bare exe -- the exe needs SDL2.dll and the
-launcher assets):
-
-  KirbysAdventureRecomp-windows-x64.zip
-      KirbysAdventureRecomp.exe + SDL2.dll + assets/ + mods/ + README.txt + WIDESCREEN.md
-
-Builds build_release\ via build_all.bat when present, otherwise with a clean
-Release CMake/Ninja configuration, then stages and zips. The zip lands in
-release\ (gitignored) and never contains debug.ini, config.ini, a ROM, saves,
-or logs.
-
-Publish AFTER smoke-testing the zip from a scratch directory:
-
-  gh release create vX.Y.Z release\KirbysAdventureRecomp-windows-x64.zip `
-      --title "vX.Y.Z -- <headline>" --notes-file RELEASE_NOTES.md
-
-Usage: powershell -File tools\make_release.ps1 [-SkipBuild]
+<# Create a local USA/NTSC cycle preview zip. No publishing.
+   powershell -File tools\make_release.ps1 -Rom "F:\ROMs\Kirby's Adventure.nes"
+   powershell -File tools\make_release.ps1 -SkipBuild
 #>
-param(
-  [switch]$SkipBuild
-)
+param([string]$Rom, [switch]$SkipBuild)
 $ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent $PSScriptRoot
-$bin  = Join-Path $root 'build_release'
-$out  = Join-Path $root 'release'
-New-Item -ItemType Directory -Force $out | Out-Null
-
-if (-not $SkipBuild) {
-  $buildAll = Join-Path $root 'build_all.bat'
-  if (Test-Path $buildAll) {
-    & cmd /c $buildAll
-    if ($LASTEXITCODE -ne 0) { throw "build_all.bat failed ($LASTEXITCODE)" }
-  } else {
-    $ninja = (Get-Command ninja -ErrorAction Stop).Source
-    $cmake = Join-Path (Split-Path -Parent $ninja) 'cmake.exe'
-    if (-not (Test-Path $cmake)) {
-      $cmake = (Get-Command cmake -ErrorAction Stop).Source
+$root = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
+$build = Join-Path $root 'build-cycle'
+$bin = Join-Path $build 'Release'
+$out = Join-Path $root 'release'
+$cachePath = Join-Path $build 'CMakeCache.txt'
+$cache = if (Test-Path -LiteralPath $cachePath) { Get-Content -LiteralPath $cachePath -Raw } else { '' }
+function Get-CacheValue([string]$Name) {
+    $match = [regex]::Match($cache, '(?m)^' + [regex]::Escape($Name) + ':[^=]+=(.*)\r?$')
+    if ($match.Success) { return $match.Groups[1].Value.TrimEnd("`r") }
+    return ''
+}
+function Invoke-HiddenBuild([string]$Executable, [string[]]$ToolArguments) {
+    $quoted = foreach ($value in $ToolArguments) {
+        $escaped = [regex]::Replace($value, '(\\*)"', '$1$1\"')
+        $escaped = [regex]::Replace($escaped, '(\\+)$', '$1$1')
+        '"' + $escaped + '"'
     }
-    & $cmake -S $root -B $bin -G Ninja -DCMAKE_BUILD_TYPE=Release
-    if ($LASTEXITCODE -ne 0) { throw "CMake configure failed ($LASTEXITCODE)" }
-    & $cmake --build $bin --parallel
-    if ($LASTEXITCODE -ne 0) { throw "CMake build failed ($LASTEXITCODE)" }
-  }
+    $info = New-Object Diagnostics.ProcessStartInfo
+    $info.FileName = $Executable
+    $info.Arguments = $quoted -join ' '
+    $info.WorkingDirectory = $root
+    $info.UseShellExecute = $false
+    $info.CreateNoWindow = $true
+    $info.WindowStyle = [Diagnostics.ProcessWindowStyle]::Hidden
+    $info.RedirectStandardOutput = $true
+    $info.RedirectStandardError = $true
+    $process = New-Object Diagnostics.Process
+    $process.StartInfo = $info
+    try {
+        $null = $process.Start()
+        $stdout = $process.StandardOutput.ReadToEndAsync()
+        $stderr = $process.StandardError.ReadToEndAsync()
+        $process.WaitForExit()
+        Write-Output $stdout.GetAwaiter().GetResult()
+        Write-Output $stderr.GetAwaiter().GetResult()
+        if ($process.ExitCode -ne 0) { throw "$Executable failed ($($process.ExitCode))" }
+    } finally { $process.Dispose() }
 }
-
-$exe = Join-Path $bin 'KirbysAdventureRecomp.exe'
-if (-not (Test-Path $exe)) { throw "missing $exe -- build the game first (build_all.bat, or cmake --build build_release)" }
-$sdl = Join-Path $bin 'SDL2.dll'
-if (-not (Test-Path $sdl)) { throw "missing $sdl -- the release cannot run without SDL2" }
-$assets = Join-Path $bin 'assets'
-if (-not (Test-Path $assets)) { throw "missing $assets -- the launcher UI assets were not staged by the build" }
-$mods = Join-Path $root 'mods/preloaded'
-if (-not (Test-Path -LiteralPath (Join-Path $mods 'packages/kirbys-adventure.enhancement.widescreen/1.0.0/manifest.toml'))) {
-  throw 'missing the experimental widescreen mod manifest'
+if (-not $SkipBuild) {
+    if (-not $Rom) { $Rom = Get-CacheValue 'NESRECOMP_ROM' }
+    if (-not $Rom) { $Rom = Join-Path $root "Kirby's Adventure # NES.NES" }
+    if (-not (Test-Path -LiteralPath $Rom -PathType Leaf)) { throw 'Missing USA ROM; supply -Rom.' }
+    $Rom = (Resolve-Path -LiteralPath $Rom).Path
+    $cmake = 'C:\Program Files\CMake\bin\cmake.exe'
+    if (-not (Test-Path -LiteralPath $cmake)) { $cmake = (Get-Command cmake.exe -ErrorAction Stop).Source }
+    Invoke-HiddenBuild $cmake @('-S', $root, '-B', $build, '-DNESRECOMP_BACKEND=cycle', "-DNESRECOMP_ROM=$Rom")
+    Invoke-HiddenBuild $cmake @('--build', $build, '--config', 'Release')
+    $cache = Get-Content -LiteralPath $cachePath -Raw
 }
+if ((Get-CacheValue 'NESRECOMP_BACKEND') -ne 'cycle') { throw 'Refusing to package a legacy build.' }
+foreach ($dependency in 'KirbysAdventureRecomp.exe', 'SDL2.dll', 'assets', 'mods\packages') {
+    if (-not (Test-Path -LiteralPath (Join-Path $bin $dependency))) { throw "Missing release dependency: $dependency" }
+}
+$packages = Join-Path $bin 'mods\packages'
+$manifests = @(Get-ChildItem -LiteralPath $packages -Filter manifest.toml -Recurse -File)
+if ($manifests.Count -ne 1) { throw 'Expected only the experimental widescreen package.' }
+$manifest = Get-Content -LiteralPath $manifests[0].FullName -Raw
+if ($manifest -notmatch '(?m)^rom_crc32\s*=\s*"d7794afc"\s*$') { throw 'Package must target Kirby USA.' }
+New-Item -ItemType Directory -Force -Path $out | Out-Null
+$stage = Join-Path $out ('stage-' + [guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory -Path $stage | Out-Null
+try {
+    foreach ($file in 'KirbysAdventureRecomp.exe', 'SDL2.dll') {
+        Copy-Item -LiteralPath (Join-Path $bin $file) -Destination $stage
+    }
+    Copy-Item -LiteralPath (Join-Path $bin 'assets') -Recurse -Destination (Join-Path $stage 'assets')
+    New-Item -ItemType Directory -Path (Join-Path $stage 'mods') | Out-Null
+    Copy-Item -LiteralPath $packages -Recurse -Destination (Join-Path $stage 'mods\packages')
+    foreach ($doc in 'WIDESCREEN.md', 'CYCLE-MIGRATION.md', 'RELEASE_NOTES.md', 'LICENSE') {
+        Copy-Item -LiteralPath (Join-Path $root $doc) -Destination $stage
+    }
+    $readme = @'
+Kirby's Adventure - USA/NTSC cycle preview
 
-$readme = @'
-Kirby's Adventure - Static Recompilation
-================================
+No ROM is included. Choose your matching USA ROM on first launch.
+Headerless PRG+CHR CRC32: d7794afc.
 
-A native PC build of Kirby's Adventure, produced by statically recompiling the NES
-ROM's 6502 code to C with the NESRecomp framework (github.com/mstan/nesrecomp).
+Arrow keys: D-pad. Z: A. X: B. Enter: Start. Backslash: Select.
+Escape: menu/settings. Hold Tab: fast-forward. F8/F9: save/load cycle state.
+F11: fullscreen. F12: screenshot. Gamepads and remapping are supported.
+Existing raw 8 KiB battery saves remain usable through the launcher's SAVE
+import. Legacy binary save states use a different format; carry progress
+with battery saves. --no-save disables battery loading and persistence.
 
-No ROM is included. On first launch, select your legally-obtained Kirby's Adventure
-ROM. The path is remembered for future launches.
-
-Controls: arrow keys = D-Pad, Z = A, X = B, Enter = Start, \ = Select.
-Hold Tab for turbo. F1-F12 load save-state slots 1-12; Shift+F1-F12 save to
-those slots. F11 / Alt+Enter toggles fullscreen. Gamepads are supported;
-bindings are configurable in keybinds.ini, which is generated on first launch.
-
-Widescreen is optional and experimental. Enable Widescreen (Experimental) in
-Mods and choose Fit, 16:9, 21:9, or 32:9. Enemy activation can preserve the
-original 4:3 spawning or load and move enemies throughout the wide view.
-See WIDESCREEN.md for current limitations. Widescreen defaults to disabled.
+Widescreen (Experimental) starts disabled in Mods. It offers Fit, 16:9, 21:9
+and 32:9, room-edge camera placement, original or viewport enemy activation,
+and original slowdown or Full speed. Read WIDESCREEN.md for the existing
+respawn and actor-capacity limits. This remains a development preview;
+short regressions and playtests do not cover every stage, boss or minigame.
 '@
-
-$stage = [IO.Path]::GetFullPath((Join-Path $out 'stage'))
-$releaseRoot = [IO.Path]::GetFullPath($out) + [IO.Path]::DirectorySeparatorChar
-if (-not $stage.StartsWith($releaseRoot, [StringComparison]::OrdinalIgnoreCase)) {
-  throw "staging path escaped the release directory: $stage"
+    [IO.File]::WriteAllText((Join-Path $stage 'README.txt'), $readme, [Text.Encoding]::UTF8)
+    $forbidden = @(Get-ChildItem -LiteralPath $stage -File -Recurse | Where-Object {
+        $_.Extension -in '.nes', '.srm', '.sav', '.state', '.cycstate', '.log' -or
+        $_.Name -in 'config.ini', 'keybinds.ini', 'debug.ini', 'rom.cfg', 'state.toml'
+    })
+    if ($forbidden.Count) { throw 'Player/debug data found in staging.' }
+    $zip = Join-Path $out 'KirbysAdventureRecomp-USA-NTSC-cycle-preview-windows-x64.zip'
+    if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip }
+    Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip
+    Write-Host "Created local preview: $zip"
+    Write-Host "SHA256: $((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash)"
+} finally {
+    $stageAbsolute = [IO.Path]::GetFullPath($stage)
+    $outPrefix = [IO.Path]::GetFullPath($out).TrimEnd('\') + '\'
+    if (-not $stageAbsolute.StartsWith($outPrefix, [StringComparison]::OrdinalIgnoreCase)) { throw "Refusing cleanup outside release directory: $stageAbsolute" }
+    Remove-Item -LiteralPath $stageAbsolute -Recurse -Force
 }
-if (Test-Path -LiteralPath $stage) {
-  if ((Get-Item -LiteralPath $stage).Attributes -band [IO.FileAttributes]::ReparsePoint) {
-    throw "refusing to remove a linked staging directory: $stage"
-  }
-  Remove-Item -LiteralPath $stage -Recurse -Force
-}
-New-Item -ItemType Directory -Force $stage | Out-Null
-
-Copy-Item $exe $stage
-Copy-Item $sdl $stage
-# Generate fresh default bindings on first launch; never ship player settings.
-Copy-Item -Recurse $assets (Join-Path $stage 'assets')
-# Ship the source package, never a player's mods/state.toml selection.
-Copy-Item -LiteralPath $mods -Recurse -Destination (Join-Path $stage 'mods')
-Copy-Item -LiteralPath (Join-Path $root 'WIDESCREEN.md') -Destination $stage
-Copy-Item -LiteralPath (Join-Path $root 'RELEASE_NOTES.md') -Destination $stage
-Copy-Item -LiteralPath (Join-Path $root 'LICENSE') -Destination $stage
-
-$readme | Out-File -Encoding ascii (Join-Path $stage 'README.txt')
-
-# Belt-and-braces: never ship debug/dev artifacts, a ROM, saves, or logs.
-foreach ($banned in 'debug.ini', 'config.ini', 'rom.cfg', 'dispatch_misses.log') {
-  $p = Join-Path $stage $banned
-  if (Test-Path $p) { Remove-Item $p }
-}
-Get-ChildItem $stage -Recurse -Include '*.nes','*.NES','*.srm','*.sav' -ErrorAction SilentlyContinue | Remove-Item -Force
-
-$zip = Join-Path $out 'KirbysAdventureRecomp-windows-x64.zip'
-if (Test-Path $zip) { Remove-Item $zip }
-Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip
-Remove-Item -LiteralPath $stage -Recurse -Force
-$hash = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant()
-Write-Host "staged $zip"
-Write-Host "sha256 $hash"

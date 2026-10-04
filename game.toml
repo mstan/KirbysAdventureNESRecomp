@@ -13,6 +13,7 @@
 # (the fallback self-disables when it is off — see _wt-multitier PHASE1 handoff).
 
 [game]
+cycle_accurate = false
 output_prefix = "kirbys-adventure"
 push_all_jsr = true
 

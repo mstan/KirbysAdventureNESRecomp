@@ -1,7 +1,12 @@
 #include "kirby_ws_actors.h"
 #include "kirby_widescreen.h"
+#ifdef KIRBY_CYCLE
+#include "cycle_bridge.h"
+#define nes_mod_register_function_entry_plugin kirby_cycle_register_hook
+#else
 #include "nes_runtime.h"
 #include "mapper.h"
+#endif
 #include "mod_runtime.h"
 #include "mod_function_hooks.h"
 #include "mod_savestate.h"
@@ -20,15 +25,23 @@ typedef struct {
     Sprite sprite[MAX_SPRITES];
     uint8_t owned[64], oam[256];
 } Packet;
-static struct {
+typedef struct {
     uint32_t version;
     Packet page[2], front;
+#ifdef KIRBY_CYCLE
+    Packet display;
+    uint32_t options, ready;
+    uint64_t updates;
+#endif
     uint64_t captured, extended, spawn_scans;
-} s;
+} ActorsState;
+static ActorsState s;
 static int s_enabled, s_early=1, s_frame_ready, s_busy;
 static int s_full_speed, s_update_busy, s_update_unclocked;
+#ifndef KIRBY_CYCLE
 extern uint16_t g_rts_target;
 extern int g_recomp_stack_top;
+#endif
 
 static int sr(int a) { return g_sram[a-0x6000]; }
 static int word(int a) { return g_ram[a]|(g_ram[a+1]<<8); }
@@ -39,6 +52,13 @@ static uint8_t peek(uint16_t a) {
 }
 static int field(void) { return g_ram[0x51e]==1 && sr(0x6600)==1 && sr(0x67ed)>0 && sr(0x67ed)<=128; }
 static int update_actors(uint16_t addr) {
+#ifdef KIRBY_CYCLE
+    (void)addr;
+    uint8_t sp=(uint8_t)(g_cpu.S+1);
+    uint16_t caller=(uint16_t)(g_ram[0x100+sp]|g_ram[0x100+(uint8_t)(sp+1)]<<8);
+    if(field() && caller==0xe4a1)s.updates++;
+    return 0;
+#else
     if (!s_full_speed || s_update_busy || !field()) return 0;
     uint8_t sp=(uint8_t)(g_cpu.S+1);
     uint16_t caller=(uint16_t)(g_ram[0x100+sp] |
@@ -59,6 +79,7 @@ static int update_actors(uint16_t addr) {
     if (s_update_unclocked) runtime_end_unclocked();
     s_update_busy=s_update_unclocked=0;
     return 1;
+#endif
 }
 static int clock_frame_wait(uint16_t addr) {
     (void)addr;
@@ -66,21 +87,33 @@ static int clock_frame_wait(uint16_t addr) {
      * the remainder of that pass normal time, so its NMI can actually arrive.
      * Do not re-enter unclocked mode after the wait: a load there may unwind
      * the native wrapper stack, and snapshots must have balanced clocks. */
+#ifndef KIRBY_CYCLE
     if (s_update_busy && s_update_unclocked) {
         runtime_end_unclocked();
         s_update_unclocked=0;
     }
+#endif
     return 0;
 }
 void kirby_ws_actors_full_speed(int enabled) {
     s_full_speed=enabled!=0;
+#ifdef KIRBY_CYCLE
+    /* Extra blank-line CPU time retains clocked guest execution and explicit
+     * waits, avoiding the legacy unclocked actor wrapper's startup hazard. */
+    cyc_set_extra_scanlines(s_full_speed?256u:0u);
+    nes_mod_set_function_hook_enabled("kirby.wide.full-speed",s_enabled);
+#else
     nes_mod_set_function_hook_enabled("kirby.wide.full-speed",s_full_speed);
+#endif
     nes_mod_set_function_hook_enabled("kirby.wide.frame-wait",s_full_speed);
 }
 static void rts(void) {
+#ifndef KIRBY_CYCLE
     uint8_t lo=g_ram[0x100+(uint8_t)++g_cpu.S];
     uint8_t hi=g_ram[0x100+(uint8_t)++g_cpu.S];
     g_rts_target=(uint16_t)(lo|(hi<<8));
+#endif
+    /* A handled cycle entry synthesizes its RTS in cyc_hooks.c. */
 }
 static int clear_packet(uint16_t addr) {
     (void)addr;
@@ -183,6 +216,9 @@ static int retain(uint16_t addr) {
 static int preload(uint16_t addr) {
     (void)addr;
     if (!s_early || s_busy || !field() || g_render_width<=256 || (sr(0x603d)&7)) return 0;
+#ifdef KIRBY_CYCLE
+    s_busy=1;s.spawn_scans+=kirby_cycle_preload();s_busy=0;return 0;
+#else
     /* Original $E945 scans one 16-pixel column and initializes authored
      * residents through $E9BB/$CBA2. Preserve scratch/CPU/mapper/timing, while
      * retaining the actual actor allocation and room spawn bookkeeping. */
@@ -216,6 +252,7 @@ static int preload(uint16_t addr) {
     g_cpu=cpu; g_bail_active=bail; g_recomp_stack_top=top; g_rts_target=old_rts;
     s_busy=0;
     return 0;
+#endif
 }
 static int suppress(int slot,int x,int y,void *user) {
     (void)x; (void)y; (void)user;
@@ -245,7 +282,11 @@ void kirby_ws_actors_post_nmi(int cx,int cy) {
     s_frame_ready=s_enabled && field() && g_render_width>256;
     if (!s_frame_ready) return;
     /* $C3A2 contains 3,2: DMA presents the page finished before INC $603D. */
+#ifdef KIRBY_CYCLE
+    s.front=s.display;
+#else
     s.front=s.page[(sr(0x603d)^1)&1];
+#endif
     /* Preserve raw OAM emitted by uncommon game routines, retaining its
      * original priority among the complete captured metasprites. */
     for (int slot=0;slot<64 && s.front.count<MAX_SPRITES;slot++) {
@@ -257,6 +298,14 @@ void kirby_ws_actors_post_nmi(int cx,int cy) {
     }
     qsort(s.front.sprite,s.front.count,sizeof(Sprite),sprite_order);
 }
+#ifdef KIRBY_CYCLE
+void kirby_ws_actors_cycle_latch(void) {
+    /* Before NMI increments the alternating page index and uploads its DMA. */
+    if(s_enabled && field())s.display=s.page[sr(0x603d)&1];
+    else memset(&s.display,0,sizeof s.display);
+}
+uint64_t kirby_ws_actors_cycle_updates(void) { return s.updates; }
+#endif
 void kirby_ws_actors_draw(uint32_t *out,int width,int x0,int cx,int cy,
                           const uint8_t *chr,const uint8_t *pal,const uint8_t *opaque) {
     if (!s_frame_ready) return;
@@ -291,9 +340,35 @@ int kirby_ws_actors_debug(const char *cmd,int id) {
 }
 static int save(uint8_t *data,int cap) {
     if (cap<(int)sizeof s) return -1;
+#ifdef KIRBY_CYCLE
+    if(!s_enabled)return 0;
+    s.version=3;s.options=(s_enabled?1u:0u)|(s_early?2u:0u)|(s_full_speed?4u:0u);
+    s.ready=(uint32_t)s_frame_ready;memcpy(data,&s,sizeof s);return sizeof s;
+#else
     s.version=2; memcpy(data,&s,sizeof s); return sizeof s;
+#endif
 }
+#ifdef KIRBY_CYCLE
+int kirby_ws_actors_cycle_validate(const uint8_t *data,int len) {
+    if(!len)return !s_enabled;
+    if(len!=(int)sizeof s)return 0;
+    ActorsState state;memcpy(&state,data,sizeof state);
+    unsigned options=(s_enabled?1u:0u)|(s_early?2u:0u)|(s_full_speed?4u:0u);
+    if(state.version!=3 || state.options!=options || state.ready>1)return 0;
+    const Packet *packets[]={&state.page[0],&state.page[1],&state.front,&state.display};
+    for(unsigned p=0;p<4;p++) {
+        if(packets[p]->count>MAX_SPRITES)return 0;
+        for(unsigned slot=0;slot<64;slot++)if(packets[p]->owned[slot]>1)return 0;
+    }
+    return 1;
+}
+#endif
 static int load(const uint8_t *data,int len) {
+#ifdef KIRBY_CYCLE
+    if(!kirby_ws_actors_cycle_validate(data,len))return 0;
+    if(len)memcpy(&s,data,sizeof s);else memset(&s,0,sizeof s);
+    s_frame_ready=(int)s.ready;s_busy=s_update_busy=s_update_unclocked=0;return 1;
+#else
     /* Frame callbacks never execute during an unclocked pass. A successful
      * load from a clocked script wait discards the old native wrapper stack. */
     if (!len) { memset(&s,0,sizeof s); s.version=2; s_frame_ready=0; s_update_busy=s_update_unclocked=0; kirby_widescreen_post_nmi(); return 1; }
@@ -309,6 +384,7 @@ static int load(const uint8_t *data,int len) {
     s_update_busy=s_update_unclocked=0;
     kirby_widescreen_post_nmi();
     return 1;
+#endif
 }
 NES_MOD_CONSTRUCTOR(register_kirby_actors) {
     if (!nes_mod_register_function_entry_plugin("kirby.wide.clear",0xde03,clear_packet) ||
@@ -325,4 +401,8 @@ NES_MOD_CONSTRUCTOR(register_kirby_actors) {
         !nes_mod_register_function_entry_plugin("kirby.wide.frame-wait",0xc067,clock_frame_wait) ||
         !nes_mod_register_savestate_hook("kirby.wide.actors",save,load))
         fprintf(stderr,"[Widescreen] Failed to register Kirby actor hooks\n");
+#ifdef KIRBY_CYCLE
+    if(!nes_mod_register_savestate_validator("kirby.wide.actors",kirby_ws_actors_cycle_validate))
+        fprintf(stderr,"[Widescreen] Failed to register Kirby actor state validator\n");
+#endif
 }
