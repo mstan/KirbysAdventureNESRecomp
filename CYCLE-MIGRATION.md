@@ -82,7 +82,9 @@ The probe disables battery loading/persistence and never opens a game window.
 
 These checks cover a short first-stage route, not every level, boss,
 minigame or alternate field mode. See WIDESCREEN.md for existing feature
-limits. Owner playtest and umbrella integration remain pending on this branch.
+limits. The owner briefly played both stock and adaptive widescreen cycle previews on
+2026-10-04 and reported “Both pass.” Umbrella integration remains pending;
+this branch has not been merged or released.
 
 `tools/make_release.ps1` builds/stages a local USA/NTSC cycle archive under
 `release/`. It includes built launcher assets and the disabled experimental
