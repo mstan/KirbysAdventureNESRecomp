@@ -2,11 +2,12 @@
    powershell -File tools\make_release.ps1 -Rom "F:\ROMs\Kirby's Adventure.nes"
    powershell -File tools\make_release.ps1 -SkipBuild
 #>
-param([string]$Rom, [switch]$SkipBuild)
+param([string]$Rom, [switch]$SkipBuild, [string]$BuildDir='build-cycle',
+      [string]$ArchiveName='KirbysAdventureRecomp-USA-NTSC-cycle-preview-windows-x64.zip')
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
-$build = Join-Path $root 'build-cycle'
-$bin = Join-Path $build 'Release'
+$build = if ([IO.Path]::IsPathRooted($BuildDir)) { $BuildDir } else { Join-Path $root $BuildDir }
+$bin = if (Test-Path -LiteralPath (Join-Path $build 'Release/KirbysAdventureRecomp.exe')) { Join-Path $build 'Release' } else { $build }
 $out = Join-Path $root 'release'
 $cachePath = Join-Path $build 'CMakeCache.txt'
 $cache = if (Test-Path -LiteralPath $cachePath) { Get-Content -LiteralPath $cachePath -Raw } else { '' }
@@ -54,6 +55,8 @@ if (-not $SkipBuild) {
     $cache = Get-Content -LiteralPath $cachePath -Raw
 }
 if ((Get-CacheValue 'NESRECOMP_BACKEND') -ne 'cycle') { throw 'Refusing to package a legacy build.' }
+if ((Get-CacheValue 'NESRECOMP_ENABLE_TRACE') -ne 'OFF') { throw 'Refusing to package a diagnostic build.' }
+if ([IO.Path]::GetFileName($ArchiveName) -ne $ArchiveName) { throw 'ArchiveName must be a filename.' }
 foreach ($dependency in 'KirbysAdventureRecomp.exe', 'SDL2.dll', 'assets', 'mods\packages') {
     if (-not (Test-Path -LiteralPath (Join-Path $bin $dependency))) { throw "Missing release dependency: $dependency" }
 }
@@ -91,8 +94,9 @@ with battery saves. --no-save disables battery loading and persistence.
 Widescreen (Experimental) starts disabled in Mods. It offers Fit, 16:9, 21:9
 and 32:9, room-edge camera placement, original or viewport enemy activation,
 and original slowdown or Full speed. Read WIDESCREEN.md for the existing
-respawn and actor-capacity limits. This remains a development preview;
-short regressions and playtests do not cover every stage, boss or minigame.
+respawn and actor-capacity limits. This remains a development preview. Assisted
+stage entries and boss encounters pass; full traversal, victories and minigames
+require further qualification.
 '@
     [IO.File]::WriteAllText((Join-Path $stage 'README.txt'), $readme, [Text.Encoding]::UTF8)
     $forbidden = @(Get-ChildItem -LiteralPath $stage -File -Recurse | Where-Object {
@@ -100,7 +104,7 @@ short regressions and playtests do not cover every stage, boss or minigame.
         $_.Name -in 'config.ini', 'keybinds.ini', 'debug.ini', 'rom.cfg', 'state.toml'
     })
     if ($forbidden.Count) { throw 'Player/debug data found in staging.' }
-    $zip = Join-Path $out 'KirbysAdventureRecomp-USA-NTSC-cycle-preview-windows-x64.zip'
+    $zip = Join-Path $out $ArchiveName
     if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip }
     Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip
     Write-Host "Created local preview: $zip"
