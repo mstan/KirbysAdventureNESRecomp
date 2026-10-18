@@ -16,10 +16,20 @@ set_property(CACHE NESRECOMP_BACKEND PROPERTY STRINGS cycle legacy)
 if(NESRECOMP_BACKEND STREQUAL "cycle")
     set(NESRECOMP_ROM "" CACHE FILEPATH "Original Kirby USA ROM, not distributed")
     set(NESRECOMP_HOST_COMPILER "" CACHE FILEPATH "Optional prebuilt compiler")
+    find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
+    set(_kirby_ram_view "${CMAKE_CURRENT_BINARY_DIR}/kirby-ram-view.txt")
+    execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/prepare_ram_view.py"
+        --rom "${NESRECOMP_ROM}" --out "${_kirby_ram_view}" RESULT_VARIABLE _kirby_view_result)
+    if(NOT _kirby_view_result EQUAL 0)
+        message(FATAL_ERROR "Could not prepare Kirby USA's guarded RAM-code view")
+    endif()
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/tools/prepare_ram_view.py" "${NESRECOMP_ROM}")
     include("${NESRECOMP_ROOT}/runner/cyc/project.cmake")
     nesrecomp_add_cycle_game(KirbysAdventureRecomp
         ROM "${NESRECOMP_ROM}" GAME_CONFIG "${CMAKE_CURRENT_SOURCE_DIR}/game-cycle.toml"
         RECOMPILER "${NESRECOMP_HOST_COMPILER}" SEED_FILE "${CMAKE_CURRENT_SOURCE_DIR}/cyc_seeds.txt"
+        CAPTURE_FILE "${_kirby_ram_view}"
         MODS GAME_ID "kirbys-adventure-usa" PLAYERS 1 REGION NTSC
         BOXART "${CMAKE_CURRENT_SOURCE_DIR}/boxart.tga"
         HOST_EXTRAS cycle_extras.c cycle_bridge.c kirby_widescreen.c kirby_ws_actors.c
