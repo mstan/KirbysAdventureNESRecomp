@@ -89,3 +89,21 @@ this branch has not been merged or released.
 `tools/make_release.ps1` builds/stages a local USA/NTSC cycle archive under
 `release/`. It includes built launcher assets and the disabled experimental
 mod, excludes ROMs/settings/progress, and never publishes releases.
+
+
+The October 2026 coverage pass also exercises seven world hubs, 24 carryable
+abilities, all 39 regular stage entries and all seven world-boss encounters.
+Stage and boss entries select authored hub doors and let the original ROM
+establish checkpoints, boss context, room data and actors. Whispy's route
+descends through the tree's original gaps. These assisted encounters do not
+establish boss victories or a complete playthrough; Sleep acquisition,
+minigames and later ending sequences remain outside this set.
+
+The 39 stage entries, seven boss encounters and one additional upper-tree
+approach match native/interpreter hashes, screenshots and complete states.
+After adding 9,463 observed ROM instruction starts, all 47 routes replay
+exactly against their earlier native and interpreter results on engine
+`0498965` (based on `2b4fcdb`). The earlier hub/ability set contributed another
+4,115 starts. The USA-only build also derives its guarded 12-byte RAM IRQ
+thunk from the supplied ROM, with live operands; no copied ROM bytes are
+stored in the repository.
