@@ -5,6 +5,7 @@ are disabled and all native processes are hidden on Windows.
 """
 import argparse
 import csv
+import os
 from pathlib import Path
 import subprocess
 import wave
@@ -31,6 +32,7 @@ def main():
             result = subprocess.run([str(exe), str(rom), '--no-save', *map(str, options)],
                                     cwd=out, stdout=log, stderr=subprocess.STDOUT,
                                     startupinfo=startup,
+                                    env=dict(os.environ,SDL_AUDIODRIVER='dummy',LNG_TEST_HIDDEN='1'),
                                     creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
                                     timeout=300)
         if result.returncode:
