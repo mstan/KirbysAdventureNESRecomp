@@ -72,6 +72,9 @@ try {
     foreach ($file in 'KirbysAdventureRecomp.exe', 'SDL2.dll') {
         Copy-Item -LiteralPath (Join-Path $bin $file) -Destination $stage
     }
+    foreach ($dll in 'msvcp140.dll','vcruntime140.dll','vcruntime140_1.dll') {
+        Copy-Item -LiteralPath (Join-Path $bin $dll) -Destination $stage
+    }
     Copy-Item -LiteralPath (Join-Path $bin 'assets') -Recurse -Destination (Join-Path $stage 'assets')
     New-Item -ItemType Directory -Path (Join-Path $stage 'mods') | Out-Null
     Copy-Item -LiteralPath $packages -Recurse -Destination (Join-Path $stage 'mods\packages')
