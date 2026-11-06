@@ -78,7 +78,7 @@ try {
     Copy-Item -LiteralPath (Join-Path $bin 'assets') -Recurse -Destination (Join-Path $stage 'assets')
     New-Item -ItemType Directory -Path (Join-Path $stage 'mods') | Out-Null
     Copy-Item -LiteralPath $packages -Recurse -Destination (Join-Path $stage 'mods\packages')
-    foreach ($doc in 'WIDESCREEN.md', 'CYCLE-MIGRATION.md', 'RELEASE_NOTES.md', 'LICENSE') {
+    foreach ($doc in 'WIDESCREEN.md', 'CYCLE-MIGRATION.md', 'RELEASE_NOTES.md', 'LICENSE', 'PERMISSIONS.md') {
         Copy-Item -LiteralPath (Join-Path $root $doc) -Destination $stage
     }
     $readme = @'
