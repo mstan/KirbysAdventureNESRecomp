@@ -37,8 +37,8 @@ debug.ini
 *.mlbl
 *.cht
 
-# NOTE: generated/ is intentionally COMMITTED for reproducibility — it lets the
-# project build without the ROM (the recompiler output is the deliverable).
+# Recompiler output is never committed; builds generate it in the build tree.
+/generated/
 
 build_ui/
 

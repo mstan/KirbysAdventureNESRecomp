@@ -1,5 +1,2 @@
-# Recompiler output is text on every platform. Keep regeneration diffs useful
-# when Windows stdio emits CRLF and the committed source was generated on Linux.
-generated/** text eol=lf
 kirbys-adventure_auto_entries.csv text eol=lf
 kirbys-adventure_finder_audit.csv text eol=lf

@@ -1,7 +1,7 @@
 # Kirby's Adventure USA/NTSC cycle preview (unreleased)
 
-The cycle CPU is now the default backend. The explicit legacy backend remains
-available. Supply your matching USA ROM, headerless PRG+CHR CRC32 `D7794AFC`.
+The cycle CPU is now the default backend; the legacy backend was removed.
+Supply your matching USA ROM, headerless PRG+CHR CRC32 `D7794AFC`.
 No ROM is included.
 
 Widescreen (Experimental) remains disabled by default. Its cycle port

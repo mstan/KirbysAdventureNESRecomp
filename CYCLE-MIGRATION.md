@@ -2,9 +2,8 @@
 
 The default CMake backend is `cycle`, targeting Kirby's Adventure USA/NTSC,
 headerless PRG+CHR CRC32 `D7794AFC`. Supply the ROM with `NESRECOMP_ROM`;
-native cycle code is generated during the build. The explicit
-`NESRECOMP_BACKEND=legacy` option retains the older function-level backend
-and its checked-in generated sources.
+native cycle code is generated during the build. The older function-level
+(legacy) backend and its checked-in generated sources were removed.
 
 ```powershell
 cmake -S . -B build-cycle -G "Visual Studio 17 2022" -A x64 -DNESRECOMP_ROM="F:/ROMs/Kirby's Adventure.nes"

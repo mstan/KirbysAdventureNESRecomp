@@ -11,7 +11,8 @@
 
 A native build of *Kirby's Adventure* (NES, MMC3 / mapper 4) produced by the
 [nesrecomp](https://github.com/mstan/nesrecomp) static 6502→C recompiler. This
-repo holds only the per-game inputs and the recompiler's generated output; the
+repo holds only the per-game inputs (generated code is never committed; the
+build generates it from your ROM); the
 shared recompiler/runner framework and launcher are consumed from the pinned
 `nesrecomp/` and `recomp-ui/` submodules.
 
@@ -43,7 +44,6 @@ broader level validation remain. See [WIDESCREEN.md](WIDESCREEN.md).
 | `setup.bat` / `setup.sh` | ✅ | Initialize the pinned framework and launcher submodules |
 | `game-cycle.toml`, `cyc_seeds.txt` | ✅ | Verified cycle hook sites and native coverage seeds |
 | `cycle_bridge.c`, `cycle_extras.c` | ✅ | Cycle adapter, isolated loader and presentation/save hooks |
-| `generated/` | ✅ | Recompiler output (`*_full.c`, `*_dispatch.c`, `*_coverage.txt`) — committed for reproducibility |
 | `*_auto_entries.csv`, `*_finder_audit.csv` | ✅ | Function-finder audit output |
 | `Kirby's Adventure # NES.NES`, `banks/`, `ghidra/` | ❌ ignored | Copyrighted ROM data and RE workspace — supply locally |
 | `build_debug/`, `*.log`, saves | ❌ ignored | Build/run artifacts |
@@ -69,20 +69,14 @@ The default backend is now the cycle CPU, including interpreter fallback for
 code absent from native coverage. Widescreen, spawning, door stars, room-edge
 camera placement and full-speed gameplay have cycle ports. See
 [CYCLE-MIGRATION.md](CYCLE-MIGRATION.md) for checks and progress migration.
-Use `-DNESRECOMP_BACKEND=legacy` in a separate build directory to explicitly
-retain the earlier function-level backend and checked-in generated sources.
+The earlier function-level (legacy) backend is no longer built: it compiled
+checked-in generated sources, and generated code is never committed.
 
 The launcher provides ROM selection and verification, display/audio settings,
 Player 1 input configuration, SRAM import/clear, and the option to skip the
 launcher on later boots. Pass `--launcher` to force it open again.
 
 Cycle generation runs during the CMake build from the supplied USA ROM.
-The following command describes explicit legacy regeneration after a
-`game.toml` change:
-
-```bat
-nesrecomp\build_recomp\NESRecomp.exe "Kirby's Adventure # NES.NES" --game game.toml
-```
 
 ## Status
 
