@@ -36,23 +36,19 @@ broader level validation remain. See [WIDESCREEN.md](WIDESCREEN.md).
 | Path | Tracked | Purpose |
 |------|---------|---------|
 | `game.toml` | ✅ | Recompiler config: mapper idioms, dispatch tables, trampolines, seeded functions |
-| `extras.c` / `extras.h` | ✅ | Per-game runtime hooks (`game_extras.h` interface) |
-| `recomp_stack.c` / `.h` | ✅ | Stack-tracking helpers |
 | `CMakeLists.txt` | ✅ | Build wiring against the framework submodule |
 | `nesrecomp/` | ✅ | Pinned nesrecomp submodule |
 | `recomp-ui/` | ✅ | Pinned shared pre-boot launcher submodule |
-| `setup.bat` / `setup.sh` | ✅ | Initialize the pinned framework and launcher submodules |
 | `game-cycle.toml`, `cyc_seeds.txt` | ✅ | Verified cycle hook sites and native coverage seeds |
 | `cycle_bridge.c`, `cycle_extras.c` | ✅ | Cycle adapter, isolated loader and presentation/save hooks |
-| `*_auto_entries.csv`, `*_finder_audit.csv` | ✅ | Function-finder audit output |
 | `Kirby's Adventure # NES.NES`, `banks/`, `ghidra/` | ❌ ignored | Copyrighted ROM data and RE workspace — supply locally |
 | `build_debug/`, `*.log`, saves | ❌ ignored | Build/run artifacts |
 
 ## Build
 
 ```bat
-:: 1. Fetch the pinned recompiler framework (first time only)
-setup.bat
+:: 1. Fetch the pinned engine and launcher (first time only)
+git submodule update --init --recursive
 
 :: 2. Configure + build (Visual Studio 2022 toolchain)
 cmake -S . -B build-cycle -G "Visual Studio 17 2022" -A x64 -DNESRECOMP_ROM="F:/ROMs/Kirby's Adventure.nes"
