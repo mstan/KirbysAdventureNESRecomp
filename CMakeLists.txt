@@ -33,15 +33,13 @@ if(NESRECOMP_BACKEND STREQUAL "cycle")
         ROM "${NESRECOMP_ROM}" GAME_CONFIG "${CMAKE_CURRENT_SOURCE_DIR}/game-cycle.toml"
         RECOMPILER "${NESRECOMP_HOST_COMPILER}" SEED_FILE "${CMAKE_CURRENT_SOURCE_DIR}/cyc_seeds.txt"
         CAPTURE_FILE "${_kirby_ram_view}"
-        MODS GAME_ID "kirbys-adventure-usa" PLAYERS 1 REGION NTSC
+        GAME_ID "kirbys-adventure-usa" PLAYERS 1 REGION NTSC
+        WIDESCREEN WIDESCREEN_OPTIONS "${CMAKE_CURRENT_SOURCE_DIR}/mods/widescreen_options.toml"
         BOXART "${CMAKE_CURRENT_SOURCE_DIR}/boxart.tga"
         HOST_EXTRAS cycle_extras.c cycle_bridge.c kirby_widescreen.c kirby_ws_actors.c
             mods/widescreen_plugin.c "${NESRECOMP_ROOT}/runner/cyc/cyc_presentation.c")
     target_include_directories(KirbysAdventureRecomp PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_compile_definitions(KirbysAdventureRecomp PRIVATE KIRBY_CYCLE NESRECOMP_CYCLE_PRESENTATION)
-    add_custom_command(TARGET KirbysAdventureRecomp POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${CMAKE_CURRENT_SOURCE_DIR}/mods/preloaded" "$<TARGET_FILE_DIR:KirbysAdventureRecomp>/mods")
 else()
     message(FATAL_ERROR "NESRECOMP_BACKEND must be cycle; the legacy backend was removed with its committed generated code")
 endif()
