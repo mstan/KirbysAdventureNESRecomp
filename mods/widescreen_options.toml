@@ -1,0 +1,39 @@
+# This title's own choices under the engine's Widescreen mod (nesrecomp.widescreen).
+[[option]]
+feature = "widescreen"
+id = "enemy_activation"
+label = "Enemy activation"
+type = "choice"
+default = "viewport"
+[[option.choice]]
+value = "viewport"
+label = "Load and move throughout the wide view"
+[[option.choice]]
+value = "classic"
+label = "Preserve original 4:3 spawning"
+
+[[option]]
+feature = "widescreen"
+id = "game_speed"
+label = "Game speed"
+type = "choice"
+default = "full"
+[[option.choice]]
+value = "full"
+label = "Full speed under enemy load (experimental)"
+[[option.choice]]
+value = "original"
+label = "Original NES slowdown"
+
+[[option]]
+feature = "widescreen"
+id = "camera"
+label = "Camera"
+type = "choice"
+default = "edges"
+[[option.choice]]
+value = "edges"
+label = "Stay inside room edges"
+[[option.choice]]
+value = "centered"
+label = "Centered on original camera"
