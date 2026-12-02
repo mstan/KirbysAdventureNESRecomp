@@ -10,7 +10,7 @@
 #include "mod_runtime.h"
 #include "mod_function_hooks.h"
 #include "mod_savestate.h"
-#include "debug_server.h"
+#include "cyc_tcp.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -332,7 +332,7 @@ int kirby_ws_actors_debug(const char *cmd,int id) {
     if (strcmp(cmd,"kirby_ws_actors")) return 0;
     int live=0;
     for (int i=0;i<18;i++) if (sr(0x6128+i)<128) live++;
-    debug_server_send_fmt("{\"id\":%d,\"early\":%d,\"full_speed\":%d,\"active_native_slots\":%d,"
+    cyc_tcp_reply_fmt("{\"id\":%d,\"early\":%d,\"full_speed\":%d,\"active_native_slots\":%d,"
         "\"sprites\":%u,\"captured\":%llu,\"extended\":%llu,\"spawn_scans\":%llu}",
         id,s_early,s_full_speed,live,s.front.count,(unsigned long long)s.captured,
         (unsigned long long)s.extended,(unsigned long long)s.spawn_scans);
