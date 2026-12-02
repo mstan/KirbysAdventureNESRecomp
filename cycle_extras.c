@@ -37,13 +37,6 @@ static bool option(void *ctx,const char *name,const char *value) {
     } else return false;
     return kirby_widescreen_arg(name,value)!=0;
 }
-/* Retain existing game's diagnostic JSON, exposed through the cycle server. */
-void debug_server_send_fmt(const char *format,...) {
-    char raw[2048];va_list args;va_start(args,format);vsnprintf(raw,sizeof raw,format,args);va_end(args);
-    int id=0;if(sscanf(raw,"{\"id\":%d",&id)!=1)return;
-    char *fields=strchr(raw,',');char *end=strrchr(raw,'}');if(!fields||!end)return;
-    *end=0;cyc_tcp_ok(id,fields+1);
-}
 static void tcp_state(int id,const char *line) {(void)line;kirby_cycle_sync();kirby_widescreen_debug("kirby_ws_state",id);}
 static void tcp_actors(int id,const char *line) {(void)line;kirby_cycle_sync();kirby_widescreen_debug("kirby_ws_actors",id);}
 static void tcp_setup(void *ctx) {

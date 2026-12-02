@@ -34,10 +34,10 @@ for aspect,width in [('16:9',426),('21:9',560),('32:9',854)]:
 
 preset='''format_version = 1
 [[package]]
-id = "kirbys-adventure.enhancement.widescreen"
+id = "nesrecomp.widescreen"
 version = "1.0.0"
 [[feature]]
-package_id = "kirbys-adventure.enhancement.widescreen"
+package_id = "nesrecomp.widescreen"
 id = "widescreen"
 enabled = true
 [feature.values]
@@ -45,7 +45,7 @@ aspect = "21-9"
 enemy_activation = "classic"
 '''
 for name,state,extra,width,speed in [
-        ('mods-default','',[],256,0),('mods-selected',preset,[],560,1),
+        ('mods-off',preset.replace('enabled = true','enabled = false'),[],256,0),('mods-selected',preset,[],560,1),
         ('mods-original-speed',preset+'game_speed = "original"\n',[],560,0),
         ('mods-centered-camera',preset+'camera = "centered"\n',[],560,1),
         ('mods-override',preset,['--widescreen','off'],256,0)]:

@@ -6,7 +6,7 @@
 #include "nes_runtime.h"
 #endif
 #include "nes_video.h"
-#include "debug_server.h"
+#include "cyc_tcp.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -250,7 +250,7 @@ int kirby_widescreen_debug(const char *cmd, int id) {
     if (strcmp(cmd,"kirby_ws_state")) return 0;
     /* Counters come from one completed render. TCP pauses before rendering
      * the next frame, so comparing live PPU state here would mix two frames. */
-    debug_server_send_fmt("{\"id\":%d,\"enabled\":%d,\"width\":%d,\"camera\":[%d,%d],"
+    cyc_tcp_reply_fmt("{\"id\":%d,\"enabled\":%d,\"width\":%d,\"camera\":[%d,%d],"
         "\"room_edges\":%d,\"view_left\":%d,"
         "\"room\":[%d,%d],\"room_screens\":[%d,%d],\"wide_frames\":%llu,"
         "\"native_frames\":%llu,\"samples\":%u,\"pixel_errors\":%u,\"error_bounds\":[%d,%d,%d,%d]}",
