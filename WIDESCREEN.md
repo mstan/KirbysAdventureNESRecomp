@@ -4,8 +4,8 @@ Kirby's Adventure (USA, ROM payload CRC32 `D7794AFC`) has an opt-in custom
 renderer. Enable **Widescreen (Experimental)** in Mods, then choose **Fit
 window**, **16:9**, **21:9**, or **32:9**. Stock play keeps the original renderer.
 
-The status panel remains centered, with its native border color extended
-across the bottom wings. The playfield uses the room's actual tile
+The status panel stays centered. Its gold background and horizontal trim
+continue to both edges of the screen. The playfield uses the room's actual tile
 map across the entire width, including tiles the original nametable has not
 streamed yet. Complete sprites are captured before the game's horizontal OAM
 clipping. This also avoids cutting a character into pieces at the old boundary.
