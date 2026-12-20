@@ -95,16 +95,24 @@ static int render(uint32_t *out, int width, int height, int x0,
     s_samples=s_pixel_errors=0;
     s_error_x0=256; s_error_y0=240; s_error_x1=s_error_y1=-1;
     s_view_left=kirby_widescreen_view_left(s_cx,width);
-    /* Kirby changes to the status panel with an MMC3 IRQ after row 174.
+    /* The last field line (175) precedes the status panel at row 176.
      * Keep that panel centered. Paint the room across the whole playfield:
      * the native nametable recycles its left column before it scrolls away. */
     for (int y=0;y<height;y++) {
+        if (y>=176) {
+            /* The first eight pixels are clipped to the playfield backdrop.
+             * Extend the first visible panel column, including the horizontal
+             * trim and any palette changes, underneath the centered HUD. */
+            const uint32_t *row=native+y*256;
+            uint32_t *dst=out+y*width;
+            for (int x=0;x<x0+8;x++) dst[x]=row[8];
+            memcpy(dst+x0+8,row+8,248*sizeof(*dst));
+            for (int x=x0+256;x<width;x++) dst[x]=row[255];
+            continue;
+        }
         for (int x=0;x<width;x++) {
             s_opaque[y*width+x]=0;
-            /* The game's clipped left border supplies the actual HUD backdrop,
-             * including palette changes during transitions. Extend it into
-             * both wings while keeping the status panel itself untouched. */
-            uint32_t color=y<175 ? pixel(s_view_left+x,s_cy+y,&s_opaque[y*width+x]) : native[y*256];
+            uint32_t color=pixel(s_view_left+x,s_cy+y,&s_opaque[y*width+x]);
             out[y*width+x]=color;
             int nx=s_view_left+x-s_cx;
             if (y>=8 && y<168 && nx>=16 && nx<248 && !s_sprite_mask[y*256+nx]) {
