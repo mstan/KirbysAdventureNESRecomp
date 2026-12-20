@@ -1,93 +1,168 @@
-# Kirby's Adventure — NES static recompilation
+# Kirby's Adventure Recompiled
 
-> _This recompilation is a **byproduct of developing
-> [nesrecomp](https://github.com/mstan/nesrecomp)** — the games are the proving ground, the framework is the goal.
-> **These are in-development previews, not finished ports — expect rough
-> edges**, and depth will keep landing over months, not days. My time for any
-> one title is limited, so I ask for your patience. Contributions are welcome —
-> testing, issues, and PRs to the game or framework all help and will
-> accelerate this game's polish. More on the why at:
-> [Recomp + AI: 5 Months Later »](https://1379.tech/recomp-ai-5-months-later/)_
+> [!WARNING]
+> **Early preview — playtesters wanted**
+>
+> This game boots and appears to run well, but hasn’t been fully tested from start to finish.
+>
+> Build from source or [join RAID](https://discord.gg/Ad9BwSzctP) to request a playtest build.
 
-A native build of *Kirby's Adventure* (NES, MMC3 / mapper 4) produced by the
-[nesrecomp](https://github.com/mstan/nesrecomp) static 6502→C recompiler. This
-repo holds only the per-game inputs (generated code is never committed; the
-build generates it from your ROM); the
-shared recompiler/runner framework and launcher are consumed from the pinned
-`nesrecomp/` and `recomp-ui/` submodules.
+Play *Kirby's Adventure* as a native PC game. Adaptive widescreen renders each
+room across the full width of your screen, an optional full-speed mode removes
+the NES slowdown in crowded scenes, and save states, rewind and full keyboard
+and controller support come built in. You supply your own copy of the game.
 
-> **You must supply your own ROM.** No copyrighted Nintendo data is distributed
-> here — the ROM, its extracted PRG/CHR bank dumps, SRAM saves, and the Ghidra
-> workspace are all `.gitignore`d. Drop your legally-obtained
-> `Kirby's Adventure # NES.NES` into the project root before building.
+<table>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/widescreen-vegetable-valley.png" width="426" alt="Kirby floating through Vegetable Valley in 16:9 widescreen with enemies on both sides">
+      <br><strong>Adaptive widescreen</strong><br>Vegetable Valley in 16:9, with the room drawn edge to edge.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/original-view.png" width="256" alt="Kirby in Vegetable Valley in the original 4:3 view">
+      <br><strong>Original view</strong><br>The NES's original width.
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/widescreen-view.png" width="426" alt="The same moment in 16:9 widescreen, with more of the stage and enemies visible">
+      <br><strong>Widescreen</strong><br>The same moment, with more of the stage visible.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/title.png" width="426" alt="The Kirby's Adventure title screen">
+      <br><strong>Title screen</strong><br>Menus and title screens keep their original framing.
+    </td>
+  </tr>
+</table>
 
-## Experimental widescreen
+All screenshots are captures of this build.
 
-An opt-in **Widescreen (Experimental)** mod uses a custom room renderer with
-adaptive Fit, 16:9, 21:9, and 32:9 options. Choose original 4:3 enemy spawning
-or early loading and movement across the wide view. Full-speed mode adds CPU
-time to reduce crowded-scene slowdown, and the native HUD backdrop fills the
-bottom wings. Stock play retains the original renderer. This is an initial
-prototype; native actor limits and
-broader level validation remain. See [WIDESCREEN.md](WIDESCREEN.md).
+## Features
 
-## Repository contents
+Checked boxes indicate available features. Optional features are in the
+launcher's **Mods** page.
 
-| Path | Tracked | Purpose |
-|------|---------|---------|
-| `game.toml` | ✅ | Recompiler config: mapper idioms, dispatch tables, trampolines, seeded functions |
-| `CMakeLists.txt` | ✅ | Build wiring against the framework submodule |
-| `nesrecomp/` | ✅ | Pinned nesrecomp submodule |
-| `recomp-ui/` | ✅ | Pinned shared pre-boot launcher submodule |
-| `game-cycle.toml`, `cyc_seeds.txt` | ✅ | Verified cycle hook sites and native coverage seeds |
-| `cycle_bridge.c`, `cycle_extras.c` | ✅ | Cycle adapter, isolated loader and presentation/save hooks |
-| `Kirby's Adventure # NES.NES`, `banks/`, `ghidra/` | ❌ ignored | Copyrighted ROM data and RE workspace — supply locally |
-| `build_debug/`, `*.log`, saves | ❌ ignored | Build/run artifacts |
+| Available | Feature | What it adds |
+|:---------:|---------|--------------|
+| &#9745; | **Adaptive widescreen** | Draws the whole room across a wider view. Choose **Fit to screen**, 16:9, 21:9 or 32:9. On by default; turn it off for the original 4:3 picture. |
+| &#9745; | **Room-edge camera** | Stops the wide view at the room's edges, so there is no empty space beside the stage. Choose **Centered on original camera** for the earlier framing. |
+| &#9745; | **Wide enemy activation** | Enemies load and move throughout the wide view. Choose **Preserve original 4:3 spawning** to keep the NES behavior. |
+| &#9745; | **Full speed under enemy load** | Removes the original slowdown when the screen gets busy (experimental). **Original NES slowdown** is still available. |
+| &#9745; | **Save states and rewind** | A save-state browser with preview pictures, and rewind to undo a mistake. |
+| &#9745; | **Battery saves** | Your in-game save files are kept, and the launcher can import an existing save. |
+| &#9745; | **Keyboard and controller support** | Remap every button for keyboard or controller in the launcher. |
+| &#9745; | **Display options** | Fullscreen, VSync, and Nearest, Linear or Sharp scaling. |
+| &#9745; | **Fast-forward** | Hold to speed up play. |
+| &#9745; | **Replay capture** | Keeps a rolling recording of recent play on your computer, so a bug can be reproduced exactly. On by default. |
 
-## Build
+## Getting started
 
-```bat
-:: 1. Fetch the pinned engine and launcher (first time only)
-git submodule update --init --recursive
+Build the game from source with your original cartridge image.
 
-:: 2. Configure + build (Visual Studio 2022 toolchain)
-cmake -S . -B build-cycle -G "Visual Studio 17 2022" -A x64 -DNESRECOMP_ROM="F:/ROMs/Kirby's Adventure.nes"
-cmake --build build-cycle --config Release
+1. Install [Git](https://git-scm.com/), [Python 3.11 or newer](https://www.python.org/downloads/)
+   and [CMake](https://cmake.org/download/). On Windows, also install
+   [MSYS2](https://www.msys2.org/) with its MinGW-w64 GCC and Ninja packages
+   (`pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-ninja`). Visual Studio 2022
+   also works.
+2. Clone the repository with its submodules:
 
-:: 3. Run normally: opens the recomp-ui launcher
-build-cycle\Release\KirbysAdventureRecomp.exe
+   ```sh
+   git clone --recurse-submodules https://github.com/mstan/KirbysAdventureNESRecomp.git
+   cd KirbysAdventureNESRecomp
+   ```
 
-:: Direct ROM arguments bypass the launcher for development/automation
-build-cycle\Release\KirbysAdventureRecomp.exe "Kirby's Adventure # NES.NES" --frames 120 --no-save
+3. Build with your ROM. On Windows, from PowerShell:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File nesrecomp\tools\build_cycle_windows.ps1 `
+     -ProjectRoot . -Rom "..\Kirby's Adventure (USA).nes" -BuildDir build -BuildProfile release
+   ```
+
+   The game is `build\KirbysAdventureRecomp.exe` (`build\Release\` with Visual Studio).
+4. Open the game. The launcher asks for your ROM and checks it. Set up your
+   keyboard or controller in **Controls**, choose features in **Mods**, then
+   select **Play**.
+
+Linux and macOS use the same CMake project with SDL2 development files
+installed. These platforms have had less testing than Windows:
+
+```sh
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DNESRECOMP_BUILD_PROFILE=release \
+  -DNESRECOMP_ROM="/path/to/Kirby's Adventure (USA).nes"
+cmake --build build
 ```
 
-The default backend is now the cycle CPU, including interpreter fallback for
-code absent from native coverage. Widescreen, spawning, door stars, room-edge
-camera placement and full-speed gameplay have cycle ports. See
-[CYCLE-MIGRATION.md](CYCLE-MIGRATION.md) for checks and progress migration.
-The earlier function-level (legacy) backend is no longer built: it compiled
-checked-in generated sources, and generated code is never committed.
+### Which ROM?
 
-The launcher provides ROM selection and verification, display/audio settings,
-Player 1 input configuration, SRAM import/clear, and the option to skip the
-launcher on later boots. Pass `--launcher` to force it open again.
+Use the original USA (NTSC) cartridge. The launcher checks the game data
+without the 16-byte iNES header, and accepts both iNES and NES 2.0 headers.
 
-Cycle generation runs during the CMake build from the supplied USA ROM.
+| Game | PRG+CHR CRC32 (without header) |
+|---|---|
+| Kirby's Adventure (USA) | `D7794AFC` |
 
-## Status
+## Controls
 
-`powershell -File tools/make_release.ps1` creates a local USA/NTSC cycle
-archive from the configured ROM, or use `-Rom` to specify its path.
-`-SkipBuild` packages an existing cycle Release build. The tool includes
-built launcher assets and mod packages, excludes ROMs and player data, and
-does not publish a release.
+Change any of these in the launcher's **Controls** page.
 
-The initial preview has passed full boot-to-attract regression coverage and
-interactive gameplay validation across the areas exercised so far. NESRecomp's
-native/interpreter handoffs remain available for uncommon paths, with persistent
-fallback telemetry to make newly discovered paths actionable. This is still a
-pre-1.0 recompilation; please report any remaining gameplay or rendering
-differences.
+| Action | Keyboard | Controller |
+|---|---|---|
+| D-pad | Arrow keys | D-pad |
+| A / B | Z / X | A / X |
+| Start / Select | Enter / Backslash | Start / Back |
+| Menu | Esc | Right bumper |
+| Fast-forward | Tab | Right trigger |
+| Save-state browser | F7 | Back + left stick click |
+| Rewind | F8 | Back + right stick click |
+| Fullscreen | F11 | |
+| Screenshot | F12 | |
+
+## Reporting problems
+
+[Open an issue](https://github.com/mstan/KirbysAdventureNESRecomp/issues) with
+the commit you built, your enabled mods, and steps to reproduce the problem.
+For gameplay bugs, **Replay capture** helps most: quit the game, then zip the
+newest `*-replay-*` files from the `diagnostics` folder beside the program,
+together with the session `.log`. Leave your ROM out of the attachment.
+
+<details>
+<summary>Building from source and technical details</summary>
+
+## Build details
+
+The build reads your ROM and translates the game's 6502 code into C inside
+the build folder. Nothing from the ROM is stored in this repository. The
+pinned [nesrecomp](https://github.com/mstan/nesrecomp) engine provides the
+recompiler, runtime and build scripts, and
+[recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) provides the
+launcher.
+
+- `-BuildProfile release` is the optimized player build. Leave it out for the
+  faster-compiling `quick` profile used during development.
+- `tools\make_release.ps1 -Rom <ROM>` builds and packages a Windows ZIP
+  without the ROM. `-SkipBuild` packages an existing build.
+- `NESRECOMP_ROOT` and `NESRECOMP_RECOMP_UI` can point CMake at other engine
+  and launcher checkouts.
+
+Widescreen behavior and its known limits are described in
+[WIDESCREEN.md](WIDESCREEN.md). [CONTRIBUTING.md](CONTRIBUTING.md) covers
+contributions.
+
+## Repository layout
+
+| Path | Purpose |
+|------|---------|
+| `game.toml`, `game-cycle.toml`, `cyc_seeds.txt` | Recompiler settings for this game |
+| `cycle_bridge.c`, `cycle_extras.c` | Game hooks for presentation and saves |
+| `kirby_widescreen.c`, `kirby_ws_actors.c` | Widescreen rendering and enemy activation |
+| `mods/` | This game's Widescreen options |
+| `tools/` | Packaging and widescreen check scripts |
+| `nesrecomp/` | Pinned engine submodule |
+| `recomp-ui/` | Pinned launcher submodule |
+
+</details>
 
 ## License
 
@@ -97,12 +172,10 @@ donations, sponsorships, and advertising revenue, including support for broader
 development initiatives. Payment must not buy access to the software, games
 built with it, or their updates, features, or game content, including early access.
 
-Matthew Stanley has authority from the relevant copyright holders to grant
-these permissions for the project's PolyForm-covered code. Third-party
-components and code explicitly licensed under other terms retain those terms.
+Third-party components and code explicitly licensed under other terms retain those terms.
 
-PolyForm Noncommercial 1.0.0 — see [`LICENSE`](LICENSE). Third-party
-components retain their own licenses.
+The *Kirby's Adventure* ROM and any data extracted from it are **not** in
+this repository and are not licensed for redistribution.
 
 ---
 
