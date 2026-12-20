@@ -15,8 +15,8 @@ and controller support come built in. You supply your own copy of the game.
 <table>
   <tr>
     <td colspan="2" align="center">
-      <img src="docs/screenshots/widescreen-vegetable-valley.png" width="426" alt="Kirby floating through Vegetable Valley in 16:9 widescreen with enemies on both sides">
-      <br><strong>Adaptive widescreen</strong><br>Vegetable Valley in 16:9, with the room drawn edge to edge.
+      <img src="docs/screenshots/widescreen-vegetable-valley.png" width="426" alt="Kirby at the start of Vegetable Valley with a full-width gold status panel">
+      <br><strong>Adaptive widescreen</strong><br>The stage and the gold status panel fill the window. Health, score and lives stay centered.
     </td>
   </tr>
   <tr>
@@ -29,15 +29,9 @@ and controller support come built in. You supply your own copy of the game.
       <br><strong>Widescreen</strong><br>The same moment, with more of the stage visible.
     </td>
   </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="docs/screenshots/title.png" width="426" alt="The Kirby's Adventure title screen">
-      <br><strong>Title screen</strong><br>Menus and title screens keep their original framing.
-    </td>
-  </tr>
 </table>
 
-All screenshots are captures of this build.
+The original and widescreen views show the same part of Vegetable Valley.
 
 ## Features
 
